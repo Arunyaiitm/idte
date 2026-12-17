@@ -1,0 +1,122 @@
+# Vocabulary of the NCB drug-trafficking event resource (release v0.1).
+#
+# Reuses established vocabularies wherever they fit and defines only what they lack:
+#   SEM     (Simple Event Model)            events, places, actors, times, event types
+#   GAF     (Grounded Annotation Framework) event --gaf:denotedBy--> mention
+#   PROV-O                                   how each mention and label was produced
+#   SKOS                                     event-type and substance schemes
+#   schema.org                               news articles, quantities
+#   DCAT / VoID / DCTERMS                    dataset metadata
+#
+# The namespace below is a PLACEHOLDER until a persistent identifier (w3id.org) is
+# registered; scripts/export_rdf.py takes --base to change it in one place.
+
+@prefix dte:    <https://w3id.org/idte/vocab#> .
+@prefix sem:    <http://semanticweb.cs.vu.nl/2009/11/sem/> .
+@prefix gaf:    <http://groundedannotationframework.org/gaf#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/idte/vocab> a owl:Ontology ;
+    rdfs:label "NCB drug-trafficking event vocabulary"@en ;
+    owl:versionInfo "0.1" .
+
+# --------------------------------------------------------------------------- classes
+
+dte:Bulletin a owl:Class ;
+    rdfs:label "NCB news bulletin"@en ;
+    rdfs:comment "A daily PDF compilation of news reports issued by the Narcotics Control Bureau."@en ;
+    rdfs:subClassOf prov:Entity .
+
+dte:EventMention a owl:Class ;
+    rdfs:label "event mention"@en ;
+    rdfs:comment "One drug- or liquor-enforcement event as extracted from one news article. Several mentions may denote the same real-world event (sem:Event)."@en ;
+    rdfs:subClassOf prov:Entity .
+
+dte:CoreferenceJudgement a owl:Class ;
+    rdfs:label "coreference judgement"@en ;
+    rdfs:comment "A label on a pair of event mentions saying whether they denote the same real-world event."@en ;
+    rdfs:subClassOf prov:Entity .
+
+dte:ExtractionRun a owl:Class ;
+    rdfs:label "extraction run"@en ;
+    rdfs:subClassOf prov:Activity .
+
+dte:Split a owl:Class ;
+    rdfs:label "benchmark split"@en .
+
+# --------------------------------------------------------------------------- properties
+
+dte:inArticle a owl:ObjectProperty ;
+    rdfs:label "in article"@en ;
+    rdfs:domain dte:EventMention ; rdfs:range schema:NewsArticle ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+dte:inBulletin a owl:ObjectProperty ;
+    rdfs:label "in bulletin"@en ;
+    rdfs:domain schema:NewsArticle ; rdfs:range dte:Bulletin ;
+    rdfs:subPropertyOf dct:isPartOf .
+
+dte:bulletinPage a owl:DatatypeProperty ;
+    rdfs:label "first page in bulletin"@en ;
+    rdfs:domain schema:NewsArticle ; rdfs:range xsd:integer .
+
+dte:sourceDomain a owl:DatatypeProperty ;
+    rdfs:label "source domain"@en ;
+    rdfs:comment "Web domain of the newspaper the article came from."@en ;
+    rdfs:domain schema:NewsArticle ; rdfs:range xsd:string .
+
+dte:eventType a owl:ObjectProperty ;
+    rdfs:label "event type"@en ;
+    rdfs:domain dte:EventMention ; rdfs:range skos:Concept .
+
+dte:substance a owl:ObjectProperty ;
+    rdfs:label "substance (normalised)"@en ;
+    rdfs:comment "Substance concept after normalisation of the extracted text (config/coreference.yaml)."@en ;
+    rdfs:domain dte:EventMention ; rdfs:range skos:Concept .
+
+dte:substanceText a owl:DatatypeProperty ; rdfs:label "substance as written"@en ; rdfs:domain dte:EventMention .
+dte:locationText  a owl:DatatypeProperty ; rdfs:label "location as written"@en ;  rdfs:domain dte:EventMention .
+dte:agencyText    a owl:DatatypeProperty ; rdfs:label "agency as written"@en ;    rdfs:domain dte:EventMention .
+dte:dateText      a owl:DatatypeProperty ; rdfs:label "event date as written"@en ; rdfs:domain dte:EventMention .
+dte:triggerText   a owl:DatatypeProperty ; rdfs:label "trigger as written"@en ;   rdfs:domain dte:EventMention ;
+    rdfs:comment "Only in the restricted package: it is a span of article text."@en .
+
+dte:quantity a owl:ObjectProperty ;
+    rdfs:label "quantity as written"@en ;
+    rdfs:domain dte:EventMention ; rdfs:range schema:QuantitativeValue .
+
+dte:normalisedAmount a owl:ObjectProperty ;
+    rdfs:label "normalised amount"@en ;
+    rdfs:comment "Amount converted to grams (GRM), litres (LTR) or items (C62), UN/CEFACT unit codes."@en ;
+    rdfs:domain dte:EventMention ; rdfs:range schema:QuantitativeValue .
+
+dte:mentionA a owl:ObjectProperty ; rdfs:domain dte:CoreferenceJudgement ; rdfs:range dte:EventMention .
+dte:mentionB a owl:ObjectProperty ; rdfs:domain dte:CoreferenceJudgement ; rdfs:range dte:EventMention .
+
+dte:label a owl:ObjectProperty ;
+    rdfs:label "coreference label"@en ;
+    rdfs:domain dte:CoreferenceJudgement ; rdfs:range skos:Concept .
+
+dte:labelSource a owl:DatatypeProperty ;
+    rdfs:label "label source"@en ;
+    rdfs:comment "manual (a person) or claude (a language model, not human-verified)."@en ;
+    rdfs:domain dte:CoreferenceJudgement .
+
+dte:reviewStatus a owl:DatatypeProperty ;
+    rdfs:label "review status"@en ;
+    rdfs:domain dte:CoreferenceJudgement .
+
+dte:inSplit a owl:ObjectProperty ;
+    rdfs:label "in split"@en ;
+    rdfs:range dte:Split .
+
+dte:mentionCount a owl:DatatypeProperty ; rdfs:domain sem:Event ; rdfs:range xsd:integer .
+dte:firstReported a owl:DatatypeProperty ; rdfs:domain sem:Event ; rdfs:range xsd:date .
+dte:model a owl:DatatypeProperty ; rdfs:domain dte:ExtractionRun .
+dte:schemaVersion a owl:DatatypeProperty ; rdfs:domain dte:ExtractionRun .

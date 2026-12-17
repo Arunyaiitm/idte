@@ -1,0 +1,13 @@
+{
+  "title": "IDTE: Indian Drug-Trafficking Events, a multilingual, provenance-aware event knowledge graph (release v0.1)",
+  "upload_type": "dataset",
+  "description": "Text-free release v0.1 of IDTE: an RDF/JSON-LD knowledge graph of drug-enforcement events extracted from 77 news bulletins of India's Narcotics Control Bureau (2,868 Hindi and English event mentions, 2,756 events, 596 coreference judgements), with SHACL shapes, SPARQL queries, leakage-safe splits, blind adjudicated independent pair labels, baseline and GraphSAGE results, and the code that builds it. No article text, headlines, URLs or raw model output are included. Namespace: https://w3id.org/idte/.",
+  "creators": [
+    {"name": "TODO, Arunya"},
+    {"name": "Yeturu, Kalidas"},
+    {"name": "Tiwari, Sanju"}
+  ],
+  "license": "cc-by-4.0",
+  "version": "0.1.0",
+  "keywords": ["event knowledge graph", "drug enforcement", "event coreference", "multilingual resources", "provenance", "RDF", "SHACL"]
+}

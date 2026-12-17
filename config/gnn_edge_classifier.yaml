@@ -1,0 +1,50 @@
+# Settings for scripts/run_gnn_edge_classifier.py (Issue #10).
+#
+# GraphSAGE edge classifier: does a candidate pair of event mentions describe the
+# same real-world event? A controlled GNN baseline for the IDTE resource paper,
+# not a new architecture. Values follow the issue; there is no hyperparameter search.
+config_version: 1
+
+# Message-passing graph. One node per event mention. Edges are undirected and
+# built only from extracted fields, never from labels, cluster ids or event ids.
+graph:
+  # R1: both mentions come from the same article (any event type).
+  same_article: true
+  # R2: different articles, same event family (config/coreference.yaml), bulletin
+  # dates at most coreference max_days_apart apart, no substance or quantity
+  # conflict, and at least one shared location word.
+  same_place: true
+  # Edges whose ends lie in different splits are dropped (counted in the report).
+  # Every target pair (a candidate pair, an annotated blocked pair, or any pair
+  # that has a label) is removed from the graph in every split, for training and
+  # evaluation alike.
+
+# Node features: 82 numbers per mention (see gnn/README.md for the layout).
+features:
+  event_types: [drug_seizure, arrest, drug_trafficking, drug_cultivation, liquor_seizure]
+  location_buckets: 32
+  agency_buckets: 16
+  quantity_log_scale: 15.0     # log1p(amount in g / l / items) / this
+
+model:
+  layers: 2                    # GraphSAGE layers, mean aggregator
+  hidden: 64
+  dropout: 0.3
+  decoder_hidden: 64           # MLP: [h_a, h_b, |h_a-h_b|, h_a*h_b, 13 pair features] -> 64 -> 1
+
+training:
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 300
+  patience: 30                 # early stopping on development PR-AUC
+  class_weighted_bce: true     # pos_weight = negatives / positives in train
+  seeds: [13, 42, 73, 101, 2026]
+
+# Ablation: the same model and training with every message-passing edge removed,
+# so any difference is due to message passing alone.
+ablation_no_edges: true
+
+evaluation:
+  bootstrap_seed: 20261201     # same as scripts/run_baselines.py
+  bootstrap_resamples: 1000

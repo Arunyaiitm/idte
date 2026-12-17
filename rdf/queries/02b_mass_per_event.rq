@@ -1,0 +1,16 @@
+# Mass (grams) per substance counted once per real-world event: for each event
+# the largest amount stated by any of its mentions. Compare with 02.
+PREFIX gaf:    <http://groundedannotationframework.org/gaf#>
+PREFIX dte:    <https://w3id.org/idte/vocab#>
+PREFIX schema: <https://schema.org/>
+SELECT ?substance (COUNT(?e) AS ?events) (SUM(?max) AS ?grams_over_events)
+WHERE {
+  { SELECT ?e ?substance (MAX(?g) AS ?max)
+    WHERE {
+      ?m dte:normalisedAmount ?a . ?a schema:unitCode "GRM" ; schema:value ?g .
+      ?m dte:substance ?substance .
+      ?e gaf:denotedBy ?m .
+    } GROUP BY ?e ?substance }
+}
+GROUP BY ?substance
+ORDER BY DESC(?events)

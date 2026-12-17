@@ -1,0 +1,16 @@
+# Use case: coreference prevents double counting.
+# Per substance: mentions and the mass (grams) summed over mentions, against the
+# number of distinct real-world events they denote. Summing per event instead of
+# per mention is in 02b. Large totals are dominated by outliers: see 06.
+PREFIX gaf:    <http://groundedannotationframework.org/gaf#>
+PREFIX dte:    <https://w3id.org/idte/vocab#>
+PREFIX schema: <https://schema.org/>
+SELECT ?substance (COUNT(?m) AS ?mentions) (COUNT(DISTINCT ?e) AS ?events)
+       (SUM(?g) AS ?grams_over_mentions)
+WHERE {
+  ?m dte:normalisedAmount ?a . ?a schema:unitCode "GRM" ; schema:value ?g .
+  ?m dte:substance ?substance .
+  ?e gaf:denotedBy ?m .
+}
+GROUP BY ?substance
+ORDER BY DESC(?mentions)

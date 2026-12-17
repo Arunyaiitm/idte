@@ -1,0 +1,9 @@
+services:
+  coref-bench:
+    build: ./docker
+    image: coref-bench:phase1
+    container_name: coref-bench
+    volumes:
+      - ../..:/bench
+    working_dir: /bench
+    command: sleep infinity

@@ -1,0 +1,71 @@
+{
+  "name": "working-a",
+  "labels": "current",
+  "provisional": true,
+  "command": "scripts/run_gnn_edge_classifier.py --name working-a --hardware Apple M4 (10 cores), Docker linux/aarch64, CPU only",
+  "regenerate": "bash scripts/run_gnn_edge_classifier.sh",
+  "git": {
+    "commit": "b3041d5fa0306e616bc10cc31cd67b3f47fe84e3",
+    "uncommitted_changes_to_tracked_files": false
+  },
+  "seeds": [
+    13,
+    42,
+    73,
+    101,
+    2026
+  ],
+  "config_sha256": "fc88d909f6efeeaa432218c43a3bf9c7d58f19bdb52deaaf61992bd32ae9f6fd",
+  "code_sha256": {
+    "scripts/run_gnn_edge_classifier.py": "27b9203b6883751241f2ff1a5a4cff439ad25107b2f230d6d347e6d21806c800",
+    "scripts/run_baselines.py": "6d082e7179ddf39fae5432c2c28edcf44fa68a4ec0e4dc3fffaaeb743f8da5ff",
+    "scripts/cluster_event_mentions.py": "a2fffc3210d80d906ee1a0a20bb2e910e4edab3721f5c048f0cc888f5040d4eb",
+    "scripts/coref_metrics.py": "2c30fbb325357c20a6a525fd1b88243bc5080dbac5822646fb12f92b83d3b9ff",
+    "scripts/make_splits.py": "52122384c25cc7cf0d249d1d48b8421715fb715f16672bed43c0aaf59ba490c3",
+    "scripts/make_annotation_package.py": "0a2bc9127f766e57d8f6236a166854841f382e36ddbcc168273d53b2129d37d4",
+    "scripts/check_event_mentions.py": "30929f438f6759de9fa15109b83b1676b48cc8f1bfa541dccbaa5ea49112f3ac",
+    "scripts/run_gnn_edge_classifier.sh": "ee138d44e1b91788822ab89868ed1d1111d3cddf584a736f8a05f4cd010388e8",
+    "config/gnn_edge_classifier.yaml": "fc88d909f6efeeaa432218c43a3bf9c7d58f19bdb52deaaf61992bd32ae9f6fd",
+    "config/coreference.yaml": "908e6c69cea5231a3a7a017393472c7c290dedf5ee4f9db9056d26425931c80a"
+  },
+  "input_sha256": {
+    "validation/working-a-full/annotations.jsonl": "7356ca8ccedfb4ffec3e87815a2c84a937f6c898a0e6acbd06533fb1a97b8125",
+    "validation/liquor-20/annotations.jsonl": "5aae6572c5ddb3005127e4d69d5f1aa599afad5ed40d3776517e8d177dbfa36b",
+    "validation/splits-working-a-v0.1/split_mentions.csv": "48c34f598f1e31f18a1a6fc17e1ad96d9426c8cc6a7e0979d825c85277d84ffb",
+    "validation/splits-working-a-v0.1/split_pairs.csv": "df335164ebbab7be9b52770eebbe6462e9fd04bc7184a7f747594667f93cc084",
+    "validation/splits-working-a-v0.1/split_report.json": "a50510371557a874088868988573fe0d81e1877d835801c7377ab9fd1ae1424e",
+    "validation/coreference-working-a/pairs.csv": "ba62f1eb6472dc12558f1075691c9579cb821d591685d8d014ad8b70244e457d",
+    "data/processed/ncb_bulletins/coreference/working-a/inputs.json": "bfa43527a2a18fd2bfb19da2acb712161aea9371a0dc756e5a6958ac9fb413b0",
+    "data/processed/ncb_bulletins/coreference/working-a/coreference_pairs.jsonl": "da344392982771f71faf1dc92edf601253cd64f73bbd2aca11d6e57e63280c74",
+    "data/processed/ncb_bulletins/event_runs/working-a-full/accepted_mentions.jsonl": "779697c93f700f1b57d1bfade0d7757e53330d37ea1eb7b7f80ad6d142a0d45a",
+    "data/processed/ncb_bulletins/event_runs/liquor-20/accepted_mentions.jsonl": "bf6db23927797ee7a271486521a35b591a196b0caf34803aa285ed7d16ca6e04",
+    "data/processed/ncb_bulletins/coreference/working-a/coreference_review.csv": "8ecbbb7b03e5f9055ad3fda0c3a503cad8ba98badc7643c30d10f10c03b65c03",
+    "data/processed/ncb_bulletins/coreference/working-a/review_sample.csv": "c6b646fc2f0a05d06949e653f2f9f793785c65c92b317c26b2a267534c59e03b",
+    "data/processed/ncb_bulletins/coreference/working-a/final_review.csv": "df42572e067663c6ec183ad0f40ac240c9ab1232df978beeea0a525d5d709124"
+  },
+  "graph_sha256": "e7a464ddcf1108300facb8141fd1c2d041bc9d89a785c95a955bcfc8b89a4691",
+  "checkpoints_sha256": {
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_seed13.pt": "dcd3b22b0c92ac3fe25450373b6654b32f3a09107f0f484c6b1f6be4ed17104b",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_seed42.pt": "a404ecf51481462598e694dbb1d6db782e2d410b235656a4150d2401f8d19d6d",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_seed73.pt": "82cbf9f17a98b7070176c7252996aee1b9c4942d3b6dd8fa542acceff73097ee",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_seed101.pt": "de4f8bcf8605bea6bb75f4533b183c914ca74f6e6060a494a255bfab5edf80a1",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_seed2026.pt": "14d30657f7a58ab7ebf47ff2d912c9ca89f5be099868232e4e246987a89b4972",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_no_edges_seed13.pt": "895f3c49bd385b97c8762a5d78d9d458607334f408648ea6a9d27c67265c7b6e",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_no_edges_seed42.pt": "90f2eb36d07baf29f14cbc75fa79758b8d81d9a1c9b0a0e5e5fce4afaa1d8f05",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_no_edges_seed73.pt": "01e5c34985e3edd0c6073818f0775802a5eb736df2a9aab4ef21501fe116b112",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_no_edges_seed101.pt": "a2242344321518550ab7f6849f63d7701bd9b79a350c36f3dc2c76fbbbe53dfa",
+    "data/processed/ncb_bulletins/gnn/working-a/graphsage_no_edges_seed2026.pt": "6f056dc3e85959a352e933e8288f1815c806bfa3fe0d7439e5ced00b6c104fd2"
+  },
+  "checkpoints_note": "not committed; regenerate with the command above",
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.4.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.12.72-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "hardware": "Apple M4 (10 cores), Docker linux/aarch64, CPU only",
+    "torch_threads": 1
+  }
+}

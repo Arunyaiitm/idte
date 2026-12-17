@@ -1,0 +1,99 @@
+--- a/training.py
++++ b/training.py
+@@ -13,7 +13,7 @@
+     mention_map = pickle.load(open(dataset_folder + "/mention_map.pkl", 'rb'))
+     evt_mention_map = {m_id: m for m_id, m in mention_map.items() if m['men_type'] == 'evt'}
+ 
+-    device = torch.device('cuda:0')
++    device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+     device_ids = list(range(1))
+     train_mp_mpt, _ = pickle.load(open(dataset_folder + '/lh_oracle/mp_mp_t_train.pkl', 'rb'))
+     dev_mp_mpt, _ = pickle.load(open(dataset_folder + '/lh_oracle/mp_mp_t_dev.pkl', 'rb'))
+@@ -28,7 +28,7 @@
+     dev_labels = [1] * len(tps_dev) + [0] * len(fps_dev)
+ 
+     # model_name = 'roberta-base'
+-    scorer_module = CrossEncoder(is_training=True, model_name=model_name).to(device)
++    scorer_module = CrossEncoder(is_training=True, model_name=model_name, long='longformer' in model_name).to(device)
+ 
+     parallel_model = torch.nn.DataParallel(scorer_module, device_ids=device_ids)
+     parallel_model.module.to(device)
+@@ -69,7 +69,25 @@
+     train_labels = torch.FloatTensor(train_labels)
+     dev_labels = torch.LongTensor(dev_labels)
+ 
+-    for n in range(n_iters):
++    # Reproduction additions (Issue #8), both off by default:
++    #   ACCUM_STEPS=k  splits each batch into k equal chunks and accumulates gradients before the
++    #                  single optimizer step, so each update equals the full-batch update (less GPU memory).
++    #   RESUME_DIR=d   saves model, optimizer and RNG states after every iteration and resumes from them.
++    accum_steps = int(os.environ.get('ACCUM_STEPS', '1'))
++    resume_dir = os.environ.get('RESUME_DIR')
++    start_iter = 0
++    if resume_dir and os.path.exists(os.path.join(resume_dir, 'state.pt')):
++        state = torch.load(os.path.join(resume_dir, 'state.pt'), map_location='cpu')
++        parallel_model.module.load_state_dict(state['model'])
++        optimizer.load_state_dict(state['optimizer'])
++        random.setstate(state['py_rng'])
++        torch.set_rng_state(state['torch_rng'])
++        if torch.cuda.is_available() and state['cuda_rng'] is not None:
++            torch.cuda.set_rng_state_all(state['cuda_rng'])
++        start_iter = state['iteration'] + 1
++        print(f'Resumed after iteration {state["iteration"]}')
++
++    for n in range(start_iter, n_iters):
+         train_indices = list(range(len(train_pairs)))
+         random.shuffle(train_indices)
+         iteration_loss = 0.
+@@ -79,20 +97,26 @@
+             optimizer.zero_grad()
+             batch_indices = train_indices[i: i + new_batch_size]
+ 
+-            scores_ab = forward_ab(parallel_model, train_ab, device, batch_indices)
+-            scores_ba = forward_ab(parallel_model, train_ba, device, batch_indices)
++            chunk = -(-len(batch_indices) // accum_steps)
++            loss = 0.
++            for c in range(0, len(batch_indices), chunk):
++                chunk_indices = batch_indices[c: c + chunk]
++                scores_ab = forward_ab(parallel_model, train_ab, device, chunk_indices)
++                scores_ba = forward_ab(parallel_model, train_ba, device, chunk_indices)
+ 
+-            batch_labels = train_labels[batch_indices].reshape((-1, 1)).to(device)
++                batch_labels = train_labels[chunk_indices].reshape((-1, 1)).to(device)
+ 
+-            scores_mean = (scores_ab + scores_ba) / 2
++                scores_mean = (scores_ab + scores_ba) / 2
+ 
+-            loss = bce_loss(scores_mean, batch_labels)
++                # BCELoss is a mean, so weighting each chunk by its share gives the full-batch loss
++                chunk_loss = bce_loss(scores_mean, batch_labels) * (len(chunk_indices) / len(batch_indices))
+ 
+-            loss.backward()
++                chunk_loss.backward()
++                loss += chunk_loss.item()
+ 
+             optimizer.step()
+ 
+-            iteration_loss += loss.item()
++            iteration_loss += loss
+ 
+         print(f'Iteration {n} Loss:', iteration_loss / len(train_pairs))
+         # iteration accuracy
+@@ -114,6 +138,17 @@
+             parallel_model.module.model.save_pretrained(scorer_folder + '/bert')
+             parallel_model.module.tokenizer.save_pretrained(scorer_folder + '/bert')
+             print(f'saved model at {n}')
++        if resume_dir:
++            os.makedirs(resume_dir, exist_ok=True)
++            torch.save({'iteration': n,
++                        'model': parallel_model.module.state_dict(),
++                        'optimizer': optimizer.state_dict(),
++                        'py_rng': random.getstate(),
++                        'torch_rng': torch.get_rng_state(),
++                        'cuda_rng': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
++                       os.path.join(resume_dir, 'state.tmp'))
++            os.replace(os.path.join(resume_dir, 'state.tmp'), os.path.join(resume_dir, 'state.pt'))
++            print(f'resume state saved after iteration {n}')
+ 
+     scorer_folder = working_folder + '/scorer/'
+     if not os.path.exists(scorer_folder):

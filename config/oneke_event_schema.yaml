@@ -1,0 +1,62 @@
+# Event schema for NCB bulletin extraction, consumed by scripts/extract_events_oneke.py
+# and rendered into OneKE's `constraint` block.
+#
+# OneKE expects:  constraint: { <event_type>: [<argument>, ...] }
+# Keep argument names stable: they become the keys of `arguments` in
+# event_mentions.jsonl, and later the column names downstream.
+
+# v2: the instruction now reaches the model (OneKE used to replace it with its
+# default), and no longer asks for an evidence quote: OneKE's EE output has no
+# field for one, so extract_events_oneke.py locates the evidence sentence itself.
+#
+# v3: liquor_seizure added. Liquor is kept as its own category (professor's
+# decision on issue #3) rather than dropped or mixed into drug_seizure, so an
+# article reporting ganja and liquor yields one event of each.
+schema_version: 3
+
+event_types:
+  drug_seizure:
+    - substance
+    - quantity
+    - unit
+    - location
+    - date
+    - agency
+  drug_trafficking:
+    - substance
+    - quantity
+    - unit
+    - location
+    - date
+    - agency
+  arrest:
+    - substance
+    - quantity
+    - unit
+    - location
+    - date
+    - agency
+  drug_cultivation:
+    - substance
+    - quantity
+    - unit
+    - location
+    - date
+    - agency
+  liquor_seizure:
+    - substance
+    - quantity
+    - unit
+    - location
+    - date
+    - agency
+
+instruction: >-
+  You are reading an Indian news report about narcotics enforcement.
+  Extract every distinct drug-related event described in the text.
+  One article may describe several events; return each separately.
+  Use only values stated in the text. Do not infer, convert units, or
+  normalise names. Leave an argument out entirely if the text does not
+  state it. Copy values in the language they appear in (Hindi or English).
+  Seizures of alcohol (liquor, शराब, देसी शराब, अंग्रेजी शराब, beer, hooch)
+  are liquor_seizure, never drug_seizure.

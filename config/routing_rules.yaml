@@ -1,0 +1,168 @@
+# Routing rules for scripts/route_articles.py.
+#
+# Splits articles.jsonl into a working set (reports of a specific seizure or
+# arrest, sent to OneKE) and an issue set (kept aside for manual annotation).
+# Only the headline is matched, except for the length rule. Patterns are
+# case-insensitive Python regexes; each list is joined with "|".
+#
+# Rules are applied in order; the first match decides:
+#   1. text longer than max_chars          -> issue: long_article
+#   2. headline matches court              -> issue: court_case
+#   3. headline matches non_event          -> issue: non_event
+#   4. headline matches drug AND action    -> working (A if quantity also matches, else B)
+#   5. headline matches drug               -> issue: drug_no_action
+#   6. anything else                       -> issue: unclear
+#
+# Change a list, rerun the script; the routing is deterministic.
+rules_version: 2
+
+max_chars: 6000
+
+drug:
+  - ganja
+  - heroin
+  - charas
+  - hashish
+  - opium
+  - doda
+  - poppy
+  - smack
+  - brown sugar
+  - cocaine
+  - mdma
+  - \bmd\b
+  - meth
+  - yaba
+  - codeine
+  - syrup
+  - cannabis
+  - \bhash
+  - mephedrone
+  - pentazocine
+  - injections?
+  - captagon
+  - pills
+  - \bice\b
+  - आइस
+  - इंजेक्शन
+  - marijuana
+  - weed
+  - morphine
+  - chitta
+  - tramadol
+  - alprazolam
+  - ecstasy
+  - \blsd\b
+  - narcotic
+  - drugs?\b
+  - गांजा
+  - गाँजा
+  - गांजे
+  - हेरोइन
+  - हीरोइन
+  - चरस
+  - अफीम
+  - डोडा
+  - पोस्त
+  - स्मैक
+  - ब्राउन शुगर
+  - कोकीन
+  - मॉर्फिन
+  - एमडी
+  - सिरप
+  - चिट्टा
+  - चिट्टे
+  - नशीले
+  - नशीली
+  - मादक
+  - नशा
+  - नशे
+  - ड्रग
+  - कैप्सूल
+  - टैबलेट
+
+action:
+  - seiz
+  - recover
+  - arrest
+  - \bheld\b
+  - \bnab
+  - bust
+  - caught
+  - apprehend
+  - intercept
+  - confiscat
+  - haul
+  - found
+  - बरामद
+  - गिरफ्तार
+  - जब्त
+  - पकड़
+  - पकड़
+  - दबोच
+  - धराया
+  - धराए
+  - हत्थे
+  - भंडाफोड़
+  - हिरासत
+
+# A number followed by a unit of weight or count (not money: "Rs 29 lakh" is a
+# value, not a quantity). The match is stored as headline_quantity, for checking
+# extractions later.
+quantity:
+  - \d[\d,.]*\s*(?:kg|kgs|kilo\w*|gm|gms|grams?|g\b|tablets?|capsules?|pills|injections?|bottles?|packets?|quintals?|litres?)
+  - \d[\d,.]*\s*(?:किलो\w*|किग्रा|ग्राम|क्विंटल|टैबलेट|गोलियां|गोलियों|बोतल|पैकेट|पुड़िया|केजी|लीटर|इंजेक्शन)
+  - (?:डेढ़|ढाई|साढ़े \d+)\s*(?:किलो|क्विंटल)
+
+court:
+  - sentenc
+  - convict
+  - imprison
+  - court
+  - acquit
+  - \bbail
+  - jail term
+  - सजा
+  - कारावास
+  - कैद
+  - न्यायालय
+  - अदालत
+  - कोर्ट
+  - जमानत
+  - दोषी
+
+# Meetings, awareness drives, policy, and roundups of many cases.
+non_event:
+  - meeting
+  - awareness
+  - campaign
+  - rally
+  - seminar
+  - workshop
+  - statistics
+  - so far
+  - this year
+  - in 202\d
+  - since
+  - \d+-day drive
+  - \d+ (?:separate )?cases
+  - nearly [\d,]+ arrests
+  - helpline
+  - in (?:\d+|one|two|three|six) months?
+  - various locations
+  - over \d{1,3}(?:,\d{3})+ (?:arrest|offender|drug (?:smugglers|peddlers|traffickers)|cases)
+  - over \d+k\b
+  - \d+ महीने(?:[,:]| में)
+  - destroy
+  - destruction
+  - budget
+  - बैठक
+  - जागरूकता
+  - रैली
+  - संगोष्ठी
+  - नष्ट
+  - समीक्षा
+  - अब तक
+  - इस साल
+  - कांड दर्ज
+  - नशा मुक्ति

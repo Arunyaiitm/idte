@@ -1,0 +1,258 @@
+{
+ "name": "IDTE working-a release v0.1 (public, text-free)",
+ "version": "0.1",
+ "status": "release v0.1: text-free; v0.1 pair labels are not independent, the blind adjudicated independent labels are included as an additional reference",
+ "source_commit": "f9ac5f3",
+ "namespace": "https://w3id.org/idte/",
+ "placeholder_namespace": false,
+ "licence": "CC-BY-4.0 (data, annotations, RDF); MIT (code)",
+ "doi": "assigned by Zenodo on archiving (see the repository README)",
+ "counts": {
+  "bulletins": 77,
+  "articles": 1028,
+  "mentions_with_normalised_amount": 1546,
+  "mentions": 2868,
+  "mentions_quantity_not_normalised": 240,
+  "dropped_person_location": 345,
+  "dropped_person_agency": 127,
+  "dropped_long_agency": 36,
+  "dropped_long_location": 32,
+  "dropped_long_substance": 1,
+  "events": 2756,
+  "multi_mention_events": 98,
+  "cross_article_events": 49,
+  "judgements": 596,
+  "judgements_SAME_EVENT": 147,
+  "judgements_source_manual": 200,
+  "judgements_DIFFERENT_EVENT": 440,
+  "judgements_source_claude": 396,
+  "judgements_UNCERTAIN": 9
+ },
+ "shacl_conforms": true,
+ "files": [
+  {
+   "path": "DATA_DICTIONARY.md",
+   "bytes": 15641,
+   "sha256": "5a2d1d0af5bb05bd9f83fa1d7861b03608fd94a102e6410ff88d52853ed51ae3"
+  },
+  {
+   "path": "LICENSE.md",
+   "bytes": 790,
+   "sha256": "36c1b2d58e95c5c6ad5e5463cd355f11742cc133c84c83f9246b5f0afcac9559"
+  },
+  {
+   "path": "README.md",
+   "bytes": 6297,
+   "sha256": "e85d43ad819ac9808e06513b441be8981a9d140a5a3b09406916c3d311b052af"
+  },
+  {
+   "path": "annotation/GUIDELINES.md",
+   "bytes": 10126,
+   "sha256": "aad714501290c7fa3309427234735f6ac3d23086abb5d367f07088fc8437c006"
+  },
+  {
+   "path": "annotation/annotation_report.json",
+   "bytes": 7172,
+   "sha256": "6208f3902b59f885a97a1c14f6594813839dab7f51323b81429bc522bf97ff2c"
+  },
+  {
+   "path": "annotation/annotation_report.md",
+   "bytes": 3888,
+   "sha256": "059565aa8c6691774faae66619474df8b251299f3c7fb049c7c9c5513809d90d"
+  },
+  {
+   "path": "annotation/independent_pair_labels.csv",
+   "bytes": 100041,
+   "sha256": "bf9d5a964bb12bd21e32498607ad99d9a83c06bc3c496fe463b7f78838fd099f",
+   "rows": 731
+  },
+  {
+   "path": "baselines/baseline_report.md",
+   "bytes": 2232,
+   "sha256": "537405a72ee6d262b6f9d824e275cd07078ea52c58edd7a35d57359a58fe818f"
+  },
+  {
+   "path": "baselines/baseline_results.csv",
+   "bytes": 2426,
+   "sha256": "3fe2457588d17d8fd21d0e2c6fe29551c6ce2af20c51e01cb5ff7f451a43fb4d",
+   "rows": 15
+  },
+  {
+   "path": "baselines/baseline_results.json",
+   "bytes": 50286,
+   "sha256": "5c3ee072bd5e1becefb669612f2361270bec31748fee3b09b66144a932020a72"
+  },
+  {
+   "path": "baselines/independent/baseline_report.md",
+   "bytes": 2110,
+   "sha256": "e0f9b6d43960d801c12666b7ae85b177abcb565441b00422f542ff4f40c8a6ec"
+  },
+  {
+   "path": "baselines/independent/baseline_results.csv",
+   "bytes": 2437,
+   "sha256": "0155c1e7eae063ff3c7b5cda9e53e034fc656142b241a64e7055ab4de008699c",
+   "rows": 15
+  },
+  {
+   "path": "baselines/independent/baseline_results.json",
+   "bytes": 44941,
+   "sha256": "053ba73750e17f915ff60c007b1a08b06a721aca2385d971a1855fb6d99822d9"
+  },
+  {
+   "path": "baselines/independent/predictions.csv",
+   "bytes": 63025,
+   "sha256": "b737bb5ffe50d4bed5c0ddc74028ea5f6d43b5056b207dec34e8a1f39228eda4",
+   "rows": 870
+  },
+  {
+   "path": "baselines/predictions.csv",
+   "bytes": 63010,
+   "sha256": "eb02cf31fae7ed22627a5c6f7129ca5cb2b09405f4dd3bd4be7a97cd35ed1bea",
+   "rows": 870
+  },
+  {
+   "path": "gnn/gnn_report.md",
+   "bytes": 6931,
+   "sha256": "25998fff71a084abe1e4b972107e76963d2da128004a97780833437880ba7b7f"
+  },
+  {
+   "path": "gnn/gnn_results.csv",
+   "bytes": 4745,
+   "sha256": "ac505a69a27ce8d2df7f18e1e12a4f5eaee1d0d74008f670f2f9c903dd4d4438",
+   "rows": 36
+  },
+  {
+   "path": "gnn/gnn_results.json",
+   "bytes": 121272,
+   "sha256": "aa5d0c8c088bbaca3804adf38cd88feca2763a25c32f1d5bcccc5f57c277ce66"
+  },
+  {
+   "path": "gnn/independent/gnn_report.md",
+   "bytes": 6766,
+   "sha256": "c536e9a0a5b923e7fd62550144ff2f13f6b75dc2cfba9e8e1d35eb6fff2cc1ec"
+  },
+  {
+   "path": "gnn/independent/gnn_results.csv",
+   "bytes": 4819,
+   "sha256": "2d57b690f85a6ece1af8b72b2eea8bdcb5030cb2214b346d2e413fc3405af3ac",
+   "rows": 36
+  },
+  {
+   "path": "gnn/independent/gnn_results.json",
+   "bytes": 124275,
+   "sha256": "0dc123b52ba1f78f248c89ac7896583a60fc0cbac75616078d90c833c903644a"
+  },
+  {
+   "path": "gnn/independent/predictions.csv",
+   "bytes": 230584,
+   "sha256": "ed7a607c2399e64b955b69ddf04670cee33f92e8a56ef4fb13d0e7d0a756b3e6",
+   "rows": 2436
+  },
+  {
+   "path": "gnn/independent/run_manifest.json",
+   "bytes": 5924,
+   "sha256": "eb0fa534081a3330cb2bd848721f0b0f38b92ebd7dd95b0b9d2a9970bc786523"
+  },
+  {
+   "path": "gnn/predictions.csv",
+   "bytes": 233124,
+   "sha256": "6e473dafcf90b0b5f932fd58a0c4ec9c08040dee23134607e046c9a78966b65d",
+   "rows": 2436
+  },
+  {
+   "path": "gnn/run_manifest.json",
+   "bytes": 5336,
+   "sha256": "9df2cb2650da62a7a345d4116e4ed86fb693bb6e4e331b34f0806227940086c7"
+  },
+  {
+   "path": "queries/01_events_by_type_and_month.rq",
+   "bytes": 467,
+   "sha256": "21b52d9c66b4750bd94004ca2663d430d649aad3acee0a4062deebb4b0bbd5d8"
+  },
+  {
+   "path": "queries/02_double_counting.rq",
+   "bytes": 732,
+   "sha256": "50618b6768869ff736128b2b6811e74f0a3adcf8994a7b9f0c9e2c7b98f70d58"
+  },
+  {
+   "path": "queries/02b_mass_per_event.rq",
+   "bytes": 650,
+   "sha256": "1638fe4b9745aefcb917defc19f3e5cd4527aa5606e062154b61d7d9e2c1e53f"
+  },
+  {
+   "path": "queries/03_cross_lingual_events.rq",
+   "bytes": 415,
+   "sha256": "40a82fd3eeb18498babc94cbff79540db1f125fbc9957c0959578327b3b3b7de"
+  },
+  {
+   "path": "queries/04_event_provenance.rq",
+   "bytes": 1006,
+   "sha256": "cdb1664c2a8dc866a11074518012162123ac51fdd4be30b4be32179f03660afc"
+  },
+  {
+   "path": "queries/05_judgements_by_source.rq",
+   "bytes": 392,
+   "sha256": "c55c0f8eb7b2161779ce97c9b50119bd84bf301d4862706beaf6da06bc9bc03e"
+  },
+  {
+   "path": "queries/06_large_amounts.rq",
+   "bytes": 571,
+   "sha256": "44017f38ddd8ff21560cf6c8fa9cc9585a6aa776b314dc4788e67fbd0b3d3a94"
+  },
+  {
+   "path": "rdf/context.jsonld",
+   "bytes": 1182,
+   "sha256": "ec344c0b7f370674bb328b7373f1244bf6dab43c0dbf521370f40e5ef773c111"
+  },
+  {
+   "path": "rdf/events.jsonld",
+   "bytes": 4393113,
+   "sha256": "67f1b6fc8a7554973e6bf5b8b9e2b286183a78c597214172ce6cada391144280",
+   "triples": 71596
+  },
+  {
+   "path": "rdf/events.ttl",
+   "bytes": 4067307,
+   "sha256": "339d603b3b9a5480665e149f81f1dea66e8de6d5fa42235abe8032372235a280",
+   "triples": 71596
+  },
+  {
+   "path": "rdf/rdf_report.json",
+   "bytes": 4303,
+   "sha256": "2fd903a7db5b8ed76879745632fc71b5a437cb162c989980d6431a9c0a63c2b6"
+  },
+  {
+   "path": "rdf/shapes.ttl",
+   "bytes": 3340,
+   "sha256": "5165631d5d7f939a5724d15da9415d3e05ded51193b3bb7e926c1c41eaabd1d9"
+  },
+  {
+   "path": "rdf/vocab.ttl",
+   "bytes": 5780,
+   "sha256": "d88c3fbbb5f398cff14f6b21c23282aeb848ce3d51f3c13c1a07882bd20337e1"
+  },
+  {
+   "path": "splits/split_clusters.csv",
+   "bytes": 92496,
+   "sha256": "247f84e69d289538455e5440d197b6708c5aa71ab8c592cbcdd8000375285f3d",
+   "rows": 2756
+  },
+  {
+   "path": "splits/split_mentions.csv",
+   "bytes": 139282,
+   "sha256": "48c34f598f1e31f18a1a6fc17e1ad96d9426c8cc6a7e0979d825c85277d84ffb",
+   "rows": 2868
+  },
+  {
+   "path": "splits/split_pairs.csv",
+   "bytes": 43288,
+   "sha256": "df335164ebbab7be9b52770eebbe6462e9fd04bc7184a7f747594667f93cc084",
+   "rows": 731
+  },
+  {
+   "path": "splits/split_report.json",
+   "bytes": 4404,
+   "sha256": "a50510371557a874088868988573fe0d81e1877d835801c7377ab9fd1ae1424e"
+  }
+ ]
+}

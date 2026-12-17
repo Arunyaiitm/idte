@@ -1,0 +1,60 @@
+# Settings for scripts/cluster_event_mentions.py (issue #4: event coreference).
+#
+# Coreference = deciding which extracted mentions describe the SAME real-world
+# event, e.g. one ganja seizure reported by two papers on two days, once in
+# Hindi and once in English, or listed twice in one article.
+config_version: 1
+
+# Only mentions of the same family are compared. A seizure and the arrest made
+# in the same raid stay separate events here; linking them is a later step.
+families:
+  seizure: [drug_seizure, drug_trafficking, drug_cultivation]
+  liquor: [liquor_seizure]
+  arrest: [arrest]
+
+# Two mentions are compared only if their bulletin dates are at most this many
+# days apart (papers report a raid within a day or two; bulletins are daily).
+max_days_apart: 3
+
+# Substance names -> one key, so "गांजा", "ganja" and "Dry Ganja" compare equal.
+# Patterns are regular expressions searched in the lower-cased substance text.
+# Street names for low-grade heroin (smack, chitta, brown sugar) share the
+# heroin key: papers use them interchangeably for the same seizure.
+substances:
+  ganja: ['ganj', 'गांजा', 'गाँजा', 'गांजे', 'marijuana', 'cannabis', '\bweed\b']
+  charas: ['charas', 'hashish', '\bhash\b', 'चरस']
+  heroin: ['heroin', 'हेरोइन', 'हेरोईन', 'हीरोइन', 'chitta', 'चिट्टा', 'smack', 'स्मैक',
+           'brown sugar', 'ब्राउन शुगर']
+  opium: ['opium', 'अफीम']
+  poppy_husk: ['doda', 'डोडा', 'poppy', 'पोस्त', 'चूरा']
+  cocaine: ['cocaine', 'कोकीन']
+  mephedrone: ['mephedrone', '\bmd\b', 'एमडी', 'एम\.डी', 'मेफेड्रोन']
+  methamphetamine: ['meth', 'yaba', 'याबा', '\bice\b', 'crystal']
+  amphetamine: ['(?<!meth)amphetamine', 'एम्फेटामाइन']
+  cough_syrup: ['syrup', 'सिरप', 'codeine', 'कोडीन', 'escof', 'phensedyl']
+  pills: ['tablet', 'capsule', 'pill', 'गोली', 'गोलिय', 'alprazolam', 'tramadol', 'टैबलेट', 'कैप्सूल']
+  injection: ['injection', 'इंजेक्शन']
+  liquor: ['liquor', 'शराब', 'beer', 'बीयर', 'hooch', 'whisky', 'व्हिस्की', 'mahua', 'महुआ',
+           'लहन', 'lahan']
+
+# Words that say nothing about where an event happened or who acted.
+stopwords: [district, police, station, area, near, village, under, from, the, of, in,
+            at, a, an, and, ps, thana, city, rural, team, dept, department, unit,
+            जिला, जिले, थाना, थाने, क्षेत्र, के, की, का, में, से, पास, पर, गांव, पुलिस,
+            टीम, और, ग्रामीण, शहर, इलाके, इलाका]
+
+# Same-event score = weighted average of the features below (each 0..1).
+# A missing value (one side has no quantity, say) counts as 0.5: unknown.
+weights:
+  substance: 0.25
+  quantity: 0.30
+  location: 0.15
+  agency: 0.05
+  text: 0.15
+  date: 0.10
+
+# Suggested label for the reviewer (the final label is always manual).
+# A substance or quantity conflict always suggests DIFFERENT_EVENT.
+thresholds:
+  same_event: 0.75
+  uncertain: 0.50

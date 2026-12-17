@@ -1,0 +1,10 @@
+# Coreference judgements per label, label source and split.
+PREFIX dte:  <https://w3id.org/idte/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?split ?label ?source (COUNT(?j) AS ?n)
+WHERE {
+  ?j a dte:CoreferenceJudgement ; dte:label ?label ; dte:labelSource ?source ;
+     dte:inSplit/rdfs:label ?split .
+}
+GROUP BY ?split ?label ?source
+ORDER BY ?split ?label ?source

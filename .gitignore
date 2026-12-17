@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local config
+.venv/
+venv/
+env/
+.env
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Repository-local data, imports, archives, and generated observations
+/data/
+/tmp/
+/observations.txt
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Docker and runtime scratch
+docker-data/
+logs/
+outputs/
+
+# LaTeX build products
+papers/**/build/
+papers/**/outputs/*
+!papers/**/outputs/README.md
+papers/**/*.aux
+papers/**/*.bbl
+papers/**/*.blg
+papers/**/*.fdb_latexmk
+papers/**/*.fls
+papers/**/*.log
+papers/**/*.out
+papers/**/*.pdf
+papers/**/*.synctex.gz
+papers/**/*.toc

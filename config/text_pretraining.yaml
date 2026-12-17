@@ -1,0 +1,45 @@
+# Settings for scripts/run_text_pretraining.py (Issue #10 follow-up: a pre-trained text model,
+# pre-trained on ECB+ and fine-tuned on IDTE).
+#
+# Model: a multilingual cross-encoder. Both mentions' text goes through one encoder
+# ("trigger | sentence" of mention a, then of mention b); the mean-pooled output is joined with
+# the 13 logistic-regression pair features and an MLP gives one SAME_EVENT score.
+# IDTE split, labels, metrics, dev threshold, bootstrap and the single test scoring are those of
+# config/gnn_edge_classifier.yaml and scripts/run_gnn_edge_classifier.py.
+config_version: 1
+
+encoder:
+  hub_id: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+  licence: Apache-2.0
+  path: data/models/paraphrase-multilingual-MiniLM-L12-v2   # local copy (not committed); safetensors only
+  max_length: 128            # tokens for the pair (longest side truncated first)
+  freeze_embeddings: true    # word embeddings stay as pre-trained: keeps Hindi tokens unseen in ECB+ aligned, and 3x faster on CPU
+
+head:
+  hidden: 64
+  dropout: 0.1
+
+# Pre-training on ECB+ (already on disk from Issue #8; no new download). Candidate pairs are the
+# lemma-heuristic pairs, label = same gold cluster, as in config/gnn_pretraining.yaml.
+# Done once, with the first seed; every IDTE seed starts from the same pre-trained weights.
+pretraining:
+  source: ecb
+  epochs: 1
+  batch_size: 16
+  lr_encoder: 0.00002
+  lr_head: 0.001
+  weight_decay: 0.01
+  class_weighted_bce: true
+
+# Fine-tuning on IDTE: the same for the model with and without ECB+ pre-training.
+finetuning:
+  max_epochs: 20
+  patience: 5                # early stopping on IDTE dev PR-AUC
+  batch_size: 16
+  lr_encoder: 0.00002
+  lr_head: 0.001
+  weight_decay: 0.01
+  class_weighted_bce: true
+
+threads: 10                  # torch CPU threads

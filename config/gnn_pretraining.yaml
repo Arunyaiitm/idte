@@ -1,0 +1,41 @@
+# Settings for scripts/run_gnn_pretraining.py (Issue #10 follow-up: GNN with pre-training).
+#
+# The GraphSAGE edge classifier of config/gnn_edge_classifier.yaml is first trained on a
+# public event-coreference dataset, then fine-tuned on IDTE with exactly the protocol of the
+# run without pre-training (same split, seeds, early stopping, dev threshold, metrics).
+# Model, graph rules for IDTE and fine-tuning settings come from config/gnn_edge_classifier.yaml.
+config_version: 1
+
+# Public datasets, as preprocessed by lemma_ce_coref (Ahmed et al. 2023) at commit 55cc618,
+# already present under data/benchmarks/ from Issue #8 (no new download). Pickles are read
+# with a restricted unpickler (plain containers and numpy arrays only).
+sources:
+  gvc:
+    name: Gun Violence Corpus (GVC)
+    path: data/benchmarks/src/lemma_ce_coref/datasets/gvc
+    licence: CC BY 4.0 (github.com/cltl/GunViolenceCorpus)
+    entities: false          # event mentions only: location and agency stay missing
+  ecb:
+    name: ECB+
+    path: data/benchmarks/src/lemma_ce_coref/datasets/ecb
+    licence: CC BY 3.0 (ECB+_LREC2014/LICENSEDATA.TXT)
+    entities: true           # loc_* entities -> location, human_part_org -> agency (same sentence)
+
+# Candidate pairs = pairs kept by the lemma heuristic (its true + false positives), the
+# public counterpart of our blocking step. Label = same gold cluster.
+candidates: lemma_heuristic
+
+# Mapping of a public mention onto the 82 IDTE node features and 13 pair features:
+#   event type -> "other"; language -> en; bulletin date -> unknown (date features 0, days apart 0);
+#   substance and quantity -> parsed from the sentence with the IDTE code;
+#   location / agency -> entity mentions in the same sentence (ECB+ only), else missing;
+#   same article / same URL -> same document; text similarity -> sentence trigram overlap.
+# Graph: R1 same document; R2 (ECB+ only) different documents of the same topic sharing a
+# location word. Candidate pairs and cross-split edges are removed, as for IDTE.
+
+pretraining:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 300
+  patience: 30               # early stopping on the public dev PR-AUC
+  class_weighted_bce: true

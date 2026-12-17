@@ -1,0 +1,193 @@
+{
+  "name": "working-a",
+  "mode": "balanced",
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "components": 613,
+  "largest_component_mentions": 281,
+  "leakage_checks": {
+    "articles_in_more_than_one_split": 0,
+    "candidate_pairs_crossing": 0,
+    "annotated_blocked_pairs_crossing": 0,
+    "other_labelled_pairs_crossing": 0,
+    "clusters_crossing": 0
+  },
+  "label_note": "pair labels are the current (not yet independent) labels",
+  "splits": {
+    "train": {
+      "mentions": 2007,
+      "articles": 729,
+      "bulletin_dates": [
+        "2026-06-28",
+        "2026-09-16"
+      ],
+      "bulletins": 77,
+      "event_types": {
+        "drug_seizure": 1089,
+        "arrest": 797,
+        "drug_trafficking": 86,
+        "liquor_seizure": 22,
+        "drug_cultivation": 11,
+        "case_registration": 1,
+        "case_filed": 1
+      },
+      "language": {
+        "hi": 1135,
+        "en": 872
+      },
+      "clusters": 1927,
+      "multi_mention_clusters": 68,
+      "cross_article_clusters": 33,
+      "candidate_pairs": 407,
+      "candidate_pair_labels": {
+        "SAME_EVENT": 113,
+        "DIFFERENT_EVENT": 291,
+        "UNCERTAIN": 3
+      },
+      "annotated_blocked_pairs": 96
+    },
+    "dev": {
+      "mentions": 431,
+      "articles": 139,
+      "bulletin_dates": [
+        "2026-06-28",
+        "2026-09-16"
+      ],
+      "bulletins": 55,
+      "event_types": {
+        "drug_seizure": 215,
+        "arrest": 179,
+        "drug_trafficking": 24,
+        "liquor_seizure": 11,
+        "drug_cultivation": 2
+      },
+      "language": {
+        "hi": 244,
+        "en": 187
+      },
+      "clusters": 415,
+      "multi_mention_clusters": 15,
+      "cross_article_clusters": 9,
+      "candidate_pairs": 87,
+      "candidate_pair_labels": {
+        "SAME_EVENT": 17,
+        "DIFFERENT_EVENT": 67,
+        "UNCERTAIN": 3
+      },
+      "annotated_blocked_pairs": 20
+    },
+    "test": {
+      "mentions": 430,
+      "articles": 160,
+      "bulletin_dates": [
+        "2026-06-28",
+        "2026-09-16"
+      ],
+      "bulletins": 61,
+      "event_types": {
+        "drug_seizure": 227,
+        "arrest": 171,
+        "drug_trafficking": 26,
+        "drug_cultivation": 3,
+        "liquor_seizure": 3
+      },
+      "language": {
+        "hi": 243,
+        "en": 187
+      },
+      "clusters": 414,
+      "multi_mention_clusters": 15,
+      "cross_article_clusters": 7,
+      "candidate_pairs": 87,
+      "candidate_pair_labels": {
+        "SAME_EVENT": 17,
+        "UNCERTAIN": 1,
+        "DIFFERENT_EVENT": 69
+      },
+      "annotated_blocked_pairs": 34
+    }
+  },
+  "bulletin_dates_in_two_splits": [
+    "2026-06-28",
+    "2026-06-30",
+    "2026-07-01",
+    "2026-07-02",
+    "2026-07-03",
+    "2026-07-05",
+    "2026-07-06",
+    "2026-07-07",
+    "2026-07-08",
+    "2026-07-09",
+    "2026-07-10",
+    "2026-07-12",
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18",
+    "2026-07-19",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-24",
+    "2026-07-25",
+    "2026-07-26",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-07",
+    "2026-08-09",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-16",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-22",
+    "2026-08-23",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-29",
+    "2026-08-30",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-06",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-15",
+    "2026-09-16"
+  ],
+  "files_sha256": {
+    "split_mentions.csv": "48c34f598f1e31f18a1a6fc17e1ad96d9426c8cc6a7e0979d825c85277d84ffb",
+    "split_pairs.csv": "df335164ebbab7be9b52770eebbe6462e9fd04bc7184a7f747594667f93cc084",
+    "split_clusters.csv": "247f84e69d289538455e5440d197b6708c5aa71ab8c592cbcdd8000375285f3d"
+  },
+  "inputs_sha256": {
+    "coreference_pairs.jsonl": "da344392982771f71faf1dc92edf601253cd64f73bbd2aca11d6e57e63280c74",
+    "event_clusters.jsonl": "46a32389d7cf114c25da152f92c164217d99ea3d05258937b9a0534b455366a7"
+  }
+}

@@ -1,0 +1,7226 @@
+{
+  "name": "working-a",
+  "labels": "current",
+  "provisional": true,
+  "label_note": "PROVISIONAL: current labels (Claude + manual, not independent)",
+  "seeds": [
+    13,
+    42,
+    73,
+    101,
+    2026
+  ],
+  "sources": [
+    "gvc",
+    "ecb"
+  ],
+  "public_datasets": {
+    "gvc": {
+      "name": "Gun Violence Corpus (GVC)",
+      "licence": "CC BY 4.0 (github.com/cltl/GunViolenceCorpus)",
+      "path": "data/benchmarks/src/lemma_ce_coref/datasets/gvc",
+      "mentions": {
+        "train": 5313,
+        "dev": 977,
+        "test": 1008
+      },
+      "topics": {
+        "train": 170,
+        "dev": 37,
+        "test": 34
+      },
+      "candidate_pairs": {
+        "train": 60092,
+        "dev": 9613
+      },
+      "candidate_pairs_same_event": {
+        "train": 19596,
+        "dev": 2766
+      },
+      "graph": {
+        "raw": {
+          "R1_same_document": 67858
+        },
+        "dropped_cross_split": {},
+        "dropped_target_pair": {
+          "R1_same_document": 33997
+        },
+        "kept": {
+          "R1_same_document": 33861
+        }
+      },
+      "leakage_checks": {
+        "topics_in_more_than_one_split": "pass (0)",
+        "edges_crossing_splits": "pass (0)",
+        "edges_that_are_candidate_pairs": "pass (0)",
+        "candidate_pairs_crossing_splits": "pass (0)"
+      },
+      "mentions_with_location": 0,
+      "mentions_with_agency": 0,
+      "mentions_with_substance": 150,
+      "mentions_with_quantity": 0,
+      "input_sha256": {
+        "data/benchmarks/src/lemma_ce_coref/datasets/gvc/mention_map.pkl": "da18820a6f199ba87ee08a9b57e5fd5474d858de97fb7679fabbc0478b5ae656",
+        "data/benchmarks/src/lemma_ce_coref/datasets/gvc/lh/mp_mp_t_train.pkl": "ce1aa11e38e110d300b02b6434a9a3176a344801b72b06cf9c295d680fb4fcbd",
+        "data/benchmarks/src/lemma_ce_coref/datasets/gvc/lh/mp_mp_t_dev.pkl": "5a5cca26612a5f55bbd1ee54df0a85af81d8236febe59a6af0dfaaebaa3abc41"
+      },
+      "pretraining": [
+        {
+          "seed": 13,
+          "best_epoch": 18,
+          "epochs_run": 48,
+          "best_public_dev_pr_auc": 0.338,
+          "train_pairs": 60092,
+          "train_same": 19596,
+          "runtime_seconds": 19.28
+        },
+        {
+          "seed": 42,
+          "best_epoch": 20,
+          "epochs_run": 50,
+          "best_public_dev_pr_auc": 0.3372,
+          "train_pairs": 60092,
+          "train_same": 19596,
+          "runtime_seconds": 19.16
+        },
+        {
+          "seed": 73,
+          "best_epoch": 24,
+          "epochs_run": 54,
+          "best_public_dev_pr_auc": 0.3368,
+          "train_pairs": 60092,
+          "train_same": 19596,
+          "runtime_seconds": 20.0
+        },
+        {
+          "seed": 101,
+          "best_epoch": 17,
+          "epochs_run": 47,
+          "best_public_dev_pr_auc": 0.3378,
+          "train_pairs": 60092,
+          "train_same": 19596,
+          "runtime_seconds": 17.68
+        },
+        {
+          "seed": 2026,
+          "best_epoch": 3,
+          "epochs_run": 33,
+          "best_public_dev_pr_auc": 0.339,
+          "train_pairs": 60092,
+          "train_same": 19596,
+          "runtime_seconds": 12.85
+        }
+      ]
+    },
+    "ecb": {
+      "name": "ECB+",
+      "licence": "CC BY 3.0 (ECB+_LREC2014/LICENSEDATA.TXT)",
+      "path": "data/benchmarks/src/lemma_ce_coref/datasets/ecb",
+      "mentions": {
+        "train": 3808,
+        "dev": 1245,
+        "test": 1780
+      },
+      "topics": {
+        "train": 25,
+        "dev": 8,
+        "test": 10
+      },
+      "candidate_pairs": {
+        "train": 27347,
+        "dev": 8426
+      },
+      "candidate_pairs_same_event": {
+        "train": 12725,
+        "dev": 3506
+      },
+      "graph": {
+        "raw": {
+          "R1_same_document": 31131,
+          "R2_same_place": 103862
+        },
+        "dropped_cross_split": {},
+        "dropped_target_pair": {
+          "R1_same_document": 1466,
+          "R2_same_place": 9044
+        },
+        "kept": {
+          "R1_same_document": 29665,
+          "R2_same_place": 94818
+        }
+      },
+      "leakage_checks": {
+        "topics_in_more_than_one_split": "pass (0)",
+        "edges_crossing_splits": "pass (0)",
+        "edges_that_are_candidate_pairs": "pass (0)",
+        "candidate_pairs_crossing_splits": "pass (0)"
+      },
+      "mentions_with_location": 3419,
+      "mentions_with_agency": 3082,
+      "mentions_with_substance": 47,
+      "mentions_with_quantity": 28,
+      "input_sha256": {
+        "data/benchmarks/src/lemma_ce_coref/datasets/ecb/mention_map.pkl": "ca85fc26c5ee584533c640f360970ce5be2932c074443dea1c54d2179ac6bb7b",
+        "data/benchmarks/src/lemma_ce_coref/datasets/ecb/lh/mp_mp_t_train.pkl": "5be6dd13d3b9ba7f9bff99103c5204e8e3ee65d8906159d62e842274380ce3d7",
+        "data/benchmarks/src/lemma_ce_coref/datasets/ecb/lh/mp_mp_t_dev.pkl": "96ef91df72caf1267075b504ed2f283b835301accae811a64c48c5ab6e962224"
+      },
+      "pretraining": [
+        {
+          "seed": 13,
+          "best_epoch": 6,
+          "epochs_run": 36,
+          "best_public_dev_pr_auc": 0.5664,
+          "train_pairs": 27347,
+          "train_same": 12725,
+          "runtime_seconds": 15.12
+        },
+        {
+          "seed": 42,
+          "best_epoch": 6,
+          "epochs_run": 36,
+          "best_public_dev_pr_auc": 0.5961,
+          "train_pairs": 27347,
+          "train_same": 12725,
+          "runtime_seconds": 13.76
+        },
+        {
+          "seed": 73,
+          "best_epoch": 2,
+          "epochs_run": 32,
+          "best_public_dev_pr_auc": 0.6129,
+          "train_pairs": 27347,
+          "train_same": 12725,
+          "runtime_seconds": 11.93
+        },
+        {
+          "seed": 101,
+          "best_epoch": 4,
+          "epochs_run": 34,
+          "best_public_dev_pr_auc": 0.5989,
+          "train_pairs": 27347,
+          "train_same": 12725,
+          "runtime_seconds": 12.66
+        },
+        {
+          "seed": 2026,
+          "best_epoch": 3,
+          "epochs_run": 33,
+          "best_public_dev_pr_auc": 0.6079,
+          "train_pairs": 27347,
+          "train_same": 12725,
+          "runtime_seconds": 12.28
+        }
+      ]
+    }
+  },
+  "pretrain_config": {
+    "config_version": 1,
+    "sources": {
+      "gvc": {
+        "name": "Gun Violence Corpus (GVC)",
+        "path": "data/benchmarks/src/lemma_ce_coref/datasets/gvc",
+        "licence": "CC BY 4.0 (github.com/cltl/GunViolenceCorpus)",
+        "entities": false
+      },
+      "ecb": {
+        "name": "ECB+",
+        "path": "data/benchmarks/src/lemma_ce_coref/datasets/ecb",
+        "licence": "CC BY 3.0 (ECB+_LREC2014/LICENSEDATA.TXT)",
+        "entities": true
+      }
+    },
+    "candidates": "lemma_heuristic",
+    "pretraining": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "patience": 30,
+      "class_weighted_bce": true
+    }
+  },
+  "model_config": {
+    "layers": 2,
+    "hidden": 64,
+    "dropout": 0.3,
+    "decoder_hidden": 64
+  },
+  "finetune_config": {
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 300,
+    "patience": 30,
+    "class_weighted_bce": true,
+    "seeds": [
+      13,
+      42,
+      73,
+      101,
+      2026
+    ]
+  },
+  "idte_graph": {
+    "raw": {
+      "R1_same_article": 4056,
+      "R2_same_place": 208
+    },
+    "dropped_cross_split": {
+      "R2_same_place": 46
+    },
+    "dropped_target_pair": {
+      "R1_same_article": 147,
+      "R2_same_place": 64
+    },
+    "by_split": {
+      "train": {
+        "nodes": 2007,
+        "edges": 2697,
+        "edges_by_rule": {
+          "R1_same_article": 2629,
+          "R2_same_place": 68
+        },
+        "isolated_nodes": 77,
+        "mean_degree": 2.69
+      },
+      "dev": {
+        "nodes": 431,
+        "edges": 780,
+        "edges_by_rule": {
+          "R1_same_article": 757,
+          "R2_same_place": 23
+        },
+        "isolated_nodes": 17,
+        "mean_degree": 3.62
+      },
+      "test": {
+        "nodes": 430,
+        "edges": 530,
+        "edges_by_rule": {
+          "R1_same_article": 523,
+          "R2_same_place": 7
+        },
+        "isolated_nodes": 15,
+        "mean_degree": 2.47
+      }
+    }
+  },
+  "idte_leakage_checks": {
+    "split_covers_mentions_exactly": "pass (0)",
+    "edges_crossing_splits": "pass (0)",
+    "edges_that_are_target_pairs": "pass (0)",
+    "labelled_pairs_not_masked": "pass (0)",
+    "labelled_pairs_crossing_splits": "pass (0)",
+    "graph_or_features_take_labels": "pass (0)",
+    "uncertain_in_supervised_items": "pass (0)",
+    "items_outside_their_split": "pass (0)"
+  },
+  "no_pretraining_check": "equal to validation/gnn-working-a-v0.1/gnn_results.csv (pair F1 and CoNLL F1, every seed and split)",
+  "runs": {
+    "graphsage": [
+      {
+        "seed": 13,
+        "best_epoch": 7,
+        "epochs_run": 37,
+        "best_dev_pr_auc": 0.8552,
+        "threshold": 0.5126417875289917,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 2.39,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 2,
+              "fn": 4,
+              "precision": 86.7,
+              "recall": 76.5,
+              "f1": 81.2,
+              "precision_ci": [
+                62.1,
+                96.3
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 85.71,
+                "f1": 80.0
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.54,
+                "f1": 99.3
+              },
+              "ceafe": {
+                "r": 99.04,
+                "p": 98.56,
+                "f1": 98.8
+              },
+              "lea": {
+                "r": 97.22,
+                "p": 97.22,
+                "f1": 97.22
+              },
+              "conll_f1": 92.7
+            },
+            "predicted_links": 15,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 85.5,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 1,
+                "fn": 3,
+                "precision": 90.0,
+                "recall": 75.0,
+                "f1": 81.8,
+                "precision_ci": [
+                  59.6,
+                  98.2
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 8,
+              "fp": 1,
+              "fn": 9,
+              "precision": 88.9,
+              "recall": 47.1,
+              "f1": 61.5,
+              "precision_ci": [
+                56.5,
+                98.0
+              ],
+              "recall_ci": [
+                26.2,
+                69.0
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 50.0,
+                "p": 80.0,
+                "f1": 61.54
+              },
+              "b3": {
+                "r": 98.14,
+                "p": 99.53,
+                "f1": 98.83
+              },
+              "ceafe": {
+                "r": 98.99,
+                "p": 97.58,
+                "f1": 98.28
+              },
+              "lea": {
+                "r": 95.81,
+                "p": 95.81,
+                "f1": 95.81
+              },
+              "conll_f1": 86.22
+            },
+            "predicted_links": 10,
+            "predicted_multi_mention_clusters": 10,
+            "pr_auc": 79.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 3,
+                "fp": 1,
+                "fn": 5,
+                "precision": 75.0,
+                "recall": 37.5,
+                "f1": 50.0,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  13.7,
+                  69.4
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              35.3,
+              85.7
+            ],
+            "conll_f1_ci": [
+              77.9,
+              95.0
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "best_epoch": 6,
+        "epochs_run": 36,
+        "best_dev_pr_auc": 0.8,
+        "threshold": 0.48885607719421387,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.85,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 2,
+              "fn": 5,
+              "precision": 85.7,
+              "recall": 70.6,
+              "f1": 77.4,
+              "precision_ci": [
+                60.1,
+                96.0
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 84.62,
+                "f1": 75.86
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 99.54,
+                "f1": 99.19
+              },
+              "ceafe": {
+                "r": 98.96,
+                "p": 98.25,
+                "f1": 98.6
+              },
+              "lea": {
+                "r": 96.75,
+                "p": 96.75,
+                "f1": 96.75
+              },
+              "conll_f1": 91.22
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 80.0,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 8,
+                "fp": 1,
+                "fn": 4,
+                "precision": 88.9,
+                "recall": 66.7,
+                "f1": 76.2,
+                "precision_ci": [
+                  56.5,
+                  98.0
+                ],
+                "recall_ci": [
+                  39.1,
+                  86.2
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              87.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 1,
+              "fn": 7,
+              "precision": 90.9,
+              "recall": 58.8,
+              "f1": 71.4,
+              "precision_ci": [
+                62.3,
+                98.4
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 83.33,
+                "f1": 71.43
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 99.53,
+                "f1": 99.03
+              },
+              "ceafe": {
+                "r": 99.15,
+                "p": 98.2,
+                "f1": 98.67
+              },
+              "lea": {
+                "r": 96.51,
+                "p": 96.74,
+                "f1": 96.63
+              },
+              "conll_f1": 89.71
+            },
+            "predicted_links": 12,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 72.4,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 1,
+                "fn": 3,
+                "precision": 83.3,
+                "recall": 62.5,
+                "f1": 71.4,
+                "precision_ci": [
+                  43.6,
+                  97.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              48.6,
+              88.9
+            ],
+            "conll_f1_ci": [
+              82.6,
+              96.1
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "best_epoch": 6,
+        "epochs_run": 36,
+        "best_dev_pr_auc": 0.9074,
+        "threshold": 0.4511430561542511,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.88,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 76.5,
+              "f1": 86.7,
+              "precision_ci": [
+                77.2,
+                100.0
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 100.0,
+                "f1": 85.71
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 100.0,
+                "f1": 99.53
+              },
+              "ceafe": {
+                "r": 99.68,
+                "p": 98.73,
+                "f1": 99.2
+              },
+              "lea": {
+                "r": 98.14,
+                "p": 98.14,
+                "f1": 98.14
+              },
+              "conll_f1": 94.81
+            },
+            "predicted_links": 13,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 90.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              82.4,
+              100.0
+            ],
+            "conll_f1_ci": [
+              92.9,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 0,
+              "fn": 8,
+              "precision": 100.0,
+              "recall": 52.9,
+              "f1": 69.2,
+              "precision_ci": [
+                70.1,
+                100.0
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 90.0,
+                "f1": 69.23
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 99.77,
+                "f1": 99.03
+              },
+              "ceafe": {
+                "r": 99.15,
+                "p": 97.73,
+                "f1": 98.43
+              },
+              "lea": {
+                "r": 96.28,
+                "p": 96.51,
+                "f1": 96.4
+              },
+              "conll_f1": 88.9
+            },
+            "predicted_links": 10,
+            "predicted_multi_mention_clusters": 10,
+            "pr_auc": 76.0,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 0,
+                "fn": 4,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  51.0,
+                  100.0
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              50.0,
+              88.0
+            ],
+            "conll_f1_ci": [
+              82.2,
+              96.4
+            ]
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "best_epoch": 7,
+        "epochs_run": 37,
+        "best_dev_pr_auc": 0.827,
+        "threshold": 0.4895627200603485,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.89,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 5,
+              "fn": 3,
+              "precision": 73.7,
+              "recall": 82.4,
+              "f1": 77.8,
+              "precision_ci": [
+                51.2,
+                88.2
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 76.47,
+                "f1": 78.79
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 98.99,
+                "f1": 99.15
+              },
+              "ceafe": {
+                "r": 98.55,
+                "p": 98.78,
+                "f1": 98.67
+              },
+              "lea": {
+                "r": 97.22,
+                "p": 96.98,
+                "f1": 97.1
+              },
+              "conll_f1": 92.2
+            },
+            "predicted_links": 19,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 82.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 10,
+                "fp": 5,
+                "fn": 2,
+                "precision": 66.7,
+                "recall": 83.3,
+                "f1": 74.1,
+                "precision_ci": [
+                  41.7,
+                  84.8
+                ],
+                "recall_ci": [
+                  55.2,
+                  95.3
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              72.1,
+              100.0
+            ],
+            "conll_f1_ci": [
+              89.9,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 1,
+              "fn": 5,
+              "precision": 92.3,
+              "recall": 70.6,
+              "f1": 80.0,
+              "precision_ci": [
+                66.7,
+                98.6
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 84.62,
+                "f1": 75.86
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 99.53,
+                "f1": 99.18
+              },
+              "ceafe": {
+                "r": 98.95,
+                "p": 98.24,
+                "f1": 98.6
+              },
+              "lea": {
+                "r": 96.74,
+                "p": 96.74,
+                "f1": 96.74
+              },
+              "conll_f1": 91.21
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 86.8,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 1,
+                "fn": 1,
+                "precision": 87.5,
+                "recall": 87.5,
+                "f1": 87.5,
+                "precision_ci": [
+                  52.9,
+                  97.8
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              61.5,
+              94.1
+            ],
+            "conll_f1_ci": [
+              85.3,
+              97.8
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2026,
+        "best_epoch": 9,
+        "epochs_run": 39,
+        "best_dev_pr_auc": 0.8287,
+        "threshold": 0.5196426510810852,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.97,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "precision": 92.9,
+              "recall": 76.5,
+              "f1": 83.9,
+              "precision_ci": [
+                68.5,
+                98.7
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 92.31,
+                "f1": 82.76
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.77,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.36,
+                "p": 98.64,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.73
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 82.9,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 1,
+              "fn": 8,
+              "precision": 90.0,
+              "recall": 52.9,
+              "f1": 66.7,
+              "precision_ci": [
+                59.6,
+                98.2
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 81.82,
+                "f1": 66.67
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 99.53,
+                "f1": 98.91
+              },
+              "ceafe": {
+                "r": 99.07,
+                "p": 97.88,
+                "f1": 98.47
+              },
+              "lea": {
+                "r": 96.05,
+                "p": 96.28,
+                "f1": 96.16
+              },
+              "conll_f1": 88.02
+            },
+            "predicted_links": 11,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 75.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 1,
+                "fn": 4,
+                "precision": 80.0,
+                "recall": 50.0,
+                "f1": 61.5,
+                "precision_ci": [
+                  37.6,
+                  96.4
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              46.2,
+              87.0
+            ],
+            "conll_f1_ci": [
+              80.9,
+              96.0
+            ]
+          }
+        }
+      }
+    ],
+    "pretrained_gvc": [
+      {
+        "seed": 13,
+        "threshold": 0.4724934995174408,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 5,
+              "fn": 4,
+              "precision": 72.2,
+              "recall": 76.5,
+              "f1": 74.3,
+              "precision_ci": [
+                49.1,
+                87.5
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 76.47,
+                "f1": 78.79
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 98.99,
+                "f1": 99.15
+              },
+              "ceafe": {
+                "r": 98.55,
+                "p": 98.78,
+                "f1": 98.67
+              },
+              "lea": {
+                "r": 97.22,
+                "p": 96.98,
+                "f1": 97.1
+              },
+              "conll_f1": 92.2
+            },
+            "predicted_links": 18,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 77.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 5,
+                "fn": 3,
+                "precision": 64.3,
+                "recall": 75.0,
+                "f1": 69.2,
+                "precision_ci": [
+                  38.8,
+                  83.7
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              67.5,
+              100.0
+            ],
+            "conll_f1_ci": [
+              89.9,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 10,
+              "fn": 5,
+              "precision": 54.5,
+              "recall": 70.6,
+              "f1": 61.5,
+              "precision_ci": [
+                34.7,
+                73.1
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 52.38,
+                "f1": 59.46
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 97.67,
+                "f1": 98.25
+              },
+              "ceafe": {
+                "r": 96.54,
+                "p": 97.72,
+                "f1": 97.12
+              },
+              "lea": {
+                "r": 93.72,
+                "p": 93.72,
+                "f1": 93.72
+              },
+              "conll_f1": 84.94
+            },
+            "predicted_links": 23,
+            "predicted_multi_mention_clusters": 17,
+            "pr_auc": 75.5,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 3,
+                "fn": 1,
+                "precision": 70.0,
+                "recall": 87.5,
+                "f1": 77.8,
+                "precision_ci": [
+                  39.7,
+                  89.2
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 7,
+                "fn": 0,
+                "precision": 41.7,
+                "recall": 100.0,
+                "f1": 58.8,
+                "precision_ci": [
+                  19.3,
+                  68.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              34.8,
+              87.5
+            ],
+            "conll_f1_ci": [
+              76.6,
+              94.8
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "threshold": 0.47679001092910767,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 4,
+              "fn": 4,
+              "precision": 76.5,
+              "recall": 76.5,
+              "f1": 76.5,
+              "precision_ci": [
+                52.7,
+                90.4
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 70.59,
+                "f1": 72.73
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 98.84,
+                "f1": 98.96
+              },
+              "ceafe": {
+                "r": 98.11,
+                "p": 98.35,
+                "f1": 98.23
+              },
+              "lea": {
+                "r": 96.06,
+                "p": 96.06,
+                "f1": 96.06
+              },
+              "conll_f1": 89.97
+            },
+            "predicted_links": 18,
+            "predicted_multi_mention_clusters": 15,
+            "pr_auc": 76.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 3,
+                "fn": 3,
+                "precision": 75.0,
+                "recall": 75.0,
+                "f1": 75.0,
+                "precision_ci": [
+                  46.8,
+                  91.1
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              86.1,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 7,
+              "fp": 12,
+              "fn": 10,
+              "precision": 36.8,
+              "recall": 41.2,
+              "f1": 38.9,
+              "precision_ci": [
+                19.1,
+                59.0
+              ],
+              "recall_ci": [
+                21.6,
+                64.0
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 43.75,
+                "p": 36.84,
+                "f1": 40.0
+              },
+              "b3": {
+                "r": 97.83,
+                "p": 97.21,
+                "f1": 97.52
+              },
+              "ceafe": {
+                "r": 95.76,
+                "p": 96.46,
+                "f1": 96.11
+              },
+              "lea": {
+                "r": 90.93,
+                "p": 91.16,
+                "f1": 91.05
+              },
+              "conll_f1": 77.88
+            },
+            "predicted_links": 19,
+            "predicted_multi_mention_clusters": 17,
+            "pr_auc": 46.2,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 3,
+                "fp": 3,
+                "fn": 5,
+                "precision": 50.0,
+                "recall": 37.5,
+                "f1": 42.9,
+                "precision_ci": [
+                  18.8,
+                  81.2
+                ],
+                "recall_ci": [
+                  13.7,
+                  69.4
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 4,
+                "fp": 9,
+                "fn": 1,
+                "precision": 30.8,
+                "recall": 80.0,
+                "f1": 44.4,
+                "precision_ci": [
+                  12.7,
+                  57.6
+                ],
+                "recall_ci": [
+                  37.6,
+                  96.4
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              16.7,
+              69.0
+            ],
+            "conll_f1_ci": [
+              69.7,
+              89.7
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "threshold": 0.46989020705223083,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 6,
+              "fn": 5,
+              "precision": 66.7,
+              "recall": 70.6,
+              "f1": 68.6,
+              "precision_ci": [
+                43.7,
+                83.7
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 70.59,
+                "f1": 72.73
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 98.76,
+                "f1": 98.92
+              },
+              "ceafe": {
+                "r": 98.35,
+                "p": 98.58,
+                "f1": 98.46
+              },
+              "lea": {
+                "r": 96.29,
+                "p": 96.06,
+                "f1": 96.17
+              },
+              "conll_f1": 90.04
+            },
+            "predicted_links": 18,
+            "predicted_multi_mention_clusters": 15,
+            "pr_auc": 76.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1,
+                "precision": 50.0,
+                "recall": 50.0,
+                "f1": 50.0,
+                "precision_ci": [
+                  9.5,
+                  90.5
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 8,
+                "fp": 5,
+                "fn": 4,
+                "precision": 61.5,
+                "recall": 66.7,
+                "f1": 64.0,
+                "precision_ci": [
+                  35.5,
+                  82.3
+                ],
+                "recall_ci": [
+                  39.1,
+                  86.2
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              60.2,
+              100.0
+            ],
+            "conll_f1_ci": [
+              87.1,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 10,
+              "fn": 5,
+              "precision": 54.5,
+              "recall": 70.6,
+              "f1": 61.5,
+              "precision_ci": [
+                34.7,
+                73.1
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 50.0,
+                "f1": 57.89
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 97.44,
+                "f1": 98.13
+              },
+              "ceafe": {
+                "r": 96.22,
+                "p": 97.63,
+                "f1": 96.92
+              },
+              "lea": {
+                "r": 93.26,
+                "p": 93.26,
+                "f1": 93.26
+              },
+              "conll_f1": 84.31
+            },
+            "predicted_links": 23,
+            "predicted_multi_mention_clusters": 18,
+            "pr_auc": 67.8,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 2,
+                "fn": 1,
+                "precision": 77.8,
+                "recall": 87.5,
+                "f1": 82.4,
+                "precision_ci": [
+                  45.3,
+                  93.7
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 8,
+                "fn": 0,
+                "precision": 38.5,
+                "recall": 100.0,
+                "f1": 55.6,
+                "precision_ci": [
+                  17.7,
+                  64.5
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              36.4,
+              84.0
+            ],
+            "conll_f1_ci": [
+              76.5,
+              93.2
+            ]
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "threshold": 0.4787789285182953,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 6,
+              "fn": 4,
+              "precision": 68.4,
+              "recall": 76.5,
+              "f1": 72.2,
+              "precision_ci": [
+                46.0,
+                84.6
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 70.59,
+                "f1": 72.73
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 98.69,
+                "f1": 98.88
+              },
+              "ceafe": {
+                "r": 98.14,
+                "p": 98.37,
+                "f1": 98.25
+              },
+              "lea": {
+                "r": 96.29,
+                "p": 95.82,
+                "f1": 96.06
+              },
+              "conll_f1": 89.95
+            },
+            "predicted_links": 19,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 78.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1,
+                "precision": 50.0,
+                "recall": 50.0,
+                "f1": 50.0,
+                "precision_ci": [
+                  9.5,
+                  90.5
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 4,
+                "fn": 3,
+                "precision": 69.2,
+                "recall": 75.0,
+                "f1": 72.0,
+                "precision_ci": [
+                  42.4,
+                  87.3
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              64.3,
+              100.0
+            ],
+            "conll_f1_ci": [
+              87.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 9,
+              "fn": 5,
+              "precision": 57.1,
+              "recall": 70.6,
+              "f1": 63.2,
+              "precision_ci": [
+                36.5,
+                75.5
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 52.38,
+                "f1": 59.46
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 97.67,
+                "f1": 98.25
+              },
+              "ceafe": {
+                "r": 96.7,
+                "p": 97.88,
+                "f1": 97.29
+              },
+              "lea": {
+                "r": 93.72,
+                "p": 93.72,
+                "f1": 93.72
+              },
+              "conll_f1": 85.0
+            },
+            "predicted_links": 22,
+            "predicted_multi_mention_clusters": 18,
+            "pr_auc": 77.3,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": [
+                  0.0,
+                  79.3
+                ],
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 4,
+                "fn": 1,
+                "precision": 63.6,
+                "recall": 87.5,
+                "f1": 73.7,
+                "precision_ci": [
+                  35.4,
+                  84.8
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 4,
+                "fn": 0,
+                "precision": 55.6,
+                "recall": 100.0,
+                "f1": 71.4,
+                "precision_ci": [
+                  26.7,
+                  81.1
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              38.7,
+              84.8
+            ],
+            "conll_f1_ci": [
+              77.2,
+              93.6
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2026,
+        "threshold": 0.5055767893791199,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 4,
+              "fn": 4,
+              "precision": 76.5,
+              "recall": 76.5,
+              "f1": 76.5,
+              "precision_ci": [
+                52.7,
+                90.4
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 81.25,
+                "f1": 81.25
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 99.23,
+                "f1": 99.27
+              },
+              "ceafe": {
+                "r": 98.83,
+                "p": 98.83,
+                "f1": 98.83
+              },
+              "lea": {
+                "r": 97.45,
+                "p": 97.22,
+                "f1": 97.33
+              },
+              "conll_f1": 93.12
+            },
+            "predicted_links": 17,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 71.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 3,
+                "fn": 3,
+                "precision": 75.0,
+                "recall": 75.0,
+                "f1": 75.0,
+                "precision_ci": [
+                  46.8,
+                  91.1
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 8,
+              "fp": 3,
+              "fn": 9,
+              "precision": 72.7,
+              "recall": 47.1,
+              "f1": 57.1,
+              "precision_ci": [
+                43.4,
+                90.3
+              ],
+              "recall_ci": [
+                26.2,
+                69.0
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 50.0,
+                "p": 66.67,
+                "f1": 57.14
+              },
+              "b3": {
+                "r": 98.06,
+                "p": 99.07,
+                "f1": 98.56
+              },
+              "ceafe": {
+                "r": 98.34,
+                "p": 97.4,
+                "f1": 97.87
+              },
+              "lea": {
+                "r": 94.65,
+                "p": 94.88,
+                "f1": 94.77
+              },
+              "conll_f1": 84.52
+            },
+            "predicted_links": 12,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 61.3,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 3,
+                "fp": 1,
+                "fn": 5,
+                "precision": 75.0,
+                "recall": 37.5,
+                "f1": 50.0,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  13.7,
+                  69.4
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 2,
+                "fn": 0,
+                "precision": 71.4,
+                "recall": 100.0,
+                "f1": 83.3,
+                "precision_ci": [
+                  35.9,
+                  91.8
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              35.7,
+              77.8
+            ],
+            "conll_f1_ci": [
+              77.2,
+              92.8
+            ]
+          }
+        }
+      }
+    ],
+    "graphsage_pt_gvc": [
+      {
+        "seed": 13,
+        "best_epoch": 3,
+        "epochs_run": 33,
+        "best_dev_pr_auc": 0.8047,
+        "threshold": 0.49532797932624817,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.82,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 1,
+              "fn": 7,
+              "precision": 90.9,
+              "recall": 58.8,
+              "f1": 71.4,
+              "precision_ci": [
+                62.3,
+                98.4
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 90.91,
+                "f1": 74.07
+              },
+              "b3": {
+                "r": 98.61,
+                "p": 99.77,
+                "f1": 99.18
+              },
+              "ceafe": {
+                "r": 99.2,
+                "p": 98.02,
+                "f1": 98.6
+              },
+              "lea": {
+                "r": 96.75,
+                "p": 96.75,
+                "f1": 96.75
+              },
+              "conll_f1": 90.62
+            },
+            "predicted_links": 11,
+            "predicted_multi_mention_clusters": 10,
+            "pr_auc": 80.5,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 6,
+                "fp": 1,
+                "fn": 6,
+                "precision": 85.7,
+                "recall": 50.0,
+                "f1": 63.2,
+                "precision_ci": [
+                  48.7,
+                  97.4
+                ],
+                "recall_ci": [
+                  25.4,
+                  74.6
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              61.3,
+              100.0
+            ],
+            "conll_f1_ci": [
+              87.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 3,
+              "fn": 5,
+              "precision": 80.0,
+              "recall": 70.6,
+              "f1": 75.0,
+              "precision_ci": [
+                54.8,
+                93.0
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 73.33,
+                "f1": 70.97
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 99.07,
+                "f1": 98.95
+              },
+              "ceafe": {
+                "r": 98.35,
+                "p": 98.11,
+                "f1": 98.23
+              },
+              "lea": {
+                "r": 96.05,
+                "p": 96.05,
+                "f1": 96.05
+              },
+              "conll_f1": 89.38
+            },
+            "predicted_links": 16,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 79.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 87.5,
+                "f1": 93.3,
+                "precision_ci": [
+                  64.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 3,
+                "fn": 0,
+                "precision": 62.5,
+                "recall": 100.0,
+                "f1": 76.9,
+                "precision_ci": [
+                  30.6,
+                  86.3
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              50.0,
+              90.0
+            ],
+            "conll_f1_ci": [
+              82.3,
+              95.8
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "best_epoch": 2,
+        "epochs_run": 32,
+        "best_dev_pr_auc": 0.8613,
+        "threshold": 0.4716072380542755,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.81,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 16,
+              "fp": 4,
+              "fn": 1,
+              "precision": 80.0,
+              "recall": 94.1,
+              "f1": 86.5,
+              "precision_ci": [
+                58.4,
+                91.9
+              ],
+              "recall_ci": [
+                73.0,
+                99.0
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 93.75,
+                "p": 78.95,
+                "f1": 85.71
+              },
+              "b3": {
+                "r": 99.77,
+                "p": 98.99,
+                "f1": 99.38
+              },
+              "ceafe": {
+                "r": 98.67,
+                "p": 99.39,
+                "f1": 99.02
+              },
+              "lea": {
+                "r": 97.91,
+                "p": 97.68,
+                "f1": 97.8
+              },
+              "conll_f1": 94.7
+            },
+            "predicted_links": 20,
+            "predicted_multi_mention_clusters": 17,
+            "pr_auc": 86.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 12,
+                "fp": 3,
+                "fn": 0,
+                "precision": 80.0,
+                "recall": 100.0,
+                "f1": 88.9,
+                "precision_ci": [
+                  54.8,
+                  93.0
+                ],
+                "recall_ci": [
+                  75.7,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 13,
+              "fn": 4,
+              "precision": 50.0,
+              "recall": 76.5,
+              "f1": 60.5,
+              "precision_ci": [
+                32.1,
+                67.9
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 46.15,
+                "f1": 57.14
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 96.67,
+                "f1": 97.85
+              },
+              "ceafe": {
+                "r": 95.24,
+                "p": 97.6,
+                "f1": 96.41
+              },
+              "lea": {
+                "r": 92.09,
+                "p": 91.86,
+                "f1": 91.98
+              },
+              "conll_f1": 83.8
+            },
+            "predicted_links": 27,
+            "predicted_multi_mention_clusters": 23,
+            "pr_auc": 70.4,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 8,
+                "fp": 5,
+                "fn": 0,
+                "precision": 61.5,
+                "recall": 100.0,
+                "f1": 76.2,
+                "precision_ci": [
+                  35.5,
+                  82.3
+                ],
+                "recall_ci": [
+                  67.6,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 8,
+                "fn": 0,
+                "precision": 38.5,
+                "recall": 100.0,
+                "f1": 55.6,
+                "precision_ci": [
+                  17.7,
+                  64.5
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              39.1,
+              84.4
+            ],
+            "conll_f1_ci": [
+              76.7,
+              93.5
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "best_epoch": 6,
+        "epochs_run": 36,
+        "best_dev_pr_auc": 0.8812,
+        "threshold": 0.44989919662475586,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.86,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 3,
+              "fn": 3,
+              "precision": 82.4,
+              "recall": 82.4,
+              "f1": 82.4,
+              "precision_ci": [
+                59.0,
+                93.8
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 81.25,
+                "f1": 81.25
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 99.3,
+                "f1": 99.3
+              },
+              "ceafe": {
+                "r": 98.89,
+                "p": 98.89,
+                "f1": 98.89
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.15
+            },
+            "predicted_links": 17,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 88.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 10,
+                "fp": 3,
+                "fn": 2,
+                "precision": 76.9,
+                "recall": 83.3,
+                "f1": 80.0,
+                "precision_ci": [
+                  49.7,
+                  91.8
+                ],
+                "recall_ci": [
+                  55.2,
+                  95.3
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              77.5,
+              100.0
+            ],
+            "conll_f1_ci": [
+              91.1,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 2,
+              "fn": 7,
+              "precision": 83.3,
+              "recall": 58.8,
+              "f1": 69.0,
+              "precision_ci": [
+                55.2,
+                95.3
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 76.92,
+                "f1": 68.97
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 99.3,
+                "f1": 98.91
+              },
+              "ceafe": {
+                "r": 98.58,
+                "p": 97.87,
+                "f1": 98.23
+              },
+              "lea": {
+                "r": 95.81,
+                "p": 96.05,
+                "f1": 95.93
+              },
+              "conll_f1": 88.7
+            },
+            "predicted_links": 13,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 74.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 62.5,
+                "f1": 76.9,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 2,
+                "fn": 0,
+                "precision": 71.4,
+                "recall": 100.0,
+                "f1": 83.3,
+                "precision_ci": [
+                  35.9,
+                  91.8
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              51.9,
+              87.5
+            ],
+            "conll_f1_ci": [
+              82.8,
+              96.4
+            ]
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "best_epoch": 5,
+        "epochs_run": 35,
+        "best_dev_pr_auc": 0.8734,
+        "threshold": 0.4818859100341797,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.84,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "precision": 92.9,
+              "recall": 76.5,
+              "f1": 83.9,
+              "precision_ci": [
+                68.5,
+                98.7
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 92.31,
+                "f1": 82.76
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.77,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.36,
+                "p": 98.64,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.73
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 87.3,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 1,
+                "fn": 3,
+                "precision": 90.0,
+                "recall": 75.0,
+                "f1": 81.8,
+                "precision_ci": [
+                  59.6,
+                  98.2
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              78.9,
+              100.0
+            ],
+            "conll_f1_ci": [
+              91.5,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 1,
+              "fn": 5,
+              "precision": 92.3,
+              "recall": 70.6,
+              "f1": 80.0,
+              "precision_ci": [
+                66.7,
+                98.6
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 68.75,
+                "p": 84.62,
+                "f1": 75.86
+              },
+              "b3": {
+                "r": 98.84,
+                "p": 99.53,
+                "f1": 99.18
+              },
+              "ceafe": {
+                "r": 98.95,
+                "p": 98.24,
+                "f1": 98.6
+              },
+              "lea": {
+                "r": 96.74,
+                "p": 96.74,
+                "f1": 96.74
+              },
+              "conll_f1": 91.21
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 82.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 7,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 87.5,
+                "f1": 93.3,
+                "precision_ci": [
+                  64.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  52.9,
+                  97.8
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 1,
+                "fn": 0,
+                "precision": 83.3,
+                "recall": 100.0,
+                "f1": 90.9,
+                "precision_ci": [
+                  43.6,
+                  97.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              61.5,
+              94.1
+            ],
+            "conll_f1_ci": [
+              85.3,
+              97.8
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2026,
+        "best_epoch": 8,
+        "epochs_run": 38,
+        "best_dev_pr_auc": 0.8483,
+        "threshold": 0.5060045123100281,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.99,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "precision": 92.9,
+              "recall": 76.5,
+              "f1": 83.9,
+              "precision_ci": [
+                68.5,
+                98.7
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 92.31,
+                "f1": 82.76
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.77,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.36,
+                "p": 98.64,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.73
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 84.8,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 1,
+              "fn": 8,
+              "precision": 90.0,
+              "recall": 52.9,
+              "f1": 66.7,
+              "precision_ci": [
+                59.6,
+                98.2
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 81.82,
+                "f1": 66.67
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 99.53,
+                "f1": 98.91
+              },
+              "ceafe": {
+                "r": 99.07,
+                "p": 97.88,
+                "f1": 98.47
+              },
+              "lea": {
+                "r": 96.05,
+                "p": 96.28,
+                "f1": 96.16
+              },
+              "conll_f1": 88.02
+            },
+            "predicted_links": 11,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 74.4,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 1,
+                "fn": 4,
+                "precision": 80.0,
+                "recall": 50.0,
+                "f1": 61.5,
+                "precision_ci": [
+                  37.6,
+                  96.4
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              46.2,
+              87.0
+            ],
+            "conll_f1_ci": [
+              80.9,
+              96.0
+            ]
+          }
+        }
+      }
+    ],
+    "pretrained_ecb": [
+      {
+        "seed": 13,
+        "threshold": 0.5037516355514526,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 4,
+              "fn": 3,
+              "precision": 77.8,
+              "recall": 82.4,
+              "f1": 80.0,
+              "precision_ci": [
+                54.8,
+                91.0
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 76.47,
+                "f1": 78.79
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 98.76,
+                "f1": 99.03
+              },
+              "ceafe": {
+                "r": 98.51,
+                "p": 98.74,
+                "f1": 98.62
+              },
+              "lea": {
+                "r": 97.45,
+                "p": 96.6,
+                "f1": 97.02
+              },
+              "conll_f1": 92.15
+            },
+            "predicted_links": 20,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 73.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 10,
+                "fp": 3,
+                "fn": 2,
+                "precision": 76.9,
+                "recall": 83.3,
+                "f1": 80.0,
+                "precision_ci": [
+                  49.7,
+                  91.8
+                ],
+                "recall_ci": [
+                  55.2,
+                  95.3
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              33.3,
+              100.0
+            ],
+            "conll_f1_ci": [
+              77.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 11,
+              "fp": 15,
+              "fn": 6,
+              "precision": 42.3,
+              "recall": 64.7,
+              "f1": 51.2,
+              "precision_ci": [
+                25.5,
+                61.1
+              ],
+              "recall_ci": [
+                41.3,
+                82.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 43.48,
+                "f1": 51.28
+              },
+              "b3": {
+                "r": 98.6,
+                "p": 96.78,
+                "f1": 97.69
+              },
+              "ceafe": {
+                "r": 96.37,
+                "p": 98.03,
+                "f1": 97.19
+              },
+              "lea": {
+                "r": 93.49,
+                "p": 92.95,
+                "f1": 93.22
+              },
+              "conll_f1": 82.05
+            },
+            "predicted_links": 27,
+            "predicted_multi_mention_clusters": 15,
+            "pr_auc": 59.2,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 5,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": [
+                  -0.0,
+                  43.4
+                ],
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 6,
+                "fp": 1,
+                "fn": 2,
+                "precision": 85.7,
+                "recall": 75.0,
+                "f1": 80.0,
+                "precision_ci": [
+                  48.7,
+                  97.4
+                ],
+                "recall_ci": [
+                  40.9,
+                  92.9
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 9,
+                "fn": 0,
+                "precision": 35.7,
+                "recall": 100.0,
+                "f1": 52.6,
+                "precision_ci": [
+                  16.3,
+                  61.2
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              28.6,
+              78.0
+            ],
+            "conll_f1_ci": [
+              74.2,
+              91.9
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "threshold": 0.5074701905250549,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 6,
+              "fn": 7,
+              "precision": 62.5,
+              "recall": 58.8,
+              "f1": 60.6,
+              "precision_ci": [
+                38.6,
+                81.5
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 60.0,
+                "f1": 58.06
+              },
+              "b3": {
+                "r": 98.38,
+                "p": 98.49,
+                "f1": 98.43
+              },
+              "ceafe": {
+                "r": 97.6,
+                "p": 97.36,
+                "f1": 97.48
+              },
+              "lea": {
+                "r": 94.43,
+                "p": 94.2,
+                "f1": 94.32
+              },
+              "conll_f1": 84.66
+            },
+            "predicted_links": 16,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 52.4,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  65.8
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 7,
+                "fp": 5,
+                "fn": 5,
+                "precision": 58.3,
+                "recall": 58.3,
+                "f1": 58.3,
+                "precision_ci": [
+                  32.0,
+                  80.7
+                ],
+                "recall_ci": [
+                  32.0,
+                  80.7
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              33.3,
+              100.0
+            ],
+            "conll_f1_ci": [
+              77.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 6,
+              "fp": 17,
+              "fn": 11,
+              "precision": 26.1,
+              "recall": 35.3,
+              "f1": 30.0,
+              "precision_ci": [
+                12.5,
+                46.5
+              ],
+              "recall_ci": [
+                17.3,
+                58.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 37.5,
+                "p": 27.27,
+                "f1": 31.58
+              },
+              "b3": {
+                "r": 97.6,
+                "p": 96.28,
+                "f1": 96.93
+              },
+              "ceafe": {
+                "r": 95.08,
+                "p": 96.48,
+                "f1": 95.77
+              },
+              "lea": {
+                "r": 90.0,
+                "p": 90.23,
+                "f1": 90.12
+              },
+              "conll_f1": 74.76
+            },
+            "predicted_links": 24,
+            "predicted_multi_mention_clusters": 16,
+            "pr_auc": 32.7,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 3,
+                "fp": 2,
+                "fn": 5,
+                "precision": 60.0,
+                "recall": 37.5,
+                "f1": 46.2,
+                "precision_ci": [
+                  23.1,
+                  88.2
+                ],
+                "recall_ci": [
+                  13.7,
+                  69.4
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 3,
+                "fp": 15,
+                "fn": 2,
+                "precision": 16.7,
+                "recall": 60.0,
+                "f1": 26.1,
+                "precision_ci": [
+                  5.8,
+                  39.2
+                ],
+                "recall_ci": [
+                  23.1,
+                  88.2
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              10.3,
+              60.0
+            ],
+            "conll_f1_ci": [
+              67.4,
+              85.9
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "threshold": 0.4698328971862793,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 5,
+              "fn": 4,
+              "precision": 72.2,
+              "recall": 76.5,
+              "f1": 74.3,
+              "precision_ci": [
+                49.1,
+                87.5
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 66.67,
+                "f1": 70.59
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 98.38,
+                "f1": 98.72
+              },
+              "ceafe": {
+                "r": 97.75,
+                "p": 98.22,
+                "f1": 97.99
+              },
+              "lea": {
+                "r": 95.82,
+                "p": 95.2,
+                "f1": 95.51
+              },
+              "conll_f1": 89.1
+            },
+            "predicted_links": 19,
+            "predicted_multi_mention_clusters": 15,
+            "pr_auc": 80.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 66.7,
+                "recall": 100.0,
+                "f1": 80.0,
+                "precision_ci": [
+                  20.8,
+                  93.9
+                ],
+                "recall_ci": [
+                  34.2,
+                  100.0
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 8,
+                "fp": 4,
+                "fn": 4,
+                "precision": 66.7,
+                "recall": 66.7,
+                "f1": 66.7,
+                "precision_ci": [
+                  39.1,
+                  86.2
+                ],
+                "recall_ci": [
+                  39.1,
+                  86.2
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              67.5,
+              100.0
+            ],
+            "conll_f1_ci": [
+              86.0,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 10,
+              "fn": 7,
+              "precision": 50.0,
+              "recall": 58.8,
+              "f1": 54.1,
+              "precision_ci": [
+                29.9,
+                70.1
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 52.63,
+                "f1": 57.14
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 97.91,
+                "f1": 98.22
+              },
+              "ceafe": {
+                "r": 97.29,
+                "p": 98.0,
+                "f1": 97.65
+              },
+              "lea": {
+                "r": 94.19,
+                "p": 94.42,
+                "f1": 94.3
+              },
+              "conll_f1": 84.34
+            },
+            "predicted_links": 21,
+            "predicted_multi_mention_clusters": 16,
+            "pr_auc": 72.0,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 7,
+                "fn": 3,
+                "precision": 41.7,
+                "recall": 62.5,
+                "f1": 50.0,
+                "precision_ci": [
+                  19.3,
+                  68.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 3,
+                "fn": 0,
+                "precision": 62.5,
+                "recall": 100.0,
+                "f1": 76.9,
+                "precision_ci": [
+                  30.6,
+                  86.3
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              37.5,
+              81.8
+            ],
+            "conll_f1_ci": [
+              78.2,
+              94.1
+            ]
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "threshold": 0.49336567521095276,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 16,
+              "fp": 22,
+              "fn": 1,
+              "precision": 42.1,
+              "recall": 94.1,
+              "f1": 58.2,
+              "precision_ci": [
+                27.9,
+                57.8
+              ],
+              "recall_ci": [
+                73.0,
+                99.0
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 93.75,
+                "p": 44.12,
+                "f1": 60.0
+              },
+              "b3": {
+                "r": 99.77,
+                "p": 94.93,
+                "f1": 97.29
+              },
+              "ceafe": {
+                "r": 94.13,
+                "p": 98.39,
+                "f1": 96.21
+              },
+              "lea": {
+                "r": 93.04,
+                "p": 91.26,
+                "f1": 92.14
+              },
+              "conll_f1": 84.5
+            },
+            "predicted_links": 40,
+            "predicted_multi_mention_clusters": 23,
+            "pr_auc": 60.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 2,
+                "fp": 8,
+                "fn": 0,
+                "precision": 20.0,
+                "recall": 100.0,
+                "f1": 33.3,
+                "precision_ci": [
+                  5.7,
+                  51.0
+                ],
+                "recall_ci": [
+                  34.2,
+                  100.0
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 11,
+                "fp": 13,
+                "fn": 1,
+                "precision": 45.8,
+                "recall": 91.7,
+                "f1": 61.1,
+                "precision_ci": [
+                  27.9,
+                  64.9
+                ],
+                "recall_ci": [
+                  64.6,
+                  98.5
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              50.0,
+              100.0
+            ],
+            "conll_f1_ci": [
+              81.4,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 31,
+              "fn": 3,
+              "precision": 31.1,
+              "recall": 82.4,
+              "f1": 45.2,
+              "precision_ci": [
+                19.5,
+                45.7
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 38.24,
+                "f1": 52.0
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 94.53,
+                "f1": 96.86
+              },
+              "ceafe": {
+                "r": 93.37,
+                "p": 97.61,
+                "f1": 95.44
+              },
+              "lea": {
+                "r": 91.63,
+                "p": 90.08,
+                "f1": 90.85
+              },
+              "conll_f1": 81.43
+            },
+            "predicted_links": 46,
+            "predicted_multi_mention_clusters": 21,
+            "pr_auc": 67.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 3,
+                "fp": 11,
+                "fn": 1,
+                "precision": 21.4,
+                "recall": 75.0,
+                "f1": 33.3,
+                "precision_ci": [
+                  7.6,
+                  47.6
+                ],
+                "recall_ci": [
+                  30.1,
+                  95.4
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 6,
+                "fp": 3,
+                "fn": 2,
+                "precision": 66.7,
+                "recall": 75.0,
+                "f1": 70.6,
+                "precision_ci": [
+                  35.4,
+                  87.9
+                ],
+                "recall_ci": [
+                  40.9,
+                  92.9
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 17,
+                "fn": 0,
+                "precision": 22.7,
+                "recall": 100.0,
+                "f1": 37.0,
+                "precision_ci": [
+                  10.1,
+                  43.4
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              28.6,
+              75.0
+            ],
+            "conll_f1_ci": [
+              75.8,
+              91.2
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2026,
+        "threshold": 0.5140448212623596,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 12,
+              "fp": 3,
+              "fn": 5,
+              "precision": 80.0,
+              "recall": 70.6,
+              "f1": 75.0,
+              "precision_ci": [
+                54.8,
+                93.0
+              ],
+              "recall_ci": [
+                46.9,
+                86.7
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 85.71,
+                "f1": 80.0
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.46,
+                "f1": 99.26
+              },
+              "ceafe": {
+                "r": 99.07,
+                "p": 98.59,
+                "f1": 98.83
+              },
+              "lea": {
+                "r": 97.45,
+                "p": 97.22,
+                "f1": 97.33
+              },
+              "conll_f1": 92.7
+            },
+            "predicted_links": 15,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 73.8,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 8,
+                "fp": 2,
+                "fn": 4,
+                "precision": 80.0,
+                "recall": 66.7,
+                "f1": 72.7,
+                "precision_ci": [
+                  49.0,
+                  94.3
+                ],
+                "recall_ci": [
+                  39.1,
+                  86.2
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              64.0,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 4,
+              "fn": 8,
+              "precision": 69.2,
+              "recall": 52.9,
+              "f1": 60.0,
+              "precision_ci": [
+                42.4,
+                87.3
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 64.29,
+                "f1": 60.0
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 98.84,
+                "f1": 98.57
+              },
+              "ceafe": {
+                "r": 98.14,
+                "p": 97.67,
+                "f1": 97.9
+              },
+              "lea": {
+                "r": 94.88,
+                "p": 95.12,
+                "f1": 95.0
+              },
+              "conll_f1": 85.49
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 60.0,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 1,
+                "fn": 4,
+                "precision": 80.0,
+                "recall": 50.0,
+                "f1": 61.5,
+                "precision_ci": [
+                  37.6,
+                  96.4
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 3,
+                "fn": 0,
+                "precision": 62.5,
+                "recall": 100.0,
+                "f1": 76.9,
+                "precision_ci": [
+                  30.6,
+                  86.3
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              39.0,
+              80.0
+            ],
+            "conll_f1_ci": [
+              77.8,
+              93.5
+            ]
+          }
+        }
+      }
+    ],
+    "graphsage_pt_ecb": [
+      {
+        "seed": 13,
+        "best_epoch": 5,
+        "epochs_run": 35,
+        "best_dev_pr_auc": 0.8786,
+        "threshold": 0.49771344661712646,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.87,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "precision": 92.9,
+              "recall": 76.5,
+              "f1": 83.9,
+              "precision_ci": [
+                68.5,
+                98.7
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 92.31,
+                "f1": 82.76
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.77,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.36,
+                "p": 98.64,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.73
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 87.9,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 1,
+              "fn": 7,
+              "precision": 90.9,
+              "recall": 58.8,
+              "f1": 71.4,
+              "precision_ci": [
+                62.3,
+                98.4
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 83.33,
+                "f1": 71.43
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 99.53,
+                "f1": 99.03
+              },
+              "ceafe": {
+                "r": 99.15,
+                "p": 98.2,
+                "f1": 98.67
+              },
+              "lea": {
+                "r": 96.51,
+                "p": 96.74,
+                "f1": 96.63
+              },
+              "conll_f1": 89.71
+            },
+            "predicted_links": 12,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 77.3,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 1,
+                "fn": 3,
+                "precision": 83.3,
+                "recall": 62.5,
+                "f1": 71.4,
+                "precision_ci": [
+                  43.6,
+                  97.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              48.6,
+              88.9
+            ],
+            "conll_f1_ci": [
+              82.6,
+              96.1
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "best_epoch": 7,
+        "epochs_run": 37,
+        "best_dev_pr_auc": 0.8049,
+        "threshold": 0.49072256684303284,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.86,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 3,
+              "fn": 4,
+              "precision": 81.2,
+              "recall": 76.5,
+              "f1": 78.8,
+              "precision_ci": [
+                57.0,
+                93.4
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 80.0,
+                "f1": 77.42
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.3,
+                "f1": 99.19
+              },
+              "ceafe": {
+                "r": 98.71,
+                "p": 98.48,
+                "f1": 98.6
+              },
+              "lea": {
+                "r": 96.75,
+                "p": 96.75,
+                "f1": 96.75
+              },
+              "conll_f1": 91.74
+            },
+            "predicted_links": 16,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 80.5,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 2,
+                "fn": 0,
+                "precision": 60.0,
+                "recall": 100.0,
+                "f1": 75.0,
+                "precision_ci": [
+                  23.1,
+                  88.2
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 1,
+                "fn": 3,
+                "precision": 90.0,
+                "recall": 75.0,
+                "f1": 81.8,
+                "precision_ci": [
+                  59.6,
+                  98.2
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              50.0,
+              100.0
+            ],
+            "conll_f1_ci": [
+              82.9,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 2,
+              "fn": 7,
+              "precision": 83.3,
+              "recall": 58.8,
+              "f1": 69.0,
+              "precision_ci": [
+                55.2,
+                95.3
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 76.92,
+                "f1": 68.97
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 99.3,
+                "f1": 98.91
+              },
+              "ceafe": {
+                "r": 98.82,
+                "p": 98.11,
+                "f1": 98.47
+              },
+              "lea": {
+                "r": 96.05,
+                "p": 96.28,
+                "f1": 96.16
+              },
+              "conll_f1": 88.78
+            },
+            "predicted_links": 13,
+            "predicted_multi_mention_clusters": 13,
+            "pr_auc": 77.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 1,
+                "fn": 3,
+                "precision": 83.3,
+                "recall": 62.5,
+                "f1": 71.4,
+                "precision_ci": [
+                  43.6,
+                  97.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 1,
+                "fn": 0,
+                "precision": 83.3,
+                "recall": 100.0,
+                "f1": 90.9,
+                "precision_ci": [
+                  43.6,
+                  97.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              46.2,
+              86.5
+            ],
+            "conll_f1_ci": [
+              81.5,
+              94.4
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "best_epoch": 5,
+        "epochs_run": 35,
+        "best_dev_pr_auc": 0.9189,
+        "threshold": 0.4612695872783661,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.82,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 76.5,
+              "f1": 86.7,
+              "precision_ci": [
+                77.2,
+                100.0
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 100.0,
+                "f1": 85.71
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 100.0,
+                "f1": 99.53
+              },
+              "ceafe": {
+                "r": 99.68,
+                "p": 98.73,
+                "f1": 99.2
+              },
+              "lea": {
+                "r": 98.14,
+                "p": 98.14,
+                "f1": 98.14
+              },
+              "conll_f1": 94.81
+            },
+            "predicted_links": 13,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 91.9,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  43.8,
+                  100.0
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              82.4,
+              100.0
+            ],
+            "conll_f1_ci": [
+              92.9,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 0,
+              "fn": 8,
+              "precision": 100.0,
+              "recall": 52.9,
+              "f1": 69.2,
+              "precision_ci": [
+                70.1,
+                100.0
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 90.0,
+                "f1": 69.23
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 99.77,
+                "f1": 99.03
+              },
+              "ceafe": {
+                "r": 99.15,
+                "p": 97.73,
+                "f1": 98.43
+              },
+              "lea": {
+                "r": 96.28,
+                "p": 96.51,
+                "f1": 96.4
+              },
+              "conll_f1": 88.9
+            },
+            "predicted_links": 10,
+            "predicted_multi_mention_clusters": 10,
+            "pr_auc": 77.0,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 0,
+                "fn": 4,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  51.0,
+                  100.0
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              50.0,
+              88.0
+            ],
+            "conll_f1_ci": [
+              82.2,
+              96.4
+            ]
+          }
+        }
+      },
+      {
+        "seed": 101,
+        "best_epoch": 4,
+        "epochs_run": 34,
+        "best_dev_pr_auc": 0.8578,
+        "threshold": 0.48785409331321716,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.8,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 2,
+              "fn": 3,
+              "precision": 87.5,
+              "recall": 82.4,
+              "f1": 84.8,
+              "precision_ci": [
+                64.0,
+                96.5
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 81.25,
+                "p": 86.67,
+                "f1": 83.87
+              },
+              "b3": {
+                "r": 99.3,
+                "p": 99.54,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.12,
+                "p": 98.88,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 94.1
+            },
+            "predicted_links": 16,
+            "predicted_multi_mention_clusters": 14,
+            "pr_auc": 85.8,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 10,
+                "fp": 1,
+                "fn": 2,
+                "precision": 90.9,
+                "recall": 83.3,
+                "f1": 87.0,
+                "precision_ci": [
+                  62.3,
+                  98.4
+                ],
+                "recall_ci": [
+                  55.2,
+                  95.3
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.5,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 10,
+              "fp": 0,
+              "fn": 7,
+              "precision": 100.0,
+              "recall": 58.8,
+              "f1": 74.1,
+              "precision_ci": [
+                72.2,
+                100.0
+              ],
+              "recall_ci": [
+                36.0,
+                78.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 62.5,
+                "p": 90.91,
+                "f1": 74.07
+              },
+              "b3": {
+                "r": 98.53,
+                "p": 99.77,
+                "f1": 99.14
+              },
+              "ceafe": {
+                "r": 99.23,
+                "p": 98.04,
+                "f1": 98.63
+              },
+              "lea": {
+                "r": 96.74,
+                "p": 96.98,
+                "f1": 96.86
+              },
+              "conll_f1": 90.61
+            },
+            "predicted_links": 11,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 85.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 5,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 62.5,
+                "f1": 76.9,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  30.6,
+                  86.3
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              54.5,
+              89.7
+            ],
+            "conll_f1_ci": [
+              84.6,
+              96.4
+            ]
+          }
+        }
+      },
+      {
+        "seed": 2026,
+        "best_epoch": 7,
+        "epochs_run": 37,
+        "best_dev_pr_auc": 0.8365,
+        "threshold": 0.5059651732444763,
+        "pos_weight": 2.5752,
+        "trainable_parameters": 36161,
+        "train_pairs": 404,
+        "train_same": 113,
+        "runtime_seconds": 0.86,
+        "eval": {
+          "dev": {
+            "pairs": {
+              "n": 85,
+              "gold_same": 17,
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "precision": 92.9,
+              "recall": 76.5,
+              "f1": 83.9,
+              "precision_ci": [
+                68.5,
+                98.7
+              ],
+              "recall_ci": [
+                52.7,
+                90.4
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 75.0,
+                "p": 92.31,
+                "f1": 82.76
+              },
+              "b3": {
+                "r": 99.07,
+                "p": 99.77,
+                "f1": 99.42
+              },
+              "ceafe": {
+                "r": 99.36,
+                "p": 98.64,
+                "f1": 99.0
+              },
+              "lea": {
+                "r": 97.68,
+                "p": 97.68,
+                "f1": 97.68
+              },
+              "conll_f1": 93.73
+            },
+            "predicted_links": 14,
+            "predicted_multi_mention_clusters": 12,
+            "pr_auc": 83.6,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 20,
+                "gold_same": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.7,
+                "precision_ci": [
+                  20.7,
+                  100.0
+                ],
+                "recall_ci": [
+                  9.5,
+                  90.5
+                ]
+              },
+              "lang:en": {
+                "n": 6,
+                "gold_same": 3,
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 75.0,
+                "recall": 100.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  30.1,
+                  95.4
+                ],
+                "recall_ci": [
+                  43.8,
+                  100.0
+                ]
+              },
+              "lang:hi": {
+                "n": 59,
+                "gold_same": 12,
+                "tp": 9,
+                "fp": 0,
+                "fn": 3,
+                "precision": 100.0,
+                "recall": 75.0,
+                "f1": 85.7,
+                "precision_ci": [
+                  70.1,
+                  100.0
+                ],
+                "recall_ci": [
+                  46.8,
+                  91.1
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              66.7,
+              100.0
+            ],
+            "conll_f1_ci": [
+              88.3,
+              100.0
+            ]
+          },
+          "test": {
+            "pairs": {
+              "n": 90,
+              "gold_same": 17,
+              "tp": 9,
+              "fp": 1,
+              "fn": 8,
+              "precision": 90.0,
+              "recall": 52.9,
+              "f1": 66.7,
+              "precision_ci": [
+                59.6,
+                98.2
+              ],
+              "recall_ci": [
+                31.0,
+                73.8
+              ]
+            },
+            "coref": {
+              "muc": {
+                "r": 56.25,
+                "p": 81.82,
+                "f1": 66.67
+              },
+              "b3": {
+                "r": 98.29,
+                "p": 99.53,
+                "f1": 98.91
+              },
+              "ceafe": {
+                "r": 99.07,
+                "p": 97.88,
+                "f1": 98.47
+              },
+              "lea": {
+                "r": 96.05,
+                "p": 96.28,
+                "f1": 96.16
+              },
+              "conll_f1": 88.02
+            },
+            "predicted_links": 11,
+            "predicted_multi_mention_clusters": 11,
+            "pr_auc": 71.1,
+            "pairs_by_group": {
+              "lang:cross": {
+                "n": 25,
+                "gold_same": 4,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "precision_ci": null,
+                "recall_ci": [
+                  0.0,
+                  49.0
+                ]
+              },
+              "lang:en": {
+                "n": 25,
+                "gold_same": 8,
+                "tp": 4,
+                "fp": 1,
+                "fn": 4,
+                "precision": 80.0,
+                "recall": 50.0,
+                "f1": 61.5,
+                "precision_ci": [
+                  37.6,
+                  96.4
+                ],
+                "recall_ci": [
+                  21.5,
+                  78.5
+                ]
+              },
+              "lang:hi": {
+                "n": 40,
+                "gold_same": 5,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "precision_ci": [
+                  56.6,
+                  100.0
+                ],
+                "recall_ci": [
+                  56.6,
+                  100.0
+                ]
+              }
+            },
+            "pair_f1_ci": [
+              46.2,
+              87.0
+            ],
+            "conll_f1_ci": [
+              80.9,
+              96.0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "graphsage": {
+      "dev": {
+        "precision": {
+          "mean": 87.8,
+          "sd": 9.7,
+          "min": 73.7,
+          "max": 100.0
+        },
+        "recall": {
+          "mean": 76.5,
+          "sd": 4.2,
+          "min": 70.6,
+          "max": 82.4
+        },
+        "f1": {
+          "mean": 81.4,
+          "sd": 4.0,
+          "min": 77.4,
+          "max": 86.7
+        },
+        "pr_auc": {
+          "mean": 84.4,
+          "sd": 4.0,
+          "min": 80.0,
+          "max": 90.7
+        },
+        "muc_f1": {
+          "mean": 80.6,
+          "sd": 3.8,
+          "min": 75.86,
+          "max": 85.71
+        },
+        "b3_f1": {
+          "mean": 99.3,
+          "sd": 0.2,
+          "min": 99.15,
+          "max": 99.53
+        },
+        "ceafe_f1": {
+          "mean": 98.9,
+          "sd": 0.2,
+          "min": 98.6,
+          "max": 99.2
+        },
+        "lea_f1": {
+          "mean": 97.4,
+          "sd": 0.5,
+          "min": 96.75,
+          "max": 98.14
+        },
+        "conll_f1": {
+          "mean": 92.9,
+          "sd": 1.4,
+          "min": 91.22,
+          "max": 94.81
+        },
+        "cross_lingual_tp": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "cross_lingual_f1": {
+          "mean": 66.7,
+          "sd": 0.0,
+          "min": 66.7,
+          "max": 66.7
+        }
+      },
+      "test": {
+        "precision": {
+          "mean": 92.4,
+          "sd": 4.4,
+          "min": 88.9,
+          "max": 100.0
+        },
+        "recall": {
+          "mean": 56.5,
+          "sd": 8.9,
+          "min": 47.1,
+          "max": 70.6
+        },
+        "f1": {
+          "mean": 69.8,
+          "sd": 6.8,
+          "min": 61.5,
+          "max": 80.0
+        },
+        "pr_auc": {
+          "mean": 78.0,
+          "sd": 5.6,
+          "min": 72.4,
+          "max": 86.8
+        },
+        "muc_f1": {
+          "mean": 68.9,
+          "sd": 5.3,
+          "min": 61.54,
+          "max": 75.86
+        },
+        "b3_f1": {
+          "mean": 99.0,
+          "sd": 0.1,
+          "min": 98.83,
+          "max": 99.18
+        },
+        "ceafe_f1": {
+          "mean": 98.5,
+          "sd": 0.2,
+          "min": 98.28,
+          "max": 98.67
+        },
+        "lea_f1": {
+          "mean": 96.3,
+          "sd": 0.4,
+          "min": 95.81,
+          "max": 96.74
+        },
+        "conll_f1": {
+          "mean": 88.8,
+          "sd": 1.9,
+          "min": 86.22,
+          "max": 91.21
+        },
+        "cross_lingual_tp": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cross_lingual_f1": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "pretrained_gvc": {
+      "dev": {
+        "precision": {
+          "mean": 72.1,
+          "sd": 4.5,
+          "min": 66.7,
+          "max": 76.5
+        },
+        "recall": {
+          "mean": 75.3,
+          "sd": 2.6,
+          "min": 70.6,
+          "max": 76.5
+        },
+        "f1": {
+          "mean": 73.6,
+          "sd": 3.3,
+          "min": 68.6,
+          "max": 76.5
+        },
+        "pr_auc": {
+          "mean": 75.9,
+          "sd": 2.5,
+          "min": 71.7,
+          "max": 78.1
+        },
+        "muc_f1": {
+          "mean": 75.6,
+          "sd": 4.1,
+          "min": 72.73,
+          "max": 81.25
+        },
+        "b3_f1": {
+          "mean": 99.0,
+          "sd": 0.2,
+          "min": 98.88,
+          "max": 99.27
+        },
+        "ceafe_f1": {
+          "mean": 98.5,
+          "sd": 0.3,
+          "min": 98.23,
+          "max": 98.83
+        },
+        "lea_f1": {
+          "mean": 96.5,
+          "sd": 0.6,
+          "min": 96.06,
+          "max": 97.33
+        },
+        "conll_f1": {
+          "mean": 91.1,
+          "sd": 1.5,
+          "min": 89.95,
+          "max": 93.12
+        },
+        "cross_lingual_tp": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "cross_lingual_f1": {
+          "mean": 60.0,
+          "sd": 9.1,
+          "min": 50.0,
+          "max": 66.7
+        }
+      },
+      "test": {
+        "precision": {
+          "mean": 55.1,
+          "sd": 12.7,
+          "min": 36.8,
+          "max": 72.7
+        },
+        "recall": {
+          "mean": 60.0,
+          "sd": 14.6,
+          "min": 41.2,
+          "max": 70.6
+        },
+        "f1": {
+          "mean": 56.4,
+          "sd": 10.1,
+          "min": 38.9,
+          "max": 63.2
+        },
+        "pr_auc": {
+          "mean": 65.6,
+          "sd": 12.6,
+          "min": 46.2,
+          "max": 77.3
+        },
+        "muc_f1": {
+          "mean": 54.8,
+          "sd": 8.3,
+          "min": 40.0,
+          "max": 59.46
+        },
+        "b3_f1": {
+          "mean": 98.1,
+          "sd": 0.4,
+          "min": 97.52,
+          "max": 98.56
+        },
+        "ceafe_f1": {
+          "mean": 97.1,
+          "sd": 0.6,
+          "min": 96.11,
+          "max": 97.87
+        },
+        "lea_f1": {
+          "mean": 93.3,
+          "sd": 1.4,
+          "min": 91.05,
+          "max": 94.77
+        },
+        "conll_f1": {
+          "mean": 83.3,
+          "sd": 3.1,
+          "min": 77.88,
+          "max": 85.0
+        },
+        "cross_lingual_tp": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cross_lingual_f1": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "graphsage_pt_gvc": {
+      "dev": {
+        "precision": {
+          "mean": 87.8,
+          "sd": 6.2,
+          "min": 80.0,
+          "max": 92.9
+        },
+        "recall": {
+          "mean": 77.7,
+          "sd": 12.8,
+          "min": 58.8,
+          "max": 94.1
+        },
+        "f1": {
+          "mean": 81.6,
+          "sd": 5.9,
+          "min": 71.4,
+          "max": 86.5
+        },
+        "pr_auc": {
+          "mean": 85.4,
+          "sd": 3.0,
+          "min": 80.5,
+          "max": 88.1
+        },
+        "muc_f1": {
+          "mean": 81.3,
+          "sd": 4.4,
+          "min": 74.07,
+          "max": 85.71
+        },
+        "b3_f1": {
+          "mean": 99.3,
+          "sd": 0.1,
+          "min": 99.18,
+          "max": 99.42
+        },
+        "ceafe_f1": {
+          "mean": 98.9,
+          "sd": 0.2,
+          "min": 98.6,
+          "max": 99.02
+        },
+        "lea_f1": {
+          "mean": 97.5,
+          "sd": 0.4,
+          "min": 96.75,
+          "max": 97.8
+        },
+        "conll_f1": {
+          "mean": 93.2,
+          "sd": 1.5,
+          "min": 90.62,
+          "max": 94.7
+        },
+        "cross_lingual_tp": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "cross_lingual_f1": {
+          "mean": 66.7,
+          "sd": 0.0,
+          "min": 66.7,
+          "max": 66.7
+        }
+      },
+      "test": {
+        "precision": {
+          "mean": 79.1,
+          "sd": 17.0,
+          "min": 50.0,
+          "max": 92.3
+        },
+        "recall": {
+          "mean": 65.9,
+          "sd": 9.7,
+          "min": 52.9,
+          "max": 76.5
+        },
+        "f1": {
+          "mean": 70.2,
+          "sd": 7.5,
+          "min": 60.5,
+          "max": 80.0
+        },
+        "pr_auc": {
+          "mean": 76.2,
+          "sd": 4.7,
+          "min": 70.4,
+          "max": 82.6
+        },
+        "muc_f1": {
+          "mean": 67.9,
+          "sd": 6.9,
+          "min": 57.14,
+          "max": 75.86
+        },
+        "b3_f1": {
+          "mean": 98.8,
+          "sd": 0.5,
+          "min": 97.85,
+          "max": 99.18
+        },
+        "ceafe_f1": {
+          "mean": 98.0,
+          "sd": 0.9,
+          "min": 96.41,
+          "max": 98.6
+        },
+        "lea_f1": {
+          "mean": 95.4,
+          "sd": 1.9,
+          "min": 91.98,
+          "max": 96.74
+        },
+        "conll_f1": {
+          "mean": 88.2,
+          "sd": 2.7,
+          "min": 83.8,
+          "max": 91.21
+        },
+        "cross_lingual_tp": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cross_lingual_f1": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "pretrained_ecb": {
+      "dev": {
+        "precision": {
+          "mean": 66.9,
+          "sd": 15.4,
+          "min": 42.1,
+          "max": 80.0
+        },
+        "recall": {
+          "mean": 76.5,
+          "sd": 13.2,
+          "min": 58.8,
+          "max": 94.1
+        },
+        "f1": {
+          "mean": 69.6,
+          "sd": 9.6,
+          "min": 58.2,
+          "max": 80.0
+        },
+        "pr_auc": {
+          "mean": 68.2,
+          "sd": 11.4,
+          "min": 52.4,
+          "max": 80.6
+        },
+        "muc_f1": {
+          "mean": 69.5,
+          "sd": 10.2,
+          "min": 58.06,
+          "max": 80.0
+        },
+        "b3_f1": {
+          "mean": 98.5,
+          "sd": 0.8,
+          "min": 97.29,
+          "max": 99.26
+        },
+        "ceafe_f1": {
+          "mean": 97.8,
+          "sd": 1.0,
+          "min": 96.21,
+          "max": 98.83
+        },
+        "lea_f1": {
+          "mean": 95.3,
+          "sd": 2.1,
+          "min": 92.14,
+          "max": 97.33
+        },
+        "conll_f1": {
+          "mean": 88.6,
+          "sd": 3.9,
+          "min": 84.5,
+          "max": 92.7
+        },
+        "cross_lingual_tp": {
+          "mean": 1.2,
+          "sd": 0.8,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "cross_lingual_f1": {
+          "mean": 49.3,
+          "sd": 32.5,
+          "min": 0.0,
+          "max": 80.0
+        }
+      },
+      "test": {
+        "precision": {
+          "mean": 43.7,
+          "sd": 17.0,
+          "min": 26.1,
+          "max": 69.2
+        },
+        "recall": {
+          "mean": 58.8,
+          "sd": 17.2,
+          "min": 35.3,
+          "max": 82.4
+        },
+        "f1": {
+          "mean": 48.1,
+          "sd": 11.4,
+          "min": 30.0,
+          "max": 60.0
+        },
+        "pr_auc": {
+          "mean": 58.2,
+          "sd": 15.2,
+          "min": 32.7,
+          "max": 72.0
+        },
+        "muc_f1": {
+          "mean": 50.4,
+          "sd": 11.1,
+          "min": 31.58,
+          "max": 60.0
+        },
+        "b3_f1": {
+          "mean": 97.7,
+          "sd": 0.8,
+          "min": 96.86,
+          "max": 98.57
+        },
+        "ceafe_f1": {
+          "mean": 96.8,
+          "sd": 1.1,
+          "min": 95.44,
+          "max": 97.9
+        },
+        "lea_f1": {
+          "mean": 92.7,
+          "sd": 2.1,
+          "min": 90.12,
+          "max": 95.0
+        },
+        "conll_f1": {
+          "mean": 81.6,
+          "sd": 4.2,
+          "min": 74.76,
+          "max": 85.49
+        },
+        "cross_lingual_tp": {
+          "mean": 0.6,
+          "sd": 1.3,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "cross_lingual_f1": {
+          "mean": 6.7,
+          "sd": 14.9,
+          "min": 0.0,
+          "max": 33.3
+        }
+      }
+    },
+    "graphsage_pt_ecb": {
+      "dev": {
+        "precision": {
+          "mean": 90.9,
+          "sd": 7.0,
+          "min": 81.2,
+          "max": 100.0
+        },
+        "recall": {
+          "mean": 77.7,
+          "sd": 2.6,
+          "min": 76.5,
+          "max": 82.4
+        },
+        "f1": {
+          "mean": 83.6,
+          "sd": 2.9,
+          "min": 78.8,
+          "max": 86.7
+        },
+        "pr_auc": {
+          "mean": 85.9,
+          "sd": 4.3,
+          "min": 80.5,
+          "max": 91.9
+        },
+        "muc_f1": {
+          "mean": 82.5,
+          "sd": 3.1,
+          "min": 77.42,
+          "max": 85.71
+        },
+        "b3_f1": {
+          "mean": 99.4,
+          "sd": 0.1,
+          "min": 99.19,
+          "max": 99.53
+        },
+        "ceafe_f1": {
+          "mean": 99.0,
+          "sd": 0.2,
+          "min": 98.6,
+          "max": 99.2
+        },
+        "lea_f1": {
+          "mean": 97.6,
+          "sd": 0.5,
+          "min": 96.75,
+          "max": 98.14
+        },
+        "conll_f1": {
+          "mean": 93.6,
+          "sd": 1.1,
+          "min": 91.74,
+          "max": 94.81
+        },
+        "cross_lingual_tp": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "cross_lingual_f1": {
+          "mean": 66.7,
+          "sd": 0.0,
+          "min": 66.7,
+          "max": 66.7
+        }
+      },
+      "test": {
+        "precision": {
+          "mean": 92.8,
+          "sd": 7.2,
+          "min": 83.3,
+          "max": 100.0
+        },
+        "recall": {
+          "mean": 56.4,
+          "sd": 3.2,
+          "min": 52.9,
+          "max": 58.8
+        },
+        "f1": {
+          "mean": 70.1,
+          "sd": 2.8,
+          "min": 66.7,
+          "max": 74.1
+        },
+        "pr_auc": {
+          "mean": 77.6,
+          "sd": 5.0,
+          "min": 71.1,
+          "max": 85.1
+        },
+        "muc_f1": {
+          "mean": 70.1,
+          "sd": 2.8,
+          "min": 66.67,
+          "max": 74.07
+        },
+        "b3_f1": {
+          "mean": 99.0,
+          "sd": 0.1,
+          "min": 98.91,
+          "max": 99.14
+        },
+        "ceafe_f1": {
+          "mean": 98.5,
+          "sd": 0.1,
+          "min": 98.43,
+          "max": 98.67
+        },
+        "lea_f1": {
+          "mean": 96.4,
+          "sd": 0.3,
+          "min": 96.16,
+          "max": 96.86
+        },
+        "conll_f1": {
+          "mean": 89.2,
+          "sd": 1.0,
+          "min": 88.02,
+          "max": 90.61
+        },
+        "cross_lingual_tp": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cross_lingual_f1": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    }
+  },
+  "baselines": {
+    "rule_tuned": {
+      "settings": {
+        "threshold": 0.76,
+        "tuned_on": "train"
+      },
+      "dev": {
+        "pairs": {
+          "n": 85,
+          "gold_same": 17,
+          "tp": 13,
+          "fp": 2,
+          "fn": 4,
+          "precision": 86.7,
+          "recall": 76.5,
+          "f1": 81.2,
+          "precision_ci": [
+            62.1,
+            96.3
+          ],
+          "recall_ci": [
+            52.7,
+            90.4
+          ]
+        },
+        "coref": {
+          "muc": {
+            "r": 75.0,
+            "p": 92.31,
+            "f1": 82.76
+          },
+          "b3": {
+            "r": 99.07,
+            "p": 99.69,
+            "f1": 99.38
+          },
+          "ceafe": {
+            "r": 99.39,
+            "p": 98.68,
+            "f1": 99.03
+          },
+          "lea": {
+            "r": 97.91,
+            "p": 97.68,
+            "f1": 97.8
+          },
+          "conll_f1": 93.72
+        },
+        "predicted_links": 15,
+        "predicted_multi_mention_clusters": 11,
+        "pr_auc": 91.2,
+        "pairs_by_group": {
+          "lang:cross": {
+            "n": 20,
+            "gold_same": 2,
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 100.0,
+            "recall": 50.0,
+            "f1": 66.7,
+            "precision_ci": [
+              20.7,
+              100.0
+            ],
+            "recall_ci": [
+              9.5,
+              90.5
+            ]
+          },
+          "lang:en": {
+            "n": 6,
+            "gold_same": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "precision_ci": [
+              43.8,
+              100.0
+            ],
+            "recall_ci": [
+              43.8,
+              100.0
+            ]
+          },
+          "lang:hi": {
+            "n": 59,
+            "gold_same": 12,
+            "tp": 9,
+            "fp": 2,
+            "fn": 3,
+            "precision": 81.8,
+            "recall": 75.0,
+            "f1": 78.3,
+            "precision_ci": [
+              52.3,
+              94.9
+            ],
+            "recall_ci": [
+              46.8,
+              91.1
+            ]
+          }
+        },
+        "pair_f1_ci": [
+          75.7,
+          100.0
+        ],
+        "conll_f1_ci": [
+          91.5,
+          100.0
+        ]
+      },
+      "test": {
+        "pairs": {
+          "n": 90,
+          "gold_same": 17,
+          "tp": 11,
+          "fp": 0,
+          "fn": 6,
+          "precision": 100.0,
+          "recall": 64.7,
+          "f1": 78.6,
+          "precision_ci": [
+            74.1,
+            100.0
+          ],
+          "recall_ci": [
+            41.3,
+            82.7
+          ]
+        },
+        "coref": {
+          "muc": {
+            "r": 62.5,
+            "p": 90.91,
+            "f1": 74.07
+          },
+          "b3": {
+            "r": 98.6,
+            "p": 99.77,
+            "f1": 99.18
+          },
+          "ceafe": {
+            "r": 99.19,
+            "p": 98.01,
+            "f1": 98.6
+          },
+          "lea": {
+            "r": 96.74,
+            "p": 96.74,
+            "f1": 96.74
+          },
+          "conll_f1": 90.62
+        },
+        "predicted_links": 12,
+        "predicted_multi_mention_clusters": 10,
+        "pr_auc": 79.4,
+        "pairs_by_group": {
+          "lang:cross": {
+            "n": 25,
+            "gold_same": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_ci": null,
+            "recall_ci": [
+              0.0,
+              49.0
+            ]
+          },
+          "lang:en": {
+            "n": 25,
+            "gold_same": 8,
+            "tp": 6,
+            "fp": 0,
+            "fn": 2,
+            "precision": 100.0,
+            "recall": 75.0,
+            "f1": 85.7,
+            "precision_ci": [
+              61.0,
+              100.0
+            ],
+            "recall_ci": [
+              40.9,
+              92.9
+            ]
+          },
+          "lang:hi": {
+            "n": 40,
+            "gold_same": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "precision_ci": [
+              56.6,
+              100.0
+            ],
+            "recall_ci": [
+              56.6,
+              100.0
+            ]
+          }
+        },
+        "pair_f1_ci": [
+          58.8,
+          94.1
+        ],
+        "conll_f1_ci": [
+          83.4,
+          97.8
+        ]
+      }
+    },
+    "logreg": {
+      "settings": {
+        "threshold": 0.5,
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "dev": {
+        "pairs": {
+          "n": 85,
+          "gold_same": 17,
+          "tp": 14,
+          "fp": 1,
+          "fn": 3,
+          "precision": 93.3,
+          "recall": 82.4,
+          "f1": 87.5,
+          "precision_ci": [
+            70.2,
+            98.8
+          ],
+          "recall_ci": [
+            59.0,
+            93.8
+          ]
+        },
+        "coref": {
+          "muc": {
+            "r": 81.25,
+            "p": 86.67,
+            "f1": 83.87
+          },
+          "b3": {
+            "r": 99.3,
+            "p": 99.3,
+            "f1": 99.3
+          },
+          "ceafe": {
+            "r": 99.12,
+            "p": 98.88,
+            "f1": 99.0
+          },
+          "lea": {
+            "r": 98.14,
+            "p": 97.53,
+            "f1": 97.83
+          },
+          "conll_f1": 94.06
+        },
+        "predicted_links": 17,
+        "predicted_multi_mention_clusters": 12,
+        "pr_auc": 94.8,
+        "pairs_by_group": {
+          "lang:cross": {
+            "n": 20,
+            "gold_same": 2,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 66.7,
+            "recall": 100.0,
+            "f1": 80.0,
+            "precision_ci": [
+              20.8,
+              93.9
+            ],
+            "recall_ci": [
+              34.2,
+              100.0
+            ]
+          },
+          "lang:en": {
+            "n": 6,
+            "gold_same": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "precision_ci": [
+              43.8,
+              100.0
+            ],
+            "recall_ci": [
+              43.8,
+              100.0
+            ]
+          },
+          "lang:hi": {
+            "n": 59,
+            "gold_same": 12,
+            "tp": 9,
+            "fp": 0,
+            "fn": 3,
+            "precision": 100.0,
+            "recall": 75.0,
+            "f1": 85.7,
+            "precision_ci": [
+              70.1,
+              100.0
+            ],
+            "recall_ci": [
+              46.8,
+              91.1
+            ]
+          }
+        },
+        "pair_f1_ci": [
+          83.8,
+          100.0
+        ],
+        "conll_f1_ci": [
+          92.2,
+          100.0
+        ]
+      },
+      "test": {
+        "pairs": {
+          "n": 90,
+          "gold_same": 17,
+          "tp": 12,
+          "fp": 2,
+          "fn": 5,
+          "precision": 85.7,
+          "recall": 70.6,
+          "f1": 77.4,
+          "precision_ci": [
+            60.1,
+            96.0
+          ],
+          "recall_ci": [
+            46.9,
+            86.7
+          ]
+        },
+        "coref": {
+          "muc": {
+            "r": 68.75,
+            "p": 78.57,
+            "f1": 73.33
+          },
+          "b3": {
+            "r": 98.84,
+            "p": 99.3,
+            "f1": 99.07
+          },
+          "ceafe": {
+            "r": 98.87,
+            "p": 98.4,
+            "f1": 98.63
+          },
+          "lea": {
+            "r": 96.51,
+            "p": 96.51,
+            "f1": 96.51
+          },
+          "conll_f1": 90.34
+        },
+        "predicted_links": 15,
+        "predicted_multi_mention_clusters": 13,
+        "pr_auc": 88.1,
+        "pairs_by_group": {
+          "lang:cross": {
+            "n": 25,
+            "gold_same": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_ci": null,
+            "recall_ci": [
+              0.0,
+              49.0
+            ]
+          },
+          "lang:en": {
+            "n": 25,
+            "gold_same": 8,
+            "tp": 7,
+            "fp": 2,
+            "fn": 1,
+            "precision": 77.8,
+            "recall": 87.5,
+            "f1": 82.4,
+            "precision_ci": [
+              45.3,
+              93.7
+            ],
+            "recall_ci": [
+              52.9,
+              97.8
+            ]
+          },
+          "lang:hi": {
+            "n": 40,
+            "gold_same": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 100.0,
+            "recall": 100.0,
+            "f1": 100.0,
+            "precision_ci": [
+              56.6,
+              100.0
+            ],
+            "recall_ci": [
+              56.6,
+              100.0
+            ]
+          }
+        },
+        "pair_f1_ci": [
+          56.0,
+          93.8
+        ],
+        "conll_f1_ci": [
+          83.5,
+          97.4
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "graphsage_pt_gvc": {
+      "dev": {
+        "seeds": 5,
+        "pair_f1_above_no_pretraining": 2,
+        "pair_f1_equal_to_no_pretraining": 1,
+        "conll_f1_above_no_pretraining": 2,
+        "pr_auc_above_no_pretraining": 3,
+        "pair_f1_above_logreg": 0,
+        "logreg_pair_f1": 87.5
+      },
+      "test": {
+        "seeds": 5,
+        "pair_f1_above_no_pretraining": 1,
+        "pair_f1_equal_to_no_pretraining": 2,
+        "conll_f1_above_no_pretraining": 1,
+        "pr_auc_above_no_pretraining": 0,
+        "pair_f1_above_logreg": 1,
+        "logreg_pair_f1": 77.4
+      }
+    },
+    "graphsage_pt_ecb": {
+      "dev": {
+        "seeds": 5,
+        "pair_f1_above_no_pretraining": 3,
+        "pair_f1_equal_to_no_pretraining": 2,
+        "conll_f1_above_no_pretraining": 3,
+        "pr_auc_above_no_pretraining": 5,
+        "pair_f1_above_logreg": 0,
+        "logreg_pair_f1": 87.5
+      },
+      "test": {
+        "seeds": 5,
+        "pair_f1_above_no_pretraining": 1,
+        "pair_f1_equal_to_no_pretraining": 2,
+        "conll_f1_above_no_pretraining": 1,
+        "pr_auc_above_no_pretraining": 2,
+        "pair_f1_above_logreg": 0,
+        "logreg_pair_f1": 77.4
+      }
+    }
+  },
+  "runtime_seconds_total": 462.4,
+  "peak_memory_mb_process": 988,
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.4.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.12.72-linuxkit-aarch64-with-glibc2.36",
+    "hardware": "Apple M4 (10 cores), Docker linux/aarch64, CPU only",
+    "torch_threads": 1
+  }
+}

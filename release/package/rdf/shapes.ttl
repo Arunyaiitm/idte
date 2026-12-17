@@ -1,0 +1,54 @@
+# SHACL shapes for release v0.1. Checked by scripts/export_rdf.py with pySHACL.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix dte:    <https://w3id.org/idte/vocab#> .
+@prefix sem:    <http://semanticweb.cs.vu.nl/2009/11/sem/> .
+@prefix gaf:    <http://groundedannotationframework.org/gaf#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+dte:MentionShape a sh:NodeShape ;
+    sh:targetClass dte:EventMention ;
+    sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dte:inArticle ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:NewsArticle ] ;
+    sh:property [ sh:path dte:eventType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path dte:inSplit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:Split ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:ExtractionRun ] ;
+    sh:property [ sh:path dte:substance ; sh:class skos:Concept ] ;
+    sh:property [ sh:path dte:quantity ; sh:maxCount 1 ; sh:class schema:QuantitativeValue ] ;
+    sh:property [ sh:path dte:normalisedAmount ; sh:class schema:QuantitativeValue ] .
+
+dte:QuantityShape a sh:NodeShape ;
+    sh:targetObjectsOf dte:normalisedAmount ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minExclusive 0 ] ;
+    sh:property [ sh:path schema:unitCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "GRM" "LTR" "C62" ) ] .
+
+dte:EventShape a sh:NodeShape ;
+    sh:targetClass sem:Event ;
+    sh:property [ sh:path gaf:denotedBy ; sh:minCount 1 ; sh:class dte:EventMention ] ;
+    sh:property [ sh:path dte:mentionCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path dte:firstReported ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path dte:inSplit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:Split ] ;
+    sh:property [ sh:path sem:eventType ; sh:minCount 1 ; sh:class skos:Concept ] .
+
+dte:JudgementShape a sh:NodeShape ;
+    sh:targetClass dte:CoreferenceJudgement ;
+    sh:property [ sh:path dte:mentionA ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:EventMention ] ;
+    sh:property [ sh:path dte:mentionB ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:EventMention ] ;
+    sh:property [ sh:path dte:label ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( dte:SAME_EVENT dte:DIFFERENT_EVENT dte:UNCERTAIN ) ] ;
+    sh:property [ sh:path dte:labelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "manual" "claude" ) ] ;
+    sh:property [ sh:path dte:inSplit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:Split ] .
+
+dte:ArticleShape a sh:NodeShape ;
+    sh:targetClass schema:NewsArticle ;
+    sh:property [ sh:path dte:inBulletin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dte:Bulletin ] ;
+    sh:property [ sh:path dte:bulletinPage ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+dte:BulletinShape a sh:NodeShape ;
+    sh:targetClass dte:Bulletin ;
+    sh:property [ sh:path dct:date ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .

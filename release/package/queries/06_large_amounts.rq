@@ -1,0 +1,14 @@
+# Quality check: mentions stating 1 tonne or more. In v0.1 many of these are
+# multi-year statistics or totals extracted as one event, not single seizures.
+PREFIX dte:    <https://w3id.org/idte/vocab#>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
+SELECT ?mention ?kg ?substanceText ?article
+WHERE {
+  ?mention dte:normalisedAmount ?a ; dte:inArticle ?article .
+  ?a schema:unitCode "GRM" ; schema:value ?g .
+  FILTER (?g >= 1000000)
+  OPTIONAL { ?mention dte:substanceText ?substanceText }
+  BIND (?g / 1000 AS ?kg)
+}
+ORDER BY DESC(?g)

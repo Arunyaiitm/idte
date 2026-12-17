@@ -1,0 +1,12 @@
+pandas
+openpyxl
+pypdf
+pymupdf
+python-docx
+tqdm
+pyyaml
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.1
+rdflib==7.1.4
+pyshacl==0.30.1

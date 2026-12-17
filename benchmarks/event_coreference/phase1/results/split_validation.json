@@ -1,0 +1,180 @@
+{
+  "dataset": "ECB+",
+  "dataset_source": "https://github.com/cltl/ecbPlus",
+  "split_source": "lemma_ce_coref datasets/ecb/mention_map.pkl (field 'split')",
+  "counts": {
+    "train": {
+      "topics": 25,
+      "documents": 574,
+      "documents_ecb": 285,
+      "documents_ecbplus": 289,
+      "sentences_with_mentions": 1037,
+      "event_mentions": 3808,
+      "entity_mentions": 4758,
+      "event_clusters": 1523,
+      "event_singletons": 1114,
+      "topic_ids": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        19,
+        20,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "dev": {
+      "topics": 8,
+      "documents": 196,
+      "documents_ecb": 105,
+      "documents_ecbplus": 91,
+      "sentences_with_mentions": 346,
+      "event_mentions": 1245,
+      "entity_mentions": 1476,
+      "event_clusters": 408,
+      "event_singletons": 279,
+      "topic_ids": [
+        2,
+        5,
+        12,
+        18,
+        21,
+        23,
+        34,
+        35
+      ]
+    },
+    "test": {
+      "topics": 10,
+      "documents": 206,
+      "documents_ecb": 89,
+      "documents_ecbplus": 117,
+      "sentences_with_mentions": 457,
+      "event_mentions": 1780,
+      "entity_mentions": 2055,
+      "event_clusters": 805,
+      "event_singletons": 623,
+      "topic_ids": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    }
+  },
+  "overlap_between_splits": {
+    "train-dev": {
+      "topics": 0,
+      "docs": 0,
+      "mention_ids": 0,
+      "evt_clusters": 5,
+      "ent_clusters": 9
+    },
+    "train-test": {
+      "topics": 0,
+      "docs": 0,
+      "mention_ids": 0,
+      "evt_clusters": 8,
+      "ent_clusters": 12
+    },
+    "dev-test": {
+      "topics": 0,
+      "docs": 0,
+      "mention_ids": 0,
+      "evt_clusters": 2,
+      "ent_clusters": 1
+    }
+  },
+  "no_overlap_topics_docs_mentions": true,
+  "note_cluster_id_overlap": "evt/ent cluster-id overlaps are reused id strings in different topics, not shared events; see gold_event_clusters_spanning_topics",
+  "gold_event_clusters_spanning_topics": {
+    "train": {
+      "7": [
+        "30",
+        "32"
+      ],
+      "9": [
+        "26",
+        "32"
+      ],
+      "55": [
+        "16",
+        "9"
+      ],
+      "6": [
+        "31",
+        "9"
+      ]
+    },
+    "dev": {},
+    "test": {}
+  },
+  "topics_vs_cybulska_vossen_2015": {
+    "train": {
+      "missing_vs_official": [
+        15,
+        17
+      ],
+      "missing_topics_absent_from_release": [
+        15,
+        17
+      ],
+      "extra_vs_official": []
+    },
+    "dev": {
+      "missing_vs_official": [],
+      "missing_topics_absent_from_release": [],
+      "extra_vs_official": []
+    },
+    "test": {
+      "missing_vs_official": [],
+      "missing_topics_absent_from_release": [],
+      "extra_vs_official": []
+    }
+  },
+  "raw_ecbplus_check": {
+    "raw_documents_in_release": 982,
+    "documents_used_by_method": 976,
+    "used_documents_missing_from_release": 0,
+    "release_documents_not_used": [
+      "20_10ecbplus.xml",
+      "34_5ecb.xml",
+      "36_7ecbplus.xml",
+      "44_13ecbplus.xml",
+      "44_1ecbplus.xml",
+      "44_9ecbplus.xml"
+    ],
+    "event_mentions_total": 6833,
+    "event_mentions_in_validated_sentences": 6821,
+    "validated_sentences_in_release_csv": 1840
+  },
+  "sha256": {
+    "ECB+.zip": "fe6ac2d76d8f7015f773ccc969927d7f3c33b331ed643b71efe31f28373eca90",
+    "ECBplus_coreference_sentences.csv": "afee49e0f5fe5084eec690e934aaade842d5eeff7a5704a36f59e7a49505f434",
+    "lemma_ce_coref/datasets/ecb/mention_map.pkl": "ca85fc26c5ee584533c640f360970ce5be2932c074443dea1c54d2179ac6bb7b"
+  }
+}

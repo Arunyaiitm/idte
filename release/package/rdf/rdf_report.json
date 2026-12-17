@@ -1,0 +1,121 @@
+{
+  "name": "working-a",
+  "base": "https://w3id.org/idte/",
+  "placeholder_namespace": false,
+  "include_text": false,
+  "triples": 71596,
+  "counts": {
+    "bulletins": 77,
+    "articles": 1028,
+    "mentions_with_normalised_amount": 1546,
+    "mentions": 2868,
+    "mentions_quantity_not_normalised": 240,
+    "dropped_person_location": 345,
+    "dropped_person_agency": 127,
+    "dropped_long_agency": 36,
+    "dropped_long_location": 32,
+    "dropped_long_substance": 1,
+    "events": 2756,
+    "multi_mention_events": 98,
+    "cross_article_events": 49,
+    "judgements": 596,
+    "judgements_SAME_EVENT": 147,
+    "judgements_source_manual": 200,
+    "judgements_DIFFERENT_EVENT": 440,
+    "judgements_source_claude": 396,
+    "judgements_UNCERTAIN": 9
+  },
+  "roundtrip": {
+    "turtle_triples": 71596,
+    "jsonld_triples": 71596,
+    "turtle_identical": true,
+    "jsonld_identical": true
+  },
+  "shacl": {
+    "conforms": true
+  },
+  "entities": {
+    "subjects": 10695,
+    "iri_subjects": 10695
+  },
+  "predicates": {
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 10691,
+    "http://purl.org/dc/terms/identifier": 6729,
+    "https://w3id.org/idte/vocab#inSplit": 6220,
+    "https://schema.org/value": 3332,
+    "http://groundedannotationframework.org/gaf#denotedBy": 2868,
+    "http://purl.org/dc/terms/language": 2868,
+    "http://www.w3.org/ns/prov#wasGeneratedBy": 2868,
+    "https://w3id.org/idte/vocab#eventType": 2868,
+    "https://w3id.org/idte/vocab#inArticle": 2868,
+    "http://semanticweb.cs.vu.nl/2009/11/sem/eventType": 2767,
+    "https://w3id.org/idte/vocab#firstReported": 2756,
+    "https://w3id.org/idte/vocab#mentionCount": 2756,
+    "https://w3id.org/idte/vocab#agencyText": 2572,
+    "https://w3id.org/idte/vocab#substanceText": 1941,
+    "https://w3id.org/idte/vocab#locationText": 1825,
+    "https://w3id.org/idte/vocab#substance": 1802,
+    "https://w3id.org/idte/vocab#quantity": 1786,
+    "https://schema.org/unitText": 1738,
+    "https://schema.org/unitCode": 1546,
+    "https://w3id.org/idte/vocab#normalisedAmount": 1546,
+    "https://w3id.org/idte/vocab#bulletinPage": 1028,
+    "https://w3id.org/idte/vocab#inBulletin": 1028,
+    "https://w3id.org/idte/vocab#sourceDomain": 1028,
+    "https://w3id.org/idte/vocab#dateText": 940,
+    "https://w3id.org/idte/vocab#label": 596,
+    "https://w3id.org/idte/vocab#labelSource": 596,
+    "https://w3id.org/idte/vocab#mentionA": 596,
+    "https://w3id.org/idte/vocab#mentionB": 596,
+    "https://w3id.org/idte/vocab#reviewStatus": 596,
+    "http://purl.org/dc/terms/date": 77,
+    "http://purl.org/dc/terms/publisher": 77,
+    "http://www.w3.org/2004/02/skos/core#prefLabel": 26,
+    "http://www.w3.org/2004/02/skos/core#inScheme": 23,
+    "http://rdfs.org/ns/void#vocabulary": 8,
+    "http://www.w3.org/2000/01/rdf-schema#label": 6,
+    "http://rdfs.org/ns/void#class": 5,
+    "http://rdfs.org/ns/void#classPartition": 5,
+    "http://rdfs.org/ns/void#entities": 5,
+    "http://www.w3.org/ns/prov#wasAssociatedWith": 2,
+    "https://w3id.org/idte/vocab#model": 2,
+    "https://w3id.org/idte/vocab#schemaVersion": 2,
+    "http://purl.org/dc/terms/conformsTo": 1,
+    "http://purl.org/dc/terms/description": 1,
+    "http://purl.org/dc/terms/license": 1,
+    "http://purl.org/dc/terms/title": 1,
+    "http://rdfs.org/ns/void#triples": 1,
+    "http://www.w3.org/2000/01/rdf-schema#comment": 1,
+    "http://www.w3.org/2002/07/owl#versionInfo": 1
+  },
+  "queries": {
+    "01_events_by_type_and_month": {
+      "rows": 20
+    },
+    "02_double_counting": {
+      "rows": 11
+    },
+    "02b_mass_per_event": {
+      "rows": 11
+    },
+    "03_cross_lingual_events": {
+      "rows": 17
+    },
+    "04_event_provenance": {
+      "rows": 102
+    },
+    "05_judgements_by_source": {
+      "rows": 12
+    },
+    "06_large_amounts": {
+      "rows": 27
+    }
+  },
+  "files_sha256": {
+    "events.ttl": "339d603b3b9a5480665e149f81f1dea66e8de6d5fa42235abe8032372235a280",
+    "events.jsonld": "67f1b6fc8a7554973e6bf5b8b9e2b286183a78c597214172ce6cada391144280",
+    "context.jsonld": "ec344c0b7f370674bb328b7373f1244bf6dab43c0dbf521370f40e5ef773c111",
+    "vocab.ttl": "d88c3fbbb5f398cff14f6b21c23282aeb848ce3d51f3c13c1a07882bd20337e1",
+    "shapes.ttl": "5165631d5d7f939a5724d15da9415d3e05ded51193b3bb7e926c1c41eaabd1d9"
+  }
+}

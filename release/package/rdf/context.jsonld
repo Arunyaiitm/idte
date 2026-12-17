@@ -1,0 +1,46 @@
+{
+  "@context": {
+    "@base": "https://w3id.org/idte/",
+    "dte": "https://w3id.org/idte/vocab#",
+    "sem": "http://semanticweb.cs.vu.nl/2009/11/sem/",
+    "gaf": "http://groundedannotationframework.org/gaf#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "void": "http://rdfs.org/ns/void#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "inArticle": {
+      "@id": "dte:inArticle",
+      "@type": "@id"
+    },
+    "inBulletin": {
+      "@id": "dte:inBulletin",
+      "@type": "@id"
+    },
+    "eventType": {
+      "@id": "dte:eventType",
+      "@type": "@id"
+    },
+    "substance": {
+      "@id": "dte:substance",
+      "@type": "@id"
+    },
+    "denotedBy": {
+      "@id": "gaf:denotedBy",
+      "@type": "@id"
+    },
+    "inSplit": {
+      "@id": "dte:inSplit",
+      "@type": "@id"
+    },
+    "label": {
+      "@id": "dte:label",
+      "@type": "@id"
+    },
+    "identifier": "dct:identifier"
+  }
+}

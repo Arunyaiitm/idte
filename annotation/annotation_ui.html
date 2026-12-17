@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDTE Annotation Tool</title>
+<!--
+  IDTE annotation tool (release v0.1). One self-contained file: open it in Chrome, Firefox, Edge or
+  Safari. No install, no server, no internet; nothing leaves the computer.
+  Loads the files of the annotation package (scripts/make_annotation_package.py), lets a person
+  label pairs (Task 1) or check extracted mentions (Task 2), and saves a CSV that
+  scripts/score_annotation.py accepts. Documentation: annotation/annotation_ui.md.
+-->
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1c2430; --muted: #5d6877; --line: #dde2e8;
+  --accent: #2459c7; --accent-soft: #e6eefc; --same: #1f7a4d; --same-soft: #e3f4ea;
+  --diff: #a33a2c; --diff-soft: #fbe9e6; --unc: #8a6100; --unc-soft: #fdf3d9;
+  --warn: #b3261e; --mark: #fff0a8; --mark-text: #1c2430; --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181e; --panel: #1c222a; --text: #e6e9ee; --muted: #9aa4b1; --line: #2e3642;
+    --accent: #7aa5ff; --accent-soft: #1f2c46; --same: #6fd3a0; --same-soft: #173226;
+    --diff: #ff9b8c; --diff-soft: #3a1f1b; --unc: #f2c45a; --unc-soft: #352a12;
+    --warn: #ff8a80; --mark: #5c4d00; --mark-text: #fff6c9; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181e; --panel: #1c222a; --text: #e6e9ee; --muted: #9aa4b1; --line: #2e3642;
+  --accent: #7aa5ff; --accent-soft: #1f2c46; --same: #6fd3a0; --same-soft: #173226;
+  --diff: #ff9b8c; --diff-soft: #3a1f1b; --unc: #f2c45a; --unc-soft: #352a12;
+  --warn: #ff8a80; --mark: #5c4d00; --mark-text: #fff6c9; --shadow: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; }
+header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+header .grow { flex: 1; }
+.field-inline { display: flex; align-items: center; gap: 6px; }
+.field-inline input { width: 170px; }
+input[type=text], textarea, select { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+textarea { width: 100%; min-height: 56px; resize: vertical; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #0d1320; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0d1320; } }
+.btn:disabled { opacity: .5; cursor: default; }
+.progress { min-width: 160px; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 3px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; }
+.small { font-size: 13px; color: var(--muted); }
+.warn { color: var(--warn); }
+main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); }
+#start { max-width: 760px; margin: 24px auto; }
+#start h2 { margin-top: 0; }
+#start ol { padding-left: 20px; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; margin: 12px 0; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+#work { display: none; grid-template-columns: 260px 1fr; gap: 16px; }
+#side { position: sticky; top: 70px; align-self: start; max-height: calc(100vh - 90px); display: flex; flex-direction: column; gap: 8px; }
+#list { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+#list button { display: flex; width: 100%; justify-content: space-between; gap: 8px; border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; padding: 6px 10px; cursor: pointer; text-align: left; }
+#list button.cur { background: var(--accent-soft); }
+.tag { font-size: 12px; border-radius: 10px; padding: 0 8px; white-space: nowrap; }
+.t-SAME_EVENT, .t-YES { background: var(--same-soft); color: var(--same); }
+.t-DIFFERENT_EVENT, .t-NO { background: var(--diff-soft); color: var(--diff); }
+.t-UNCERTAIN { background: var(--unc-soft); color: var(--unc); }
+.t-todo { color: var(--muted); }
+.t-problem { background: var(--diff-soft); color: var(--warn); }
+.nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.nav .grow { flex: 1; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.card .src { font-size: 12px; color: var(--muted); word-break: break-all; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 10px 0; }
+dl.kv dt { color: var(--muted); font-size: 13px; }
+dl.kv dd { margin: 0; word-break: break-word; }
+.evidence { background: var(--bg); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 4px; }
+mark { background: var(--mark); color: var(--mark-text); padding: 0 1px; border-radius: 2px; }
+details.article { margin-top: 8px; }
+details.article summary { cursor: pointer; color: var(--accent); }
+.article-text { white-space: pre-wrap; max-height: 360px; overflow: auto; background: var(--bg); padding: 8px 10px; border-radius: 6px; margin-top: 6px; }
+.answer { margin-top: 14px; }
+.choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.choice { border: 2px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+.choice kbd { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 12px; }
+.choice.on.c-SAME_EVENT, .choice.on.c-YES { border-color: var(--same); background: var(--same-soft); color: var(--same); }
+.choice.on.c-DIFFERENT_EVENT, .choice.on.c-NO { border-color: var(--diff); background: var(--diff-soft); color: var(--diff); }
+.choice.on.c-UNCERTAIN { border-color: var(--unc); background: var(--unc-soft); color: var(--unc); }
+table.fields { width: 100%; border-collapse: collapse; margin: 8px 0; }
+table.fields th, table.fields td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; }
+table.fields td.val { word-break: break-word; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { border: 1px solid var(--line); background: var(--panel); border-radius: 5px; padding: 2px 8px; font-size: 13px; cursor: pointer; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.problems { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 14px; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 8px; }
+#toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
+  padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 10; }
+#toast.show { opacity: .95; }
+.help { font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) {
+  #work { grid-template-columns: 1fr; }
+  #side { position: static; max-height: none; }
+  #list { max-height: 220px; }
+  .pair { grid-template-columns: 1fr; }
+  .field-inline input { width: 130px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>IDTE Annotation Tool</h1>
+  <span id="fileinfo" class="small"></span>
+  <span class="grow"></span>
+  <label class="field-inline">Your name <input id="annotator" type="text" placeholder="e.g. Priya Sharma" autocomplete="name"></label>
+  <div class="progress"><span id="progtext" class="small">No file loaded</span><div class="bar"><div id="progbar"></div></div></div>
+  <button id="saveBtn" class="btn primary" disabled title="Download the annotated CSV (Ctrl+S)">Save CSV</button>
+  <button id="themeBtn" class="btn" title="Light / dark">◐</button>
+</header>
+
+<main>
+  <section id="start" class="panel">
+    <h2>Start</h2>
+    <ol>
+      <li>Type <b>your name</b> at the top. It is written on every row you answer.</li>
+      <li>Load <b>your task file</b>: <code>pairs_annotator_A.csv</code>, <code>pairs_annotator_B.csv</code> or
+        <code>mentions_sample.csv</code>. To continue or check earlier work, load the file you saved before.</li>
+      <li>Load <b><code>articles.csv</code></b> too, to read the full articles (optional but recommended).</li>
+    </ol>
+    <div id="drop" class="drop">
+      Drop the CSV files here, or
+      <input id="files" type="file" accept=".csv,text/csv" multiple>
+    </div>
+    <p id="loadmsg" class="small"></p>
+    <p class="help">Everything stays on this computer. Work is kept in this browser as you go; use
+      <b>Save CSV</b> to get the file you send back. Read <code>GUIDELINES.md</code> before you start.</p>
+    <p>Practice: <button id="exampleBtn" class="btn">Made-up Task 1 example</button> <button id="exampleBtn2" class="btn">Made-up Task 2 example</button></p>
+  </section>
+
+  <section id="work">
+    <aside id="side">
+      <div class="nav" style="margin:0">
+        <select id="filter" aria-label="Show">
+          <option value="all">All items</option>
+          <option value="todo">To do</option>
+          <option value="done">Done</option>
+          <option value="problem">With problems</option>
+        </select>
+        <input id="search" type="text" placeholder="Item id" style="width:90px">
+      </div>
+      <div id="list" role="list"></div>
+      <div class="help">Keys: ← → previous / next, <b>U</b> next to do,
+        <span id="keyhelp"></span>, Ctrl+S save.</div>
+    </aside>
+    <div>
+      <div class="nav">
+        <button id="prevBtn" class="btn">← Previous</button>
+        <button id="nextBtn" class="btn">Next →</button>
+        <button id="todoBtn" class="btn">Next to do</button>
+        <span class="grow"></span>
+        <span id="pos" class="small"></span>
+      </div>
+      <div id="item" class="panel"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="core">
+/* ---- core: pure functions, also used by tests/annotation_ui.test.mjs (no DOM here) ---- */
+const LABELS = ["SAME_EVENT", "DIFFERENT_EVENT", "UNCERTAIN"];
+const IS_EVENT = ["YES", "NO"];
+const FIELD_VALUES = ["CORRECT", "WRONG", "MISSING", "EMPTY_OK", "NA"];
+const MENTION_FIELDS = ["event_type", "event_trigger", "substance", "quantity", "unit", "location", "event_date", "agency"];
+const NOT_A_PERSON = /\b(claude|gpt|chatgpt|gemini|llm|qwen|model|ai|bot)\b/i;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ANSWER_COLS = {
+  pairs: ["label", "reason", "annotator", "annotated_on"],
+  mentions: ["is_event", ...MENTION_FIELDS.map(f => f + "_ok"), "corrections", "reason", "annotator", "annotated_on"],
+};
+
+/** RFC 4180 CSV -> {header, rows}; handles a BOM, quotes, "" escapes, CRLF/LF and newlines in fields. */
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const out = []; let row = [], f = "", q = false, i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i += 2; continue; } q = false; i++; continue; }
+      f += c; i++; continue;
+    }
+    if (c === '"') { q = true; i++; continue; }
+    if (c === ",") { row.push(f); f = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(f); out.push(row); row = []; f = ""; i++; continue; }
+    f += c; i++;
+  }
+  if (f !== "" || row.length) { row.push(f); out.push(row); }
+  const header = out.shift() || [];
+  const rows = out.filter(r => !(r.length === 1 && r[0] === "")).map(r => {
+    const o = {}; header.forEach((h, k) => { o[h] = r[k] !== undefined ? r[k] : ""; }); return o;
+  });
+  return { header, rows };
+}
+
+function csvField(v) {
+  v = v == null ? "" : String(v);
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+
+/** {header, rows} -> CSV text with a UTF-8 BOM (Excel shows Hindi) and CRLF, like the package files. */
+function toCSV(header, rows) {
+  const lines = [header.map(csvField).join(",")];
+  for (const r of rows) lines.push(header.map(h => csvField(r[h])).join(","));
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+
+/** "pairs", "mentions", "articles" or null, from the columns. */
+function detectKind(header) {
+  const h = new Set(header);
+  if (h.has("item_id") && h.has("label") && h.has("a_evidence") && h.has("b_evidence")) return "pairs";
+  if (h.has("item_id") && h.has("is_event") && h.has("evidence")) return "mentions";
+  if (h.has("article_id") && h.has("text") && !h.has("item_id")) return "articles";
+  return null;
+}
+
+function answerOf(kind, r) { return ((kind === "pairs" ? r.label : r.is_event) || "").trim().toUpperCase(); }
+
+/** The problems score_annotation.py would report for this row (empty list = fine or not answered yet). */
+function rowProblems(kind, r) {
+  const p = [], a = answerOf(kind, r);
+  if (!a) return p;
+  const reason = (r.reason || "").trim();
+  if (kind === "pairs") {
+    if (!LABELS.includes(a)) p.push(`label "${a}" is not one of ${LABELS.join(", ")}`);
+    else if (a !== "DIFFERENT_EVENT" && !reason) p.push(`${a} needs a reason`);
+  } else {
+    if (!IS_EVENT.includes(a)) p.push(`is_event "${a}" is not YES or NO`);
+    if (a === "YES") for (const f of MENTION_FIELDS) {
+      const v = (r[f + "_ok"] || "").trim().toUpperCase();
+      if (!FIELD_VALUES.includes(v)) p.push(`${f}: choose one of ${FIELD_VALUES.join(", ")}`);
+    }
+    if (a === "NO" && !reason) p.push("is_event NO needs a reason");
+  }
+  const who = (r.annotator || "").trim();
+  if (!who) p.push("annotator is empty");
+  else if (NOT_A_PERSON.test(who)) p.push(`annotator "${who}" is not a person's name`);
+  if (!DATE_RE.test((r.annotated_on || "").trim())) p.push("annotated_on must be YYYY-MM-DD");
+  return p;
+}
+
+function today(d = new Date()) {
+  const z = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+}
+
+/** Set answer columns of a row; stamps annotator and date. Only answer columns are ever changed. */
+function setAnswer(kind, r, changes, annotator, date) {
+  for (const [k, v] of Object.entries(changes)) {
+    if (!ANSWER_COLS[kind].includes(k)) throw new Error("not an answer column: " + k);
+    r[k] = v;
+  }
+  if (kind === "mentions" && (r.is_event || "").toUpperCase() === "NO")
+    for (const f of MENTION_FIELDS) r[f + "_ok"] = "";          // guidelines: leave them empty for NO
+  const answered = answerOf(kind, r) !== "";
+  r.annotator = answered ? annotator : "";
+  r.annotated_on = answered ? date : "";
+  return r;
+}
+
+function savedName(fileName, annotator) {
+  const base = (fileName || "annotations.csv").replace(/\.csv$/i, "");
+  const who = (annotator || "").trim().replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "");
+  return who && !base.endsWith("_" + who) ? `${base}_${who}.csv` : `${base}.csv`;
+}
+
+if (typeof module !== "undefined") module.exports = { LABELS, IS_EVENT, FIELD_VALUES, MENTION_FIELDS, NOT_A_PERSON, ANSWER_COLS,
+  parseCSV, toCSV, detectKind, answerOf, rowProblems, today, setAnswer, savedName };
+</script>
+
+<script>
+/* ---- user interface ---- */
+const $ = id => document.getElementById(id);
+const S = { kind: null, header: [], rows: [], fileName: "", articles: new Map(), cur: 0, dirty: false, view: [] };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: no draft */ } },
+};
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function highlight(text, term) {
+  const t = esc(text), k = (term || "").trim();
+  if (k.length < 2) return t;
+  const ek = esc(k), i = t.indexOf(ek);
+  return i < 0 ? t : t.slice(0, i) + "<mark>" + ek + "</mark>" + t.slice(i + ek.length);
+}
+function draftKey() { return S.rows.length ? `idte-annotation:${S.kind}:${S.rows[0].item_id}:${S.rows.length}` : null; }
+function saveDraft() {
+  const k = draftKey(); if (!k) return;
+  const ans = {};
+  for (const r of S.rows) if (answerOf(S.kind, r) || ANSWER_COLS[S.kind].some(c => r[c])) {
+    ans[r.item_id] = Object.fromEntries(ANSWER_COLS[S.kind].map(c => [c, r[c] || ""]));
+  }
+  store.set(k, JSON.stringify({ when: new Date().toISOString(), answers: ans }));
+}
+function annotator() { return $("annotator").value.trim(); }
+
+/* ---------- loading ---------- */
+async function loadFiles(fileList) {
+  const msgs = [];
+  for (const f of fileList) {
+    const text = await f.text();
+    const { header, rows } = parseCSV(text);
+    const kind = detectKind(header);
+    if (kind === "articles") {
+      for (const r of rows) S.articles.set(r.article_id, r);
+      msgs.push(`${f.name}: ${rows.length} articles`);
+    } else if (kind) {
+      if (S.dirty && !confirm("Load a new task file? Unsaved answers stay in this browser's draft, but save first to be safe.")) continue;
+      S.kind = kind; S.header = header; S.rows = rows; S.fileName = f.name; S.cur = 0; S.dirty = false;
+      msgs.push(`${f.name}: ${rows.length} ${kind === "pairs" ? "pairs (Task 1)" : "mentions (Task 2)"}`);
+      offerDraft();
+    } else {
+      msgs.push(`${f.name}: not a file of the annotation package (unexpected columns)`);
+    }
+  }
+  $("loadmsg").innerHTML = msgs.map(esc).join("<br>");
+  if (S.rows.length) start();
+}
+
+function offerDraft() {
+  const raw = store.get(draftKey()); if (!raw) return;
+  let d; try { d = JSON.parse(raw); } catch (e) { return; }
+  const ids = new Set(S.rows.map(r => r.item_id));
+  const n = Object.keys(d.answers || {}).filter(i => ids.has(i)).length;
+  const differs = S.rows.some(r => d.answers[r.item_id] && ANSWER_COLS[S.kind].some(c => (r[c] || "") !== (d.answers[r.item_id][c] || "")));
+  if (n && differs && confirm(`This browser has unsaved work on this file: ${n} items, last changed ${new Date(d.when).toLocaleString()}.\n\nRestore it? (Cancel keeps the file as loaded.)`)) {
+    for (const r of S.rows) if (d.answers[r.item_id]) Object.assign(r, d.answers[r.item_id]);
+    S.dirty = true; toast("Draft restored");
+  }
+}
+
+function start() {
+  $("start").style.display = "none"; $("work").style.display = "grid"; $("saveBtn").disabled = false;
+  $("fileinfo").textContent = `${S.fileName} · ${S.kind === "pairs" ? "Task 1: same event?" : "Task 2: is the extraction correct?"}` +
+    (S.articles.size ? ` · ${S.articles.size} articles` : " · no articles.csv loaded");
+  $("keyhelp").textContent = S.kind === "pairs" ? "1 / 2 / 3 label" : "Y / N is it an event";
+  const firstTodo = S.rows.findIndex(r => !answerOf(S.kind, r));
+  S.cur = firstTodo >= 0 ? firstTodo : 0;
+  refresh();
+}
+
+/* ---------- list and progress ---------- */
+function status(r) { const a = answerOf(S.kind, r); if (!a) return "todo"; return rowProblems(S.kind, r).length ? "problem" : "done"; }
+function refresh() { renderList(); renderItem(); renderProgress(); }
+function renderProgress() {
+  const n = S.rows.length, done = S.rows.filter(r => status(r) === "done").length, prob = S.rows.filter(r => status(r) === "problem").length;
+  $("progtext").innerHTML = `${done} / ${n} done` + (prob ? ` · <span class="warn">${prob} with problems</span>` : "") + (S.dirty ? " · unsaved" : "");
+  $("progbar").style.width = (n ? 100 * done / n : 0) + "%";
+}
+function renderList() {
+  const f = $("filter").value, q = $("search").value.trim().toUpperCase();
+  S.view = S.rows.map((r, i) => i).filter(i => {
+    const st = status(S.rows[i]);
+    return (f === "all" || f === st) && (!q || S.rows[i].item_id.toUpperCase().includes(q));
+  });
+  $("list").innerHTML = S.view.map(i => {
+    const r = S.rows[i], a = answerOf(S.kind, r), st = status(r);
+    const tag = st === "todo" ? `<span class="tag t-todo">to do</span>` : st === "problem" ? `<span class="tag t-problem">${esc(a)} ⚠</span>` :
+      `<span class="tag t-${esc(a)}">${esc(a.replace("_EVENT", ""))}</span>`;
+    return `<button data-i="${i}" class="${i === S.cur ? "cur" : ""}" role="listitem">${esc(r.item_id)}${tag}</button>`;
+  }).join("") || `<p class="small" style="padding:8px">No items.</p>`;
+  const cur = $("list").querySelector(".cur"); if (cur) cur.scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- item view ---------- */
+function side(r, p) {
+  const art = S.articles.get(r[p + "article_id"]);
+  const qty = [r[p + "quantity"], r[p + "unit"]].filter(Boolean).join(" ");
+  const kv = [["Bulletin date", r[p + "bulletin_date"]], ["Event type", r[p + "event_type"]], ["Trigger", r[p + "event_trigger"]],
+    ["Substance", r[p + "substance"]], ["Quantity", qty], ["Location", r[p + "location"]], ["Event date", r[p + "event_date"]], ["Agency", r[p + "agency"]]];
+  return `<h3>${esc(r[p + "headline"]) || "(no headline)"}</h3>
+    <div class="src">${esc(r[p + "source_url"])} · article ${esc(r[p + "article_id"])}</div>
+    <dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(v) : '<span class="small">–</span>'}</dd>`).join("")}</dl>
+    <div class="evidence">${highlight(r[p + "evidence"], r[p + "event_trigger"])}</div>
+    ${art ? `<details class="article"><summary>Full article</summary><div class="article-text">${highlight(art.text, r[p + "event_trigger"])}</div></details>`
+          : `<p class="small">Load articles.csv to read the full article.</p>`}`;
+}
+
+function renderItem() {
+  const r = S.rows[S.cur]; if (!r) { $("item").innerHTML = ""; return; }
+  $("pos").textContent = `Item ${S.cur + 1} of ${S.rows.length}`;
+  let html = `<div class="small">Item <b>${esc(r.item_id)}</b></div>`;
+  if (S.kind === "pairs") {
+    const same = r.a_article_id && r.a_article_id === r.b_article_id;
+    html += (same ? `<p class="small">Both mentions come from the same article.</p>` : "") +
+      `<div class="pair"><div class="card"><div class="small"><b>Mention A</b></div>${side(r, "a_")}</div>
+       <div class="card"><div class="small"><b>Mention B</b></div>${side(r, "b_")}</div></div>
+      <div class="answer"><b>Do A and B describe the same real event?</b>
+        <div class="choices">${LABELS.map((l, k) => `<button class="choice c-${l} ${answerOf("pairs", r) === l ? "on" : ""}" data-set="label" data-v="${l}">${l.replace("_", " ").toLowerCase().replace(/^./, c => c.toUpperCase())}<kbd>${k + 1}</kbd></button>`).join("")}
+          <button class="btn" data-clear="1">Clear</button></div>
+        <label>Reason <span class="small">(required for same event and uncertain; one line)</span>
+          <textarea id="reason" placeholder="e.g. same raid, same 2 kg ganja, same police station, one in Hindi one in English">${esc(r.reason)}</textarea></label>`;
+  } else {
+    const art = S.articles.get(r.article_id), a = answerOf("mentions", r);
+    html += `<div class="card"><h3>${esc(r.headline) || "(no headline)"}</h3>
+      <div class="src">${esc(r.source_url)} · article ${esc(r.article_id)} · bulletin ${esc(r.bulletin_date)}</div>
+      <div class="evidence" style="margin-top:8px">${highlight(r.evidence, r.event_trigger)}</div>
+      ${art ? `<details class="article"><summary>Full article</summary><div class="article-text">${highlight(art.text, r.event_trigger)}</div></details>`
+            : `<p class="small">Load articles.csv to read the full article.</p>`}</div>
+      <div class="answer"><b>Does the article describe a drug or liquor enforcement event here?</b>
+        <div class="choices">${IS_EVENT.map(v => `<button class="choice c-${v} ${a === v ? "on" : ""}" data-set="is_event" data-v="${v}">${v === "YES" ? "Yes" : "No"}<kbd>${v[0]}</kbd></button>`).join("")}
+          <button class="btn" data-clear="1">Clear</button></div>
+        ${a === "YES" ? `<table class="fields"><thead><tr><th>Field</th><th>Extracted value</th><th>Is it right?</th></tr></thead><tbody>
+          ${MENTION_FIELDS.map(f => `<tr><td>${f.replace("_", " ")}</td><td class="val">${r[f] ? esc(r[f]) : '<span class="small">(empty)</span>'}</td>
+            <td><div class="seg">${FIELD_VALUES.map(v => `<button data-set="${f}_ok" data-v="${v}" class="${(r[f + "_ok"] || "").toUpperCase() === v ? "on" : ""}">${v}</button>`).join("")}</div></td></tr>`).join("")}
+          </tbody></table>
+          <label>Corrections <span class="small">(the right value for anything WRONG or MISSING, e.g. quantity=2; unit=kg)</span>
+            <textarea id="corrections">${esc(r.corrections)}</textarea></label>` : ""}
+        <label>Reason <span class="small">(required when it is not an event)</span><textarea id="reason">${esc(r.reason)}</textarea></label>`;
+  }
+  const probs = rowProblems(S.kind, r);
+  html += (probs.length ? `<ul class="problems">${probs.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "") +
+    (r.annotator ? `<div class="meta">Answered by ${esc(r.annotator)} on ${esc(r.annotated_on)}</div>` : "") +
+    `<div class="nav" style="margin:12px 0 0"><span class="grow"></span><button class="btn primary" id="nextTodo2">Next to do →</button></div></div>`;
+  $("item").innerHTML = html;
+  for (const id of ["reason", "corrections"]) {
+    const el = $(id); if (el) el.addEventListener("input", () => change({ [id]: el.value }, false));
+  }
+  $("nextTodo2").onclick = nextTodo;
+}
+
+function change(changes, rerender = true) {
+  const who = annotator();
+  const textOnly = Object.keys(changes).every(k => k === "reason" || k === "corrections");
+  if (!who || NOT_A_PERSON.test(who)) {
+    if (textOnly) { Object.assign(S.rows[S.cur], changes); S.dirty = true; saveDraft(); return; }   // keep typing; stamped on answer
+    toast(who ? "Use a person's name, not a tool or model" : "Type your name at the top first");
+    $("annotator").focus(); return;
+  }
+  setAnswer(S.kind, S.rows[S.cur], changes, who, today());
+  S.dirty = true; saveDraft();
+  if (rerender) refresh(); else { renderList(); renderProgress(); refreshProblems(); }
+}
+function refreshProblems() {
+  const r = S.rows[S.cur], probs = rowProblems(S.kind, r);
+  let ul = $("item").querySelector(".problems");
+  if (!probs.length) { if (ul) ul.remove(); return; }
+  if (!ul) { ul = document.createElement("ul"); ul.className = "problems"; $("item").querySelector(".answer").appendChild(ul); }
+  ul.innerHTML = probs.map(p => `<li>${esc(p)}</li>`).join("");
+}
+function go(i) { if (i >= 0 && i < S.rows.length) { S.cur = i; refresh(); window.scrollTo({ top: 0 }); } }
+function nextTodo() {
+  for (let k = 1; k <= S.rows.length; k++) { const i = (S.cur + k) % S.rows.length; if (status(S.rows[i]) !== "done") return go(i); }
+  toast("Everything is done. Save the CSV.");
+}
+
+/* ---------- saving ---------- */
+function save() {
+  if (!S.rows.length) return;
+  const who = annotator();
+  const csv = toCSV(S.header, S.rows);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = savedName(S.fileName, who);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  S.dirty = false; renderProgress();
+  const prob = S.rows.filter(r => status(r) === "problem").length, todo = S.rows.filter(r => status(r) === "todo").length;
+  toast(`Saved ${a.download}` + (todo ? ` · ${todo} to do` : "") + (prob ? ` · ${prob} with problems` : ""));
+}
+
+/* ---------- example ---------- */
+function loadExample() {
+  const ph = ["item_id", "a_article_id", "a_bulletin_date", "a_headline", "a_source_url", "a_event_type", "a_event_trigger", "a_substance", "a_quantity", "a_unit", "a_location", "a_event_date", "a_agency", "a_evidence",
+    "b_article_id", "b_bulletin_date", "b_headline", "b_source_url", "b_event_type", "b_event_trigger", "b_substance", "b_quantity", "b_unit", "b_location", "b_event_date", "b_agency", "b_evidence", "label", "reason", "annotator", "annotated_on"];
+  const mk = (id, a, b) => Object.fromEntries(ph.map(h => [h, h === "item_id" ? id : h.startsWith("a_") ? (a[h.slice(2)] || "") : h.startsWith("b_") ? (b[h.slice(2)] || "") : ""]));
+  S.kind = "pairs"; S.header = ph; S.fileName = "example_pairs.csv"; S.dirty = false; S.articles = new Map();
+  S.rows = [
+    mk("X001", { article_id: "ex1", bulletin_date: "2026-07-05", headline: "Youth held with 2 kg ganja at Sonpur bus stand", event_type: "drug_seizure", event_trigger: "seized", substance: "ganja", quantity: "2", unit: "kg", location: "Sonpur bus stand", agency: "Sonpur police", evidence: "Police seized 2 kg ganja from a youth at Sonpur bus stand on Monday." },
+       { article_id: "ex2", bulletin_date: "2026-07-06", headline: "सोनपुर बस स्टैंड पर युवक से 2 किलो गांजा बरामद", event_type: "drug_seizure", event_trigger: "बरामद", substance: "गांजा", quantity: "2", unit: "किलो", location: "सोनपुर बस स्टैंड", agency: "सोनपुर पुलिस", evidence: "सोनपुर बस स्टैंड पर युवक से 2 किलो गांजा बरामद किया गया।" }),
+    mk("X002", { article_id: "ex3", bulletin_date: "2026-07-08", headline: "Doda post seized in Bhimpura", event_type: "drug_seizure", event_trigger: "seized", substance: "doda post", quantity: "10", unit: "kg", location: "Bhimpura", evidence: "10 kg doda post seized in Bhimpura." },
+       { article_id: "ex4", bulletin_date: "2026-07-08", headline: "Police recover poppy husk", event_type: "drug_seizure", event_trigger: "seized", substance: "doda post", quantity: "12", unit: "kg", location: "Bhimpura", evidence: "12 kg doda post seized in Bhimpura." }),
+    mk("X003", { article_id: "ex5", bulletin_date: "2026-07-10", headline: "Ganja seized near highway", event_type: "drug_seizure", event_trigger: "seized", substance: "ganja", evidence: "Ganja seized near the highway, accused fled." },
+       { article_id: "ex6", bulletin_date: "2026-07-11", headline: "Raid in district", event_type: "drug_seizure", event_trigger: "recovered", substance: "ganja", evidence: "Ganja recovered in a raid in the district." }),
+  ];
+  S.articles.set("ex1", { text: "Sonpur, 5 July. Police seized 2 kg ganja from a youth at Sonpur bus stand on Monday. (made-up example)" });
+  $("loadmsg").textContent = "Made-up example loaded (not part of the package).";
+  start();
+}
+function loadExample2() {
+  const mh = ["item_id", "article_id", "bulletin_date", "headline", "source_url", "evidence", ...MENTION_FIELDS, ...ANSWER_COLS.mentions];
+  const mk = o => Object.fromEntries(mh.map(h => [h, o[h] || ""]));
+  S.kind = "mentions"; S.header = mh; S.fileName = "example_mentions.csv"; S.dirty = false; S.articles = new Map();
+  S.rows = [
+    mk({ item_id: "Y001", article_id: "ex7", bulletin_date: "2026-07-12", headline: "Kotwali police nab man with charas",
+         evidence: "On Sunday, Kotwali police arrested a man near the railway station with 250 g of charas.",
+         event_type: "drug_seizure", event_trigger: "arrested", substance: "charas", quantity: "250", unit: "g", agency: "Kotwali police" }),
+    mk({ item_id: "Y002", article_id: "ex8", bulletin_date: "2026-07-13", headline: "Drug-free campaign launched in schools",
+         evidence: "The district administration launched an awareness campaign against drugs in 40 schools.",
+         event_type: "drug_seizure", event_trigger: "launched" }),
+  ];
+  $("loadmsg").textContent = "Made-up example loaded (not part of the package).";
+  start();
+}
+
+/* ---------- wiring ---------- */
+$("files").addEventListener("change", e => loadFiles(e.target.files));
+const drop = $("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); loadFiles(e.dataTransfer.files); });
+$("exampleBtn").onclick = loadExample;
+$("exampleBtn2").onclick = loadExample2;
+$("saveBtn").onclick = save;
+$("prevBtn").onclick = () => go(S.cur - 1);
+$("nextBtn").onclick = () => go(S.cur + 1);
+$("todoBtn").onclick = nextTodo;
+$("filter").onchange = renderList;
+$("search").oninput = renderList;
+$("list").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) go(+b.dataset.i); });
+$("item").addEventListener("click", e => {
+  const b = e.target.closest("button[data-set]");
+  if (b) {
+    const r = S.rows[S.cur], k = b.dataset.set, v = b.dataset.v;
+    const cur = (r[k] || "").toUpperCase();
+    change({ [k]: cur === v && k.endsWith("_ok") ? "" : v });
+    return;
+  }
+  if (e.target.closest("button[data-clear]")) {
+    change(Object.fromEntries(ANSWER_COLS[S.kind].filter(c => c !== "annotator" && c !== "annotated_on").map(c => [c, ""])));
+  }
+});
+$("annotator").addEventListener("change", () => { store.set("idte-annotation:annotator", annotator()); });
+$("annotator").value = store.get("idte-annotation:annotator") || "";
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); return; }
+  if (!S.rows.length || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const handled = ["arrowright", "arrowleft", "u"].includes(k) || (S.kind === "pairs" && ["1", "2", "3"].includes(k)) ||
+                  (S.kind === "mentions" && ["y", "n"].includes(k));
+  if (!handled) return;
+  e.preventDefault();                                   // the key must not also be typed into the reason box
+  if (k === "arrowright") go(S.cur + 1);
+  else if (k === "arrowleft") go(S.cur - 1);
+  else if (k === "u") nextTodo();
+  else if (S.kind === "pairs") { change({ label: LABELS[+k - 1] }); const t = $("reason"); if (t && LABELS[+k - 1] !== "DIFFERENT_EVENT") t.focus(); }
+  else change({ is_event: k === "y" ? "YES" : "NO" });
+});
+window.addEventListener("beforeunload", e => { if (S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+$("themeBtn").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; store.set("idte-annotation:theme", r.dataset.theme);
+};
+{ const t = store.get("idte-annotation:theme"); if (t) document.documentElement.dataset.theme = t; }
+</script>
+</body>
+</html>

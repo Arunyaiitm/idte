@@ -1,0 +1,11 @@
+# Real-world events (clusters) per event type and month of first report.
+PREFIX sem:  <http://semanticweb.cs.vu.nl/2009/11/sem/>
+PREFIX dte:  <https://w3id.org/idte/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?type ?month (COUNT(DISTINCT ?event) AS ?events)
+WHERE {
+  ?event a sem:Event ; sem:eventType/skos:prefLabel ?type ; dte:firstReported ?d .
+  BIND (SUBSTR(STR(?d), 1, 7) AS ?month)
+}
+GROUP BY ?type ?month
+ORDER BY ?month DESC(?events)

@@ -1,0 +1,15 @@
+services:
+  drug-trafficking-dev:
+    build:
+      context: .
+    image: drug-trafficking-dev:latest
+    container_name: drug-trafficking-dev
+    working_dir: /app
+    volumes:
+      - .:/app
+    # Stage 3 calls Ollama running on the host (see README_oneke.md).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    stdin_open: true
+    tty: true
+    command: bash

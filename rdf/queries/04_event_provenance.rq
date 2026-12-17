@@ -1,0 +1,20 @@
+# Provenance of every multi-article event: each mention, its article, bulletin,
+# page, newspaper domain and the extraction run (tool and model) that produced it.
+PREFIX sem:  <http://semanticweb.cs.vu.nl/2009/11/sem/>
+PREFIX gaf:  <http://groundedannotationframework.org/gaf#>
+PREFIX dte:  <https://w3id.org/idte/vocab#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?event ?mention ?bulletinDate ?page ?domain ?tool ?model
+WHERE {
+  ?event a sem:Event ; gaf:denotedBy ?mention .
+  FILTER EXISTS { ?event gaf:denotedBy/dte:inArticle ?a1 , ?a2 . FILTER (?a1 != ?a2) }
+  ?mention dte:inArticle ?article ; prov:wasGeneratedBy ?run .
+  ?article dte:inBulletin ?bulletin ; dte:bulletinPage ?page .
+  OPTIONAL { ?article dte:sourceDomain ?domain }
+  ?bulletin dct:date ?bulletinDate .
+  OPTIONAL { ?run prov:wasAssociatedWith/rdfs:label ?tool }
+  OPTIONAL { ?run dte:model ?model }
+}
+ORDER BY ?event ?bulletinDate

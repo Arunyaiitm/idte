@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use IDTE, please cite the archived release (Zenodo DOI)."
+title: "IDTE: Indian Drug-Trafficking Events, a multilingual, provenance-aware event knowledge graph (release v0.1)"
+version: "0.1.0"
+date-released: "2026-12-17"
+type: dataset
+license: CC-BY-4.0
+# TODO before the release: confirm the author names and order with all authors; add ORCIDs.
+authors:
+  - given-names: Arunya
+    family-names: "TODO"
+  - given-names: Kalidas
+    family-names: Yeturu
+  - given-names: Sanju
+    family-names: Tiwari
+keywords:
+  - event knowledge graph
+  - drug enforcement
+  - event coreference
+  - multilingual resources
+  - provenance

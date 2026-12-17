@@ -1,0 +1,1895 @@
+{
+  "name": "working-a",
+  "labels": "/app/data/processed/ncb_bulletins/annotation/working-a-v0.1/results/final_independent_labels.csv",
+  "label_sources": {
+    "independent": 731
+  },
+  "label_note": "independent labels",
+  "split_dir": "validation/splits-working-a-v0.1",
+  "baseline_settings": {
+    "rule_default": {
+      "threshold": 0.75
+    },
+    "rule_tuned": {
+      "threshold": 0.76,
+      "tuned_on": "train (397 labelled candidate pairs)"
+    },
+    "logreg": {
+      "trained_on": "train (397 labelled candidate pairs, 132 SAME_EVENT)",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.5,
+      "coefficients": {
+        "substance_match": -0.035,
+        "substance_missing": 0.035,
+        "quantity_match": 0.611,
+        "quantity_missing": -0.611,
+        "location_overlap": 0.654,
+        "location_missing": 0.123,
+        "agency_overlap": 1.302,
+        "agency_missing": 0.093,
+        "text_similarity": 0.721,
+        "days_apart": -0.417,
+        "same_article": 0.346,
+        "same_url": 0.346,
+        "cross_lingual": 0.14
+      }
+    }
+  },
+  "seed": 20261201,
+  "bootstrap_resamples": 1000,
+  "runtime_seconds_total": 42.3,
+  "peak_memory_mb": 345,
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.12.72-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "hardware": "unknown"
+  },
+  "splits": {
+    "train": {
+      "mentions": 2007,
+      "gold_clusters": 1893,
+      "gold_multi_mention_clusters": 100,
+      "labelled_pairs": 493,
+      "labelled_pairs_blocked": 96,
+      "gold_same_pairs": 144,
+      "baselines": {
+        "singletons": {
+          "pairs": {
+            "n": 493,
+            "gold_same": 144,
+            "tp": 0,
+            "fp": 0,
+            "fn": 144,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_ci": null,
+            "recall_ci": [
+              0.0,
+              2.6
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 0.0,
+              "p": 0.0,
+              "f1": 0.0
+            },
+            "b3": {
+              "r": 94.32,
+              "p": 100.0,
+              "f1": 97.08
+            },
+            "ceafe": {
+              "r": 98.15,
+              "p": 92.58,
+              "f1": 95.28
+            },
+            "lea": {
+              "r": 89.34,
+              "p": 89.34,
+              "f1": 89.34
+            },
+            "conll_f1": 64.12
+          },
+          "predicted_links": 0,
+          "predicted_multi_mention_clusters": 0,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 493,
+              "gold_same": 144,
+              "tp": 0,
+              "fp": 0,
+              "fn": 144,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                2.6
+              ]
+            },
+            "lang:cross": {
+              "n": 113,
+              "gold_same": 15,
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                -0.0,
+                20.4
+              ]
+            },
+            "lang:en": {
+              "n": 105,
+              "gold_same": 27,
+              "tp": 0,
+              "fp": 0,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                12.5
+              ]
+            },
+            "lang:hi": {
+              "n": 275,
+              "gold_same": 102,
+              "tp": 0,
+              "fp": 0,
+              "fn": 102,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                3.6
+              ]
+            }
+          }
+        },
+        "all_candidates": {
+          "pairs": {
+            "n": 493,
+            "gold_same": 144,
+            "tp": 132,
+            "fp": 265,
+            "fn": 12,
+            "precision": 33.2,
+            "recall": 91.7,
+            "f1": 48.8,
+            "precision_ci": [
+              28.8,
+              38.0
+            ],
+            "recall_ci": [
+              86.0,
+              95.2
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 89.47,
+              "p": 34.23,
+              "f1": 49.51
+            },
+            "b3": {
+              "r": 99.39,
+              "p": 89.17,
+              "f1": 94.0
+            },
+            "ceafe": {
+              "r": 87.32,
+              "p": 96.72,
+              "f1": 91.78
+            },
+            "lea": {
+              "r": 85.7,
+              "p": 83.09,
+              "f1": 84.38
+            },
+            "conll_f1": 78.43
+          },
+          "predicted_links": 407,
+          "predicted_multi_mention_clusters": 157,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 493,
+              "gold_same": 144,
+              "tp": 132,
+              "fp": 265,
+              "fn": 12,
+              "precision": 33.2,
+              "recall": 91.7,
+              "f1": 48.8,
+              "precision_ci": [
+                28.8,
+                38.0
+              ],
+              "recall_ci": [
+                86.0,
+                95.2
+              ]
+            },
+            "lang:cross": {
+              "n": 113,
+              "gold_same": 15,
+              "tp": 15,
+              "fp": 67,
+              "fn": 0,
+              "precision": 18.3,
+              "recall": 100.0,
+              "f1": 30.9,
+              "precision_ci": [
+                11.4,
+                28.0
+              ],
+              "recall_ci": [
+                79.6,
+                100.0
+              ]
+            },
+            "lang:en": {
+              "n": 105,
+              "gold_same": 27,
+              "tp": 23,
+              "fp": 56,
+              "fn": 4,
+              "precision": 29.1,
+              "recall": 85.2,
+              "f1": 43.4,
+              "precision_ci": [
+                20.3,
+                39.9
+              ],
+              "recall_ci": [
+                67.5,
+                94.1
+              ]
+            },
+            "lang:hi": {
+              "n": 275,
+              "gold_same": 102,
+              "tp": 94,
+              "fp": 142,
+              "fn": 8,
+              "precision": 39.8,
+              "recall": 92.2,
+              "f1": 55.6,
+              "precision_ci": [
+                33.8,
+                46.2
+              ],
+              "recall_ci": [
+                85.3,
+                96.0
+              ]
+            }
+          }
+        },
+        "rule_default": {
+          "pairs": {
+            "n": 493,
+            "gold_same": 144,
+            "tp": 89,
+            "fp": 8,
+            "fn": 55,
+            "precision": 91.8,
+            "recall": 61.8,
+            "f1": 73.9,
+            "precision_ci": [
+              84.6,
+              95.8
+            ],
+            "recall_ci": [
+              53.7,
+              69.3
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 52.63,
+              "p": 88.24,
+              "f1": 65.93
+            },
+            "b3": {
+              "r": 97.29,
+              "p": 99.6,
+              "f1": 98.43
+            },
+            "ceafe": {
+              "r": 98.65,
+              "p": 96.31,
+              "f1": 97.47
+            },
+            "lea": {
+              "r": 94.17,
+              "p": 94.22,
+              "f1": 94.2
+            },
+            "conll_f1": 87.28
+          },
+          "predicted_links": 99,
+          "predicted_multi_mention_clusters": 57,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 493,
+              "gold_same": 144,
+              "tp": 89,
+              "fp": 8,
+              "fn": 55,
+              "precision": 91.8,
+              "recall": 61.8,
+              "f1": 73.9,
+              "precision_ci": [
+                84.6,
+                95.8
+              ],
+              "recall_ci": [
+                53.7,
+                69.3
+              ]
+            },
+            "lang:cross": {
+              "n": 113,
+              "gold_same": 15,
+              "tp": 2,
+              "fp": 0,
+              "fn": 13,
+              "precision": 100.0,
+              "recall": 13.3,
+              "f1": 23.5,
+              "precision_ci": [
+                34.2,
+                100.0
+              ],
+              "recall_ci": [
+                3.7,
+                37.9
+              ]
+            },
+            "lang:en": {
+              "n": 105,
+              "gold_same": 27,
+              "tp": 16,
+              "fp": 3,
+              "fn": 11,
+              "precision": 84.2,
+              "recall": 59.3,
+              "f1": 69.6,
+              "precision_ci": [
+                62.4,
+                94.5
+              ],
+              "recall_ci": [
+                40.7,
+                75.5
+              ]
+            },
+            "lang:hi": {
+              "n": 275,
+              "gold_same": 102,
+              "tp": 71,
+              "fp": 5,
+              "fn": 31,
+              "precision": 93.4,
+              "recall": 69.6,
+              "f1": 79.8,
+              "precision_ci": [
+                85.5,
+                97.2
+              ],
+              "recall_ci": [
+                60.1,
+                77.7
+              ]
+            }
+          }
+        },
+        "rule_tuned": {
+          "pairs": {
+            "n": 493,
+            "gold_same": 144,
+            "tp": 89,
+            "fp": 7,
+            "fn": 55,
+            "precision": 92.7,
+            "recall": 61.8,
+            "f1": 74.2,
+            "precision_ci": [
+              85.7,
+              96.4
+            ],
+            "recall_ci": [
+              53.7,
+              69.3
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 52.63,
+              "p": 89.55,
+              "f1": 66.3
+            },
+            "b3": {
+              "r": 97.29,
+              "p": 99.65,
+              "f1": 98.46
+            },
+            "ceafe": {
+              "r": 98.67,
+              "p": 96.28,
+              "f1": 97.46
+            },
+            "lea": {
+              "r": 94.22,
+              "p": 94.27,
+              "f1": 94.25
+            },
+            "conll_f1": 87.41
+          },
+          "predicted_links": 98,
+          "predicted_multi_mention_clusters": 56,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 493,
+              "gold_same": 144,
+              "tp": 89,
+              "fp": 7,
+              "fn": 55,
+              "precision": 92.7,
+              "recall": 61.8,
+              "f1": 74.2,
+              "precision_ci": [
+                85.7,
+                96.4
+              ],
+              "recall_ci": [
+                53.7,
+                69.3
+              ]
+            },
+            "lang:cross": {
+              "n": 113,
+              "gold_same": 15,
+              "tp": 2,
+              "fp": 0,
+              "fn": 13,
+              "precision": 100.0,
+              "recall": 13.3,
+              "f1": 23.5,
+              "precision_ci": [
+                34.2,
+                100.0
+              ],
+              "recall_ci": [
+                3.7,
+                37.9
+              ]
+            },
+            "lang:en": {
+              "n": 105,
+              "gold_same": 27,
+              "tp": 16,
+              "fp": 3,
+              "fn": 11,
+              "precision": 84.2,
+              "recall": 59.3,
+              "f1": 69.6,
+              "precision_ci": [
+                62.4,
+                94.5
+              ],
+              "recall_ci": [
+                40.7,
+                75.5
+              ]
+            },
+            "lang:hi": {
+              "n": 275,
+              "gold_same": 102,
+              "tp": 71,
+              "fp": 4,
+              "fn": 31,
+              "precision": 94.7,
+              "recall": 69.6,
+              "f1": 80.2,
+              "precision_ci": [
+                87.1,
+                97.9
+              ],
+              "recall_ci": [
+                60.1,
+                77.7
+              ]
+            }
+          }
+        },
+        "logreg": {
+          "pairs": {
+            "n": 493,
+            "gold_same": 144,
+            "tp": 98,
+            "fp": 5,
+            "fn": 46,
+            "precision": 95.1,
+            "recall": 68.1,
+            "f1": 79.4,
+            "precision_ci": [
+              89.1,
+              97.9
+            ],
+            "recall_ci": [
+              60.1,
+              75.1
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 60.53,
+              "p": 94.52,
+              "f1": 73.8
+            },
+            "b3": {
+              "r": 97.74,
+              "p": 99.8,
+              "f1": 98.76
+            },
+            "ceafe": {
+              "r": 98.96,
+              "p": 96.86,
+              "f1": 97.9
+            },
+            "lea": {
+              "r": 95.27,
+              "p": 95.32,
+              "f1": 95.29
+            },
+            "conll_f1": 90.15
+          },
+          "predicted_links": 104,
+          "predicted_multi_mention_clusters": 63,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 493,
+              "gold_same": 144,
+              "tp": 98,
+              "fp": 5,
+              "fn": 46,
+              "precision": 95.1,
+              "recall": 68.1,
+              "f1": 79.4,
+              "precision_ci": [
+                89.1,
+                97.9
+              ],
+              "recall_ci": [
+                60.1,
+                75.1
+              ]
+            },
+            "lang:cross": {
+              "n": 113,
+              "gold_same": 15,
+              "tp": 5,
+              "fp": 0,
+              "fn": 10,
+              "precision": 100.0,
+              "recall": 33.3,
+              "f1": 50.0,
+              "precision_ci": [
+                56.6,
+                100.0
+              ],
+              "recall_ci": [
+                15.2,
+                58.3
+              ]
+            },
+            "lang:en": {
+              "n": 105,
+              "gold_same": 27,
+              "tp": 16,
+              "fp": 1,
+              "fn": 11,
+              "precision": 94.1,
+              "recall": 59.3,
+              "f1": 72.7,
+              "precision_ci": [
+                73.0,
+                99.0
+              ],
+              "recall_ci": [
+                40.7,
+                75.5
+              ]
+            },
+            "lang:hi": {
+              "n": 275,
+              "gold_same": 102,
+              "tp": 77,
+              "fp": 4,
+              "fn": 25,
+              "precision": 95.1,
+              "recall": 75.5,
+              "f1": 84.2,
+              "precision_ci": [
+                88.0,
+                98.1
+              ],
+              "recall_ci": [
+                66.3,
+                82.8
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dev": {
+      "mentions": 431,
+      "gold_clusters": 405,
+      "gold_multi_mention_clusters": 23,
+      "labelled_pairs": 103,
+      "labelled_pairs_blocked": 18,
+      "gold_same_pairs": 27,
+      "baselines": {
+        "singletons": {
+          "pairs": {
+            "n": 103,
+            "gold_same": 27,
+            "tp": 0,
+            "fp": 0,
+            "fn": 27,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_ci": null,
+            "recall_ci": [
+              0.0,
+              12.5
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 0.0,
+              "p": 0.0,
+              "f1": 0.0
+            },
+            "b3": {
+              "r": 93.97,
+              "p": 100.0,
+              "f1": 96.89
+            },
+            "ceafe": {
+              "r": 98.0,
+              "p": 92.09,
+              "f1": 94.95
+            },
+            "lea": {
+              "r": 88.63,
+              "p": 88.63,
+              "f1": 88.63
+            },
+            "conll_f1": 63.95
+          },
+          "predicted_links": 0,
+          "predicted_multi_mention_clusters": 0,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 103,
+              "gold_same": 27,
+              "tp": 0,
+              "fp": 0,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                12.5
+              ]
+            },
+            "lang:cross": {
+              "n": 25,
+              "gold_same": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                -0.0,
+                43.4
+              ]
+            },
+            "lang:en": {
+              "n": 9,
+              "gold_same": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                -0.0,
+                43.4
+              ]
+            },
+            "lang:hi": {
+              "n": 69,
+              "gold_same": 17,
+              "tp": 0,
+              "fp": 0,
+              "fn": 17,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                18.4
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            0.0,
+            0.0
+          ],
+          "conll_f1_ci": [
+            63.0,
+            65.9
+          ]
+        },
+        "all_candidates": {
+          "pairs": {
+            "n": 103,
+            "gold_same": 27,
+            "tp": 22,
+            "fp": 63,
+            "fn": 5,
+            "precision": 25.9,
+            "recall": 81.5,
+            "f1": 39.3,
+            "precision_ci": [
+              17.8,
+              36.1
+            ],
+            "recall_ci": [
+              63.3,
+              91.8
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 80.77,
+              "p": 32.31,
+              "f1": 46.15
+            },
+            "b3": {
+              "r": 98.76,
+              "p": 88.09,
+              "f1": 93.12
+            },
+            "ceafe": {
+              "r": 86.43,
+              "p": 95.64,
+              "f1": 90.8
+            },
+            "lea": {
+              "r": 84.22,
+              "p": 80.74,
+              "f1": 82.44
+            },
+            "conll_f1": 76.69
+          },
+          "predicted_links": 87,
+          "predicted_multi_mention_clusters": 33,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 103,
+              "gold_same": 27,
+              "tp": 22,
+              "fp": 63,
+              "fn": 5,
+              "precision": 25.9,
+              "recall": 81.5,
+              "f1": 39.3,
+              "precision_ci": [
+                17.8,
+                36.1
+              ],
+              "recall_ci": [
+                63.3,
+                91.8
+              ]
+            },
+            "lang:cross": {
+              "n": 25,
+              "gold_same": 5,
+              "tp": 5,
+              "fp": 16,
+              "fn": 0,
+              "precision": 23.8,
+              "recall": 100.0,
+              "f1": 38.5,
+              "precision_ci": [
+                10.6,
+                45.1
+              ],
+              "recall_ci": [
+                56.6,
+                100.0
+              ]
+            },
+            "lang:en": {
+              "n": 9,
+              "gold_same": 5,
+              "tp": 3,
+              "fp": 3,
+              "fn": 2,
+              "precision": 50.0,
+              "recall": 60.0,
+              "f1": 54.5,
+              "precision_ci": [
+                18.8,
+                81.2
+              ],
+              "recall_ci": [
+                23.1,
+                88.2
+              ]
+            },
+            "lang:hi": {
+              "n": 69,
+              "gold_same": 17,
+              "tp": 14,
+              "fp": 44,
+              "fn": 3,
+              "precision": 24.1,
+              "recall": 82.4,
+              "f1": 37.3,
+              "precision_ci": [
+                15.0,
+                36.5
+              ],
+              "recall_ci": [
+                59.0,
+                93.8
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            26.7,
+            71.4
+          ],
+          "conll_f1_ci": [
+            72.9,
+            89.3
+          ]
+        },
+        "rule_default": {
+          "pairs": {
+            "n": 103,
+            "gold_same": 27,
+            "tp": 10,
+            "fp": 6,
+            "fn": 17,
+            "precision": 62.5,
+            "recall": 37.0,
+            "f1": 46.5,
+            "precision_ci": [
+              38.6,
+              81.5
+            ],
+            "recall_ci": [
+              21.5,
+              55.8
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 38.46,
+              "p": 71.43,
+              "f1": 50.0
+            },
+            "b3": {
+              "r": 96.09,
+              "p": 98.99,
+              "f1": 97.52
+            },
+            "ceafe": {
+              "r": 97.56,
+              "p": 94.75,
+              "f1": 96.13
+            },
+            "lea": {
+              "r": 91.34,
+              "p": 91.65,
+              "f1": 91.49
+            },
+            "conll_f1": 81.22
+          },
+          "predicted_links": 16,
+          "predicted_multi_mention_clusters": 12,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 103,
+              "gold_same": 27,
+              "tp": 10,
+              "fp": 6,
+              "fn": 17,
+              "precision": 62.5,
+              "recall": 37.0,
+              "f1": 46.5,
+              "precision_ci": [
+                38.6,
+                81.5
+              ],
+              "recall_ci": [
+                21.5,
+                55.8
+              ]
+            },
+            "lang:cross": {
+              "n": 25,
+              "gold_same": 5,
+              "tp": 1,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 20.0,
+              "f1": 33.3,
+              "precision_ci": [
+                20.7,
+                100.0
+              ],
+              "recall_ci": [
+                3.6,
+                62.4
+              ]
+            },
+            "lang:en": {
+              "n": 9,
+              "gold_same": 5,
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "precision": 100.0,
+              "recall": 60.0,
+              "f1": 75.0,
+              "precision_ci": [
+                43.8,
+                100.0
+              ],
+              "recall_ci": [
+                23.1,
+                88.2
+              ]
+            },
+            "lang:hi": {
+              "n": 69,
+              "gold_same": 17,
+              "tp": 6,
+              "fp": 6,
+              "fn": 11,
+              "precision": 50.0,
+              "recall": 35.3,
+              "f1": 41.4,
+              "precision_ci": [
+                25.4,
+                74.6
+              ],
+              "recall_ci": [
+                17.3,
+                58.7
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            34.3,
+            83.3
+          ],
+          "conll_f1_ci": [
+            77.0,
+            94.1
+          ]
+        },
+        "rule_tuned": {
+          "pairs": {
+            "n": 103,
+            "gold_same": 27,
+            "tp": 9,
+            "fp": 6,
+            "fn": 18,
+            "precision": 60.0,
+            "recall": 33.3,
+            "f1": 42.9,
+            "precision_ci": [
+              35.7,
+              80.2
+            ],
+            "recall_ci": [
+              18.6,
+              52.2
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 34.62,
+              "p": 69.23,
+              "f1": 46.15
+            },
+            "b3": {
+              "r": 95.86,
+              "p": 98.99,
+              "f1": 97.4
+            },
+            "ceafe": {
+              "r": 97.47,
+              "p": 94.44,
+              "f1": 95.93
+            },
+            "lea": {
+              "r": 90.87,
+              "p": 91.18,
+              "f1": 91.03
+            },
+            "conll_f1": 79.83
+          },
+          "predicted_links": 15,
+          "predicted_multi_mention_clusters": 11,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 103,
+              "gold_same": 27,
+              "tp": 9,
+              "fp": 6,
+              "fn": 18,
+              "precision": 60.0,
+              "recall": 33.3,
+              "f1": 42.9,
+              "precision_ci": [
+                35.7,
+                80.2
+              ],
+              "recall_ci": [
+                18.6,
+                52.2
+              ]
+            },
+            "lang:cross": {
+              "n": 25,
+              "gold_same": 5,
+              "tp": 1,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 20.0,
+              "f1": 33.3,
+              "precision_ci": [
+                20.7,
+                100.0
+              ],
+              "recall_ci": [
+                3.6,
+                62.4
+              ]
+            },
+            "lang:en": {
+              "n": 9,
+              "gold_same": 5,
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "precision": 100.0,
+              "recall": 60.0,
+              "f1": 75.0,
+              "precision_ci": [
+                43.8,
+                100.0
+              ],
+              "recall_ci": [
+                23.1,
+                88.2
+              ]
+            },
+            "lang:hi": {
+              "n": 69,
+              "gold_same": 17,
+              "tp": 5,
+              "fp": 6,
+              "fn": 12,
+              "precision": 45.5,
+              "recall": 29.4,
+              "f1": 35.7,
+              "precision_ci": [
+                21.3,
+                72.0
+              ],
+              "recall_ci": [
+                13.3,
+                53.1
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            32.3,
+            85.7
+          ],
+          "conll_f1_ci": [
+            75.7,
+            94.9
+          ]
+        },
+        "logreg": {
+          "pairs": {
+            "n": 103,
+            "gold_same": 27,
+            "tp": 10,
+            "fp": 4,
+            "fn": 17,
+            "precision": 71.4,
+            "recall": 37.0,
+            "f1": 48.8,
+            "precision_ci": [
+              45.4,
+              88.3
+            ],
+            "recall_ci": [
+              21.5,
+              55.8
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 38.46,
+              "p": 76.92,
+              "f1": 51.28
+            },
+            "b3": {
+              "r": 96.09,
+              "p": 99.23,
+              "f1": 97.64
+            },
+            "ceafe": {
+              "r": 97.84,
+              "p": 94.8,
+              "f1": 96.3
+            },
+            "lea": {
+              "r": 91.57,
+              "p": 91.88,
+              "f1": 91.72
+            },
+            "conll_f1": 81.74
+          },
+          "predicted_links": 14,
+          "predicted_multi_mention_clusters": 12,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 103,
+              "gold_same": 27,
+              "tp": 10,
+              "fp": 4,
+              "fn": 17,
+              "precision": 71.4,
+              "recall": 37.0,
+              "f1": 48.8,
+              "precision_ci": [
+                45.4,
+                88.3
+              ],
+              "recall_ci": [
+                21.5,
+                55.8
+              ]
+            },
+            "lang:cross": {
+              "n": 25,
+              "gold_same": 5,
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "precision": 100.0,
+              "recall": 40.0,
+              "f1": 57.1,
+              "precision_ci": [
+                34.2,
+                100.0
+              ],
+              "recall_ci": [
+                11.8,
+                76.9
+              ]
+            },
+            "lang:en": {
+              "n": 9,
+              "gold_same": 5,
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "precision": 100.0,
+              "recall": 60.0,
+              "f1": 75.0,
+              "precision_ci": [
+                43.8,
+                100.0
+              ],
+              "recall_ci": [
+                23.1,
+                88.2
+              ]
+            },
+            "lang:hi": {
+              "n": 69,
+              "gold_same": 17,
+              "tp": 5,
+              "fp": 4,
+              "fn": 12,
+              "precision": 55.6,
+              "recall": 29.4,
+              "f1": 38.5,
+              "precision_ci": [
+                26.7,
+                81.1
+              ],
+              "recall_ci": [
+                13.3,
+                53.1
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            37.8,
+            85.7
+          ],
+          "conll_f1_ci": [
+            77.6,
+            95.0
+          ]
+        }
+      }
+    },
+    "test": {
+      "mentions": 430,
+      "gold_clusters": 403,
+      "gold_multi_mention_clusters": 22,
+      "labelled_pairs": 119,
+      "labelled_pairs_blocked": 33,
+      "gold_same_pairs": 31,
+      "baselines": {
+        "singletons": {
+          "pairs": {
+            "n": 119,
+            "gold_same": 31,
+            "tp": 0,
+            "fp": 0,
+            "fn": 31,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "precision_ci": null,
+            "recall_ci": [
+              -0.0,
+              11.0
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 0.0,
+              "p": 0.0,
+              "f1": 0.0
+            },
+            "b3": {
+              "r": 93.72,
+              "p": 100.0,
+              "f1": 96.76
+            },
+            "ceafe": {
+              "r": 98.01,
+              "p": 91.86,
+              "f1": 94.84
+            },
+            "lea": {
+              "r": 88.6,
+              "p": 88.6,
+              "f1": 88.6
+            },
+            "conll_f1": 63.87
+          },
+          "predicted_links": 0,
+          "predicted_multi_mention_clusters": 0,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 119,
+              "gold_same": 31,
+              "tp": 0,
+              "fp": 0,
+              "fn": 31,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                -0.0,
+                11.0
+              ]
+            },
+            "lang:cross": {
+              "n": 34,
+              "gold_same": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                35.4
+              ]
+            },
+            "lang:en": {
+              "n": 36,
+              "gold_same": 15,
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                -0.0,
+                20.4
+              ]
+            },
+            "lang:hi": {
+              "n": 49,
+              "gold_same": 9,
+              "tp": 0,
+              "fp": 0,
+              "fn": 9,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                29.9
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            0.0,
+            0.0
+          ],
+          "conll_f1_ci": [
+            62.8,
+            65.0
+          ]
+        },
+        "all_candidates": {
+          "pairs": {
+            "n": 119,
+            "gold_same": 31,
+            "tp": 25,
+            "fp": 61,
+            "fn": 6,
+            "precision": 29.1,
+            "recall": 80.6,
+            "f1": 42.7,
+            "precision_ci": [
+              20.5,
+              39.4
+            ],
+            "recall_ci": [
+              63.7,
+              90.8
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 77.78,
+              "p": 36.84,
+              "f1": 50.0
+            },
+            "b3": {
+              "r": 98.6,
+              "p": 90.59,
+              "f1": 94.43
+            },
+            "ceafe": {
+              "r": 88.93,
+              "p": 96.09,
+              "f1": 92.37
+            },
+            "lea": {
+              "r": 86.51,
+              "p": 84.05,
+              "f1": 85.26
+            },
+            "conll_f1": 78.93
+          },
+          "predicted_links": 87,
+          "predicted_multi_mention_clusters": 29,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 119,
+              "gold_same": 31,
+              "tp": 25,
+              "fp": 61,
+              "fn": 6,
+              "precision": 29.1,
+              "recall": 80.6,
+              "f1": 42.7,
+              "precision_ci": [
+                20.5,
+                39.4
+              ],
+              "recall_ci": [
+                63.7,
+                90.8
+              ]
+            },
+            "lang:cross": {
+              "n": 34,
+              "gold_same": 7,
+              "tp": 7,
+              "fp": 17,
+              "fn": 0,
+              "precision": 29.2,
+              "recall": 100.0,
+              "f1": 45.2,
+              "precision_ci": [
+                14.9,
+                49.2
+              ],
+              "recall_ci": [
+                64.6,
+                100.0
+              ]
+            },
+            "lang:en": {
+              "n": 36,
+              "gold_same": 15,
+              "tp": 10,
+              "fp": 13,
+              "fn": 5,
+              "precision": 43.5,
+              "recall": 66.7,
+              "f1": 52.6,
+              "precision_ci": [
+                25.6,
+                63.2
+              ],
+              "recall_ci": [
+                41.7,
+                84.8
+              ]
+            },
+            "lang:hi": {
+              "n": 49,
+              "gold_same": 9,
+              "tp": 8,
+              "fp": 31,
+              "fn": 1,
+              "precision": 20.5,
+              "recall": 88.9,
+              "f1": 33.3,
+              "precision_ci": [
+                10.8,
+                35.5
+              ],
+              "recall_ci": [
+                56.5,
+                98.0
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            27.8,
+            68.9
+          ],
+          "conll_f1_ci": [
+            72.6,
+            89.8
+          ]
+        },
+        "rule_default": {
+          "pairs": {
+            "n": 119,
+            "gold_same": 31,
+            "tp": 12,
+            "fp": 3,
+            "fn": 19,
+            "precision": 80.0,
+            "recall": 38.7,
+            "f1": 52.2,
+            "precision_ci": [
+              54.8,
+              93.0
+            ],
+            "recall_ci": [
+              23.7,
+              56.2
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 40.74,
+              "p": 78.57,
+              "f1": 53.66
+            },
+            "b3": {
+              "r": 96.14,
+              "p": 99.3,
+              "f1": 97.7
+            },
+            "ceafe": {
+              "r": 97.91,
+              "p": 94.85,
+              "f1": 96.35
+            },
+            "lea": {
+              "r": 91.98,
+              "p": 92.33,
+              "f1": 92.15
+            },
+            "conll_f1": 82.57
+          },
+          "predicted_links": 15,
+          "predicted_multi_mention_clusters": 12,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 119,
+              "gold_same": 31,
+              "tp": 12,
+              "fp": 3,
+              "fn": 19,
+              "precision": 80.0,
+              "recall": 38.7,
+              "f1": 52.2,
+              "precision_ci": [
+                54.8,
+                93.0
+              ],
+              "recall_ci": [
+                23.7,
+                56.2
+              ]
+            },
+            "lang:cross": {
+              "n": 34,
+              "gold_same": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                35.4
+              ]
+            },
+            "lang:en": {
+              "n": 36,
+              "gold_same": 15,
+              "tp": 7,
+              "fp": 0,
+              "fn": 8,
+              "precision": 100.0,
+              "recall": 46.7,
+              "f1": 63.6,
+              "precision_ci": [
+                64.6,
+                100.0
+              ],
+              "recall_ci": [
+                24.8,
+                69.9
+              ]
+            },
+            "lang:hi": {
+              "n": 49,
+              "gold_same": 9,
+              "tp": 5,
+              "fp": 3,
+              "fn": 4,
+              "precision": 62.5,
+              "recall": 55.6,
+              "f1": 58.8,
+              "precision_ci": [
+                30.6,
+                86.3
+              ],
+              "recall_ci": [
+                26.7,
+                81.1
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            30.5,
+            77.3
+          ],
+          "conll_f1_ci": [
+            75.6,
+            90.8
+          ]
+        },
+        "rule_tuned": {
+          "pairs": {
+            "n": 119,
+            "gold_same": 31,
+            "tp": 12,
+            "fp": 0,
+            "fn": 19,
+            "precision": 100.0,
+            "recall": 38.7,
+            "f1": 55.8,
+            "precision_ci": [
+              75.7,
+              100.0
+            ],
+            "recall_ci": [
+              23.7,
+              56.2
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 40.74,
+              "p": 100.0,
+              "f1": 57.89
+            },
+            "b3": {
+              "r": 96.14,
+              "p": 100.0,
+              "f1": 98.03
+            },
+            "ceafe": {
+              "r": 98.86,
+              "p": 95.08,
+              "f1": 96.94
+            },
+            "lea": {
+              "r": 93.14,
+              "p": 93.49,
+              "f1": 93.31
+            },
+            "conll_f1": 84.29
+          },
+          "predicted_links": 12,
+          "predicted_multi_mention_clusters": 10,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 119,
+              "gold_same": 31,
+              "tp": 12,
+              "fp": 0,
+              "fn": 19,
+              "precision": 100.0,
+              "recall": 38.7,
+              "f1": 55.8,
+              "precision_ci": [
+                75.7,
+                100.0
+              ],
+              "recall_ci": [
+                23.7,
+                56.2
+              ]
+            },
+            "lang:cross": {
+              "n": 34,
+              "gold_same": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                35.4
+              ]
+            },
+            "lang:en": {
+              "n": 36,
+              "gold_same": 15,
+              "tp": 7,
+              "fp": 0,
+              "fn": 8,
+              "precision": 100.0,
+              "recall": 46.7,
+              "f1": 63.6,
+              "precision_ci": [
+                64.6,
+                100.0
+              ],
+              "recall_ci": [
+                24.8,
+                69.9
+              ]
+            },
+            "lang:hi": {
+              "n": 49,
+              "gold_same": 9,
+              "tp": 5,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 55.6,
+              "f1": 71.4,
+              "precision_ci": [
+                56.6,
+                100.0
+              ],
+              "recall_ci": [
+                26.7,
+                81.1
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            34.5,
+            81.0
+          ],
+          "conll_f1_ci": [
+            78.0,
+            92.1
+          ]
+        },
+        "logreg": {
+          "pairs": {
+            "n": 119,
+            "gold_same": 31,
+            "tp": 13,
+            "fp": 2,
+            "fn": 18,
+            "precision": 86.7,
+            "recall": 41.9,
+            "f1": 56.5,
+            "precision_ci": [
+              62.1,
+              96.3
+            ],
+            "recall_ci": [
+              26.4,
+              59.2
+            ]
+          },
+          "coref": {
+            "muc": {
+              "r": 44.44,
+              "p": 85.71,
+              "f1": 58.54
+            },
+            "b3": {
+              "r": 96.37,
+              "p": 99.53,
+              "f1": 97.93
+            },
+            "ceafe": {
+              "r": 98.28,
+              "p": 95.21,
+              "f1": 96.72
+            },
+            "lea": {
+              "r": 92.67,
+              "p": 93.02,
+              "f1": 92.85
+            },
+            "conll_f1": 84.4
+          },
+          "predicted_links": 15,
+          "predicted_multi_mention_clusters": 13,
+          "pairs_by_group": {
+            "gold:independent": {
+              "n": 119,
+              "gold_same": 31,
+              "tp": 13,
+              "fp": 2,
+              "fn": 18,
+              "precision": 86.7,
+              "recall": 41.9,
+              "f1": 56.5,
+              "precision_ci": [
+                62.1,
+                96.3
+              ],
+              "recall_ci": [
+                26.4,
+                59.2
+              ]
+            },
+            "lang:cross": {
+              "n": 34,
+              "gold_same": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "precision_ci": null,
+              "recall_ci": [
+                0.0,
+                35.4
+              ]
+            },
+            "lang:en": {
+              "n": 36,
+              "gold_same": 15,
+              "tp": 8,
+              "fp": 2,
+              "fn": 7,
+              "precision": 80.0,
+              "recall": 53.3,
+              "f1": 64.0,
+              "precision_ci": [
+                49.0,
+                94.3
+              ],
+              "recall_ci": [
+                30.1,
+                75.2
+              ]
+            },
+            "lang:hi": {
+              "n": 49,
+              "gold_same": 9,
+              "tp": 5,
+              "fp": 0,
+              "fn": 4,
+              "precision": 100.0,
+              "recall": 55.6,
+              "f1": 71.4,
+              "precision_ci": [
+                56.6,
+                100.0
+              ],
+              "recall_ci": [
+                26.7,
+                81.1
+              ]
+            }
+          },
+          "pair_f1_ci": [
+            36.4,
+            80.0
+          ],
+          "conll_f1_ci": [
+            77.9,
+            92.0
+          ]
+        }
+      }
+    }
+  }
+}

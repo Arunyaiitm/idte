@@ -1,0 +1,64 @@
+{
+  "description": "Issue #8 event-coreference benchmark: third-party datasets, methods and model weights. Nothing listed here is committed; all of it is fetched into the git-ignored data/benchmarks/ by the phase scripts.",
+  "datasets": [
+    {
+      "name": "ECB+",
+      "source_url": "https://github.com/cltl/ecbPlus",
+      "commit": "3aa071e12fd08fc0705b16bb1841e7a9c5c22420",
+      "paper": "https://aclanthology.org/L14-1501/",
+      "license": "CC BY 3.0 Unported (annotations; ECB+_LREC2014/LICENSEDATA.TXT). Copyright Agata Cybulska, Piek Vossen and VU University Amsterdam. Underlying news texts are third-party; do not redistribute in this repository.",
+      "citation_required": "Cybulska and Vossen (2014), LREC 2014",
+      "files": {
+        "ECB+_LREC2014/ECB+.zip": "fe6ac2d76d8f7015f773ccc969927d7f3c33b331ed643b71efe31f28373eca90",
+        "ECB+_LREC2014/ECBplus_coreference_sentences.csv": "afee49e0f5fe5084eec690e934aaade842d5eeff7a5704a36f59e7a49505f434"
+      },
+      "local_path": "data/benchmarks/src/ecbPlus"
+    },
+    {
+      "name": "ECB+ (lemma_ce_coref preprocessing)",
+      "source_url": "https://github.com/ahmeshaf/lemma_ce_coref/tree/55cc6185b5ae901d9f5375bc90cb96820aa38581/datasets/ecb",
+      "commit": "55cc6185b5ae901d9f5375bc90cb96820aa38581",
+      "license": "Derived from ECB+ (CC BY 3.0). The method repository has no licence file (GitHub: none).",
+      "files": {
+        "datasets/ecb/mention_map.pkl": "ca85fc26c5ee584533c640f360970ce5be2932c074443dea1c54d2179ac6bb7b"
+      },
+      "note": "Mentions, sentences, gold clusters, splits and the predicted test sub-topics used by the method. Cross-checked against the raw release in phase1/results/split_validation.json."
+    },
+    {
+      "name": "GVC (Gun Violence Corpus, lemma_ce_coref preprocessing)",
+      "source_url": "https://github.com/ahmeshaf/lemma_ce_coref/tree/55cc6185b5ae901d9f5375bc90cb96820aa38581/datasets/gvc",
+      "original": "https://github.com/cltl/GunViolenceCorpus",
+      "commit": "55cc6185b5ae901d9f5375bc90cb96820aa38581",
+      "license": "CC BY 4.0 (stated for github.com/cltl/GunViolenceCorpus). Underlying news texts are third-party; do not redistribute in this repository.",
+      "used_by": "scripts/run_gnn_pretraining.py (Issue #10 follow-up): pre-training only; public test split not used",
+      "files": {
+        "datasets/gvc/mention_map.pkl": "da18820a6f199ba87ee08a9b57e5fd5474d858de97fb7679fabbc0478b5ae656",
+        "datasets/gvc/lh/mp_mp_t_train.pkl": "ce1aa11e38e110d300b02b6434a9a3176a344801b72b06cf9c295d680fb4fcbd",
+        "datasets/gvc/lh/mp_mp_t_dev.pkl": "5a5cca26612a5f55bbd1ee54df0a85af81d8236febe59a6af0dfaaebaa3abc41"
+      },
+      "note": "Shipped inside the lemma_ce_coref clone of Issue #8; no separate download. Read with a restricted unpickler."
+    }
+  ],
+  "methods": [
+    {
+      "name": "lemma_ce_coref (LH / LH_Ora heuristic + cross-encoder D_small / D_long)",
+      "source_url": "https://github.com/ahmeshaf/lemma_ce_coref",
+      "commit": "55cc6185b5ae901d9f5375bc90cb96820aa38581",
+      "commit_date": "2023-12-04",
+      "paper": "Ahmed, Nath, Martin, Krishnaswamy. 2*n is better than n^2. Findings of ACL 2023. https://aclanthology.org/2023.findings-acl.100/",
+      "license": "none stated in the repository (GitHub reports no licence); the bundled CoVal scorer is MIT",
+      "local_path": "data/benchmarks/src/lemma_ce_coref",
+      "patch": "benchmarks/event_coreference/phase1/lemma_ce_coref_cpu.patch"
+    }
+  ],
+  "model_weights": [
+    {
+      "name": "ecb_small (D_small, roberta-base cross-encoder trained on ECB+ by the authors)",
+      "source_url": "https://www.dropbox.com/s/rgvj73vt6wryhn6/ecb_small.zip",
+      "linked_from": "lemma_ce_coref/PleaseRunThis.ipynb",
+      "bytes": 426860448,
+      "sha256": "ce57858bd8d1ca953fc666158f635d1411ceb63dce5d3449971962f145977849",
+      "local_path": "data/benchmarks/models/ecb_small.zip"
+    }
+  ]
+}

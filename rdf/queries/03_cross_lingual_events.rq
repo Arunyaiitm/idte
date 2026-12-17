@@ -1,0 +1,11 @@
+# Events reported both in Hindi and in English.
+PREFIX gaf: <http://groundedannotationframework.org/gaf#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dte: <https://w3id.org/idte/vocab#>
+SELECT DISTINCT ?event ?size
+WHERE {
+  ?event dte:mentionCount ?size . FILTER (?size > 1)
+  ?event gaf:denotedBy ?hi . ?hi dct:language "hi" .
+  ?event gaf:denotedBy ?en . ?en dct:language "en" .
+}
+ORDER BY DESC(?size) ?event
