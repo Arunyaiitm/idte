@@ -8,8 +8,8 @@
 #   schema.org                               news articles, quantities
 #   DCAT / VoID / DCTERMS                    dataset metadata
 #
-# The namespace below is a PLACEHOLDER until a persistent identifier (w3id.org) is
-# registered; scripts/export_rdf.py takes --base to change it in one place.
+# Persistent namespace: https://w3id.org/idte/ (registered at w3id.org).
+# scripts/export_rdf.py takes --base to change it in one place.
 
 @prefix dte:    <https://w3id.org/idte/vocab#> .
 @prefix sem:    <http://semanticweb.cs.vu.nl/2009/11/sem/> .
